@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Tin Việt Nam — tổng hợp</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --text: #e7ecf3;
+      --muted: #9fb0c8;
+      --accent: #5bd59b;
+      --border: #2a3a52;
+      --badge: #3d6b55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 1.35rem; font-weight: 650; margin: 0 0 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .submeta { display: inline-block; margin-top: 0.35rem; font-size: 0.82rem; color: #8fa6bf; line-height: 1.45; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 0.92rem;
+    }
+    .toolbar label { color: var(--muted); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .toolbar input[type="number"] {
+      width: 4.5rem; padding: 0.35rem 0.45rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    .toolbar button {
+      cursor: pointer; border: none; border-radius: 6px; padding: 0.4rem 0.85rem;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .toolbar .apply { background: var(--accent); color: #0a111a; }
+    .toolbar .reset { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .filter-hint { width: 100%; font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.15rem 1.1rem; margin-bottom: 1rem;
+    }
+    .card-head { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: baseline;
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .badge { background: var(--badge); color: #dfffea; padding: 0.15rem 0.5rem; border-radius: 6px;
+      font-weight: 650; font-size: 0.78rem; }
+    .badge-nosum { background: transparent; color: #d8a24a; border: 1px solid #6b562f; font-weight: 600; }
+    .src { font-weight: 600; color: var(--accent); margin-left: auto; }
+    .topic { font-size: 1.08rem; margin: 0.35rem 0 0.75rem; line-height: 1.35; }
+    .topic a { color: var(--text); text-decoration: none; }
+    .topic a:hover { text-decoration: underline; color: var(--accent); }
+    .block h3 { margin: 0 0 0.35rem; font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); font-weight: 650; }
+    .block p { margin: 0; font-size: 0.95rem; color: #d5dde8; }
+    .linkrow { margin: 0.85rem 0 0; word-break: break-all; font-size: 0.85rem; }
+    a.full { color: var(--accent); }
+    .digest-section { font-size: 1.02rem; font-weight: 650; margin: 1.35rem 0 0.65rem; color: var(--accent); letter-spacing: 0.02em; }
+    .digest-section:first-of-type { margin-top: 0.2rem; }
+    .digest-section-muted { color: #8fa6bf; font-size: 0.98rem; }
+    .card.card-top { border-color: #3d5c4a; box-shadow: 0 0 0 1px rgba(91, 213, 155, 0.12); }
+
+    .reader-tools { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid var(--border); }
+    .reader-key-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem; width: 100%; font-size: 0.88rem; }
+    .reader-key-row label { color: var(--muted); font-weight: 600; }
+    .reader-api-input {
+      flex: 1 1 12rem; min-width: 9rem; max-width: 100%; padding: 0.4rem 0.55rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.88rem;
+    }
+    .reader-region-input { flex: 0 1 8rem; min-width: 6rem; }
+    .reader-save-key { flex: 0 0 auto; }
+    .reader-key-hint { flex: 1 1 10rem; font-size: 0.78rem; color: var(--muted); }
+    .reader-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+    .reader-speed-wrap {
+      display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;
+      padding: 0.15rem 0.35rem; border-radius: 6px; border: 1px solid var(--border); background: rgba(0,0,0,0.12);
+    }
+    .reader-speed-wrap .reader-speed-heading { color: var(--muted); font-size: 0.78rem; font-weight: 600; margin: 0; }
+    .reader-speed-btn {
+      cursor: pointer; min-width: 2rem; padding: 0.3rem 0.45rem; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; font-weight: 700; line-height: 1;
+    }
+    .reader-speed-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .reader-speed-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    #readerSpeedValue {
+      min-width: 3rem; text-align: center; font-size: 0.82rem; font-variant-numeric: tabular-nums;
+      font-weight: 650; color: var(--text);
+    }
+    .reader-tools .read { background: var(--accent); color: #0a111a; }
+    .reader-tools .stop { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .reader-tools .read:disabled, .reader-tools .stop:disabled { opacity: 0.45; cursor: not-allowed; }
+    #readStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #readStatus.err { color: #f0a4a4; }
+    .reader-card-btn {
+      display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem; vertical-align: middle;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; border-radius: 5px;
+      border: 1px solid var(--border); background: transparent; color: var(--muted); white-space: nowrap;
+    }
+    .reader-card-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tabs { display: flex; gap: 0.4rem; margin: 0.9rem 0 0.2rem; border-bottom: 1px solid var(--border); }
+    .tab-btn {
+      cursor: pointer; padding: 0.45rem 0.9rem; font-size: 0.92rem; font-weight: 650;
+      background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none;
+      border-radius: 8px 8px 0 0; margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-color: var(--border); border-bottom: 1px solid var(--bg); background: var(--card, rgba(255,255,255,0.02)); }
+    .tab-pane[hidden] { display: none; }
+    .summary-wrap { margin-top: 0.9rem; }
+    #summaryText { font-size: 1rem; line-height: 1.65; color: #d5dde8; }
+    #summaryText p { margin: 0 0 0.9rem; }
+    .summary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.4rem 0 1rem; }
+    #summaryStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #summaryStatus.err { color: #f0a4a4; }
+    .summary-empty { color: var(--muted); }
+
+
+    .rebuild-select { flex: 0 1 12rem; min-width: 8rem; cursor: pointer; }
+    #rebuildStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #rebuildStatus.err { color: #f0a4a4; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Tin Việt Nam — tổng hợp RSS</h1>
+    <p class="meta">Cập nhật 2026-12-06 09:07 (UTC+7) · <span id="visibleCount">84</span> bài · <a class="full" href="../archive/">🕘 Lịch sử</a><br/>
+    <span class="submeta">Tóm tắt và nhóm chủ đề: Gemini (gemini-3.1-flash-lite), theo văn bản trích từ trang bài báo (không chỉ RSS). Tin Tuổi Trẻ (tuoitre.vn) hiển thị trước trong mục tin nổi bật.</span></p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="pane-news">Tin tức</button>
+      <button type="button" class="tab-btn" data-tab="pane-summary">Tổng hợp</button>
+    </div>
+    <div id="pane-news" class="tab-pane">
+    <div class="toolbar">
+      <label>Hiện bài trong
+        <input type="number" id="dayWindow" min="1" max="3650" value="1"/>
+        ngày gần nhất
+      </label>
+      <button type="button" class="apply" id="applyDays">Áp dụng</button>
+      <button type="button" class="reset" id="resetDays">Hiện tất cả</button>
+      <p class="filter-hint">Lọc theo ngày (server): 1 ngày gần nhất (UTC), chỉ bài có ngày parse được. Bài không có data-ts sẽ bị ẩn khi lọc. Nút Đọc tin: Azure AI Speech đọc các bản tóm tắt trên trang (giọng vi-VN-HoaiMyNeural / dự phòng vi-VN-NamMinhNeural); nhập khóa Azure + vùng ở ô phía trên.</p>
+<div class="reader-tools">
+      <div class="reader-key-row">
+        <label for="readerAzureKeyInput">Khóa Azure Speech</label>
+        <input type="password" id="readerAzureKeyInput" class="reader-api-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Khóa tài nguyên Speech"/>
+        <label for="readerAzureRegionInput">Vùng</label>
+        <input type="text" id="readerAzureRegionInput" class="reader-api-input reader-region-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="vd: southeastasia"/>
+        <button type="button" class="reset reader-save-key" id="saveReaderApiKey">Lưu</button>
+        <span id="readerKeySavedHint" class="reader-key-hint" aria-live="polite"></span>
+      </div>
+      <div class="reader-actions-row">
+        <button type="button" class="apply read" id="readNews">Đọc tin</button>
+        <button type="button" class="reset stop" id="prevRead" title="Đọc bài trước" disabled>⏮ Bài trước</button>
+        <button type="button" class="reset stop" id="stopRead" disabled>Dừng đọc</button>
+        <button type="button" class="reset stop" id="nextRead" title="Đọc bài tiếp theo" disabled>Bài sau ⏭</button>
+        <div class="reader-speed-wrap" role="group" aria-label="Tốc độ đọc">
+          <span class="reader-speed-heading">Tốc độ</span>
+          <button type="button" class="reader-speed-btn" id="readerSpeedDown" title="Chậm hơn" aria-label="Chậm hơn">−</button>
+          <span id="readerSpeedValue">1.0×</span>
+          <button type="button" class="reader-speed-btn" id="readerSpeedUp" title="Nhanh hơn" aria-label="Nhanh hơn">+</button>
+        </div>
+        <p id="readStatus"></p>
+      </div>
+    </div>
+<div class="reader-tools rebuild-tools">
+      <div class="reader-key-row">
+        <label for="rebuildTokenInput">GitHub token</label>
+        <input type="password" id="rebuildTokenInput" class="reader-api-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Token có quyền Actions ghi"/>
+        <button type="button" class="reset reader-save-key" id="saveRebuildToken">Lưu</button>
+        <span id="rebuildTokenHint" class="reader-key-hint" aria-live="polite"></span>
+      </div>
+      <div class="reader-actions-row">
+        <label for="rebuildWorkflow">Bản tin</label>
+        <select id="rebuildWorkflow" class="reader-api-input rebuild-select"><option value="vietnam-news-daily.yml" selected>Tin Việt Nam</option><option value="security-news-daily.yml">Tin an ninh mạng</option><option value="weekly-news-digest.yml">Tin hàng tuần</option></select>
+        <button type="button" class="apply read" id="rebuildRun">Tạo lại</button>
+        <p id="rebuildStatus"></p>
+      </div>
+    </div>
+    </div>
+<h2 class="digest-section">Tin nổi bật — Tuổi Trẻ Online</h2>
+<article class="card card-top" data-category="thể-thao" data-ts="1796515380000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-06T00:03:00+00:00">2026-12-06T00:03:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/afc-co-thay-doi-lon-viet-nam-them-thuan-loi-trong-viec-gianh-ve-world-cup-u17-100261205220141367.htm" rel="noopener noreferrer">AFC có thay đổi lớn, Việt Nam thêm thuận lợi trong việc giành vé World Cup U17</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Liên đoàn Bóng đá châu Á (AFC) vừa thông báo thay đổi thể thức vòng loại Giải U17 châu Á từ năm 2028, theo đó chia nhỏ quyền tổ chức cho 5 khu vực thay vì toàn châu lục. Thay đổi này giúp các đội tuyển Đông Nam Á, trong đó có Việt Nam, tránh được các đối thủ mạnh từ khu vực khác và gia tăng cơ hội góp mặt tại vòng chung kết, từ đó mở rộng đường đến World Cup U17.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/afc-co-thay-doi-lon-viet-nam-them-thuan-loi-trong-viec-gianh-ve-world-cup-u17-100261205220141367.htm" rel="noopener noreferrer">https://tuoitre.vn/afc-co-thay-doi-lon-viet-nam-them-thuan-loi-trong-viec-gianh-ve-world-cup-u17-100261205220141367.htm</a></p>
+</article>
+<article class="card card-top" data-category="thời-sự" data-ts="1796514300000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:45:00+00:00">2026-12-05T23:45:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/tong-bi-thu-chu-tich-nuoc-to-lam-du-chuong-trinh-nghe-thuat-chinh-luan-dac-biet-loi-the-non-song-100261205222537545.htm" rel="noopener noreferrer">Tổng Bí thư, Chủ tịch nước Tô Lâm dự chương trình nghệ thuật chính luận đặc biệt &#x27;Lời thề non sông&#x27;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Tối 5-12, Tổng Bí thư, Chủ tịch nước Tô Lâm cùng nhiều lãnh đạo Đảng, Nhà nước đã tham dự chương trình nghệ thuật chính luận đặc biệt &quot;Lời thề non sông&quot; tại sân vận động Mỹ Đình. Sự kiện được tổ chức nhằm kỷ niệm 80 năm Ngày Toàn quốc kháng chiến (19-12-2026), thu hút khoảng 50.000 khán giả với các tiết mục tái hiện hành trình lịch sử và tinh thần bảo vệ Tổ quốc.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/tong-bi-thu-chu-tich-nuoc-to-lam-du-chuong-trinh-nghe-thuat-chinh-luan-dac-biet-loi-the-non-song-100261205222537545.htm" rel="noopener noreferrer">https://tuoitre.vn/tong-bi-thu-chu-tich-nuoc-to-lam-du-chuong-trinh-nghe-thuat-chinh-luan-dac-biet-loi-the-non-song-100261205222537545.htm</a></p>
+</article>
+<article class="card card-top" data-category="văn-hóa-giải-trí" data-ts="1796513460000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:31:00+00:00">2026-12-05T23:31:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/nguoi-dep-philippines-dang-quang-miss-charm-2026-tra-my-dung-chan-o-top-22-100261206045625359.htm" rel="noopener noreferrer">Người đẹp Philippines đăng quang Miss Charm 2026, Trà My dừng chân ở top 22</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Trong đêm chung kết Miss Charm 2026 diễn ra tại TP.HCM tối 5-12, người đẹp Apriel Deguilmo Smith đến từ Philippines đã xuất sắc giành vương miện hoa hậu. Đại diện của Việt Nam là Nguyễn Ngọc Trà My dừng chân ở top 22, trong khi các danh hiệu á hậu lần lượt thuộc về đại diện Brazil và Indonesia.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/nguoi-dep-philippines-dang-quang-miss-charm-2026-tra-my-dung-chan-o-top-22-100261206045625359.htm" rel="noopener noreferrer">https://tuoitre.vn/nguoi-dep-philippines-dang-quang-miss-charm-2026-tra-my-dung-chan-o-top-22-100261206045625359.htm</a></p>
+</article>
+<article class="card card-top" data-category="thời-sự" data-ts="1796513280000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:28:00+00:00">2026-12-05T23:28:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/tau-ca-chim-tren-vung-bien-tphcm-16-thuyen-vien-duoc-tau-ban-vot-vao-bo-10026120606061178.htm" rel="noopener noreferrer">Tàu cá chìm trên vùng biển TP.HCM, 16 thuyền viên được tàu bạn vớt vào bờ</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Đồn Biên phòng Phước Tỉnh (TP.HCM) đã tiếp nhận và hỗ trợ 16 thuyền viên của tàu cá BTh 99531 TS sau khi tàu này bị chìm trên vùng biển thành phố. Các thuyền viên đã được một tàu cá khác cứu vớt an toàn, hiện cơ quan chức năng đang chăm sóc sức khỏe cho các nạn nhân và xác minh nguyên nhân vụ việc.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/tau-ca-chim-tren-vung-bien-tphcm-16-thuyen-vien-duoc-tau-ban-vot-vao-bo-10026120606061178.htm" rel="noopener noreferrer">https://tuoitre.vn/tau-ca-chim-tren-vung-bien-tphcm-16-thuyen-vien-duoc-tau-ban-vot-vao-bo-10026120606061178.htm</a></p>
+</article>
+<article class="card card-top" data-category="thế-giới" data-ts="1796513280000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:28:00+00:00">2026-12-05T23:28:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/tin-tuc-the-gioi-6-12-nga-neu-yeu-to-nuoc-ngoai-trong-drone-ukraine-my-thu-vu-khi-trong-khong-gian-100261206051302911.htm" rel="noopener noreferrer">Tin tức thế giới 6-12: Nga nêu &#x27;yếu tố nước ngoài&#x27; trong drone Ukraine; Mỹ thử vũ khí trong không gian</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Tổng thống Nga Vladimir Putin cáo buộc các linh kiện drone của Ukraine chủ yếu đến từ nước ngoài, trong khi Mỹ xác nhận đã bắt đầu thử nghiệm vũ khí trong không gian. Ngoài ra, các tin tức quốc tế đáng chú ý khác bao gồm lệnh ngừng bắn cục bộ tại nhà máy điện hạt nhân Zaporizhzhia và vụ tấn công khiến hơn 50 người thiệt mạng tại Nigeria.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/tin-tuc-the-gioi-6-12-nga-neu-yeu-to-nuoc-ngoai-trong-drone-ukraine-my-thu-vu-khi-trong-khong-gian-100261206051302911.htm" rel="noopener noreferrer">https://tuoitre.vn/tin-tuc-the-gioi-6-12-nga-neu-yeu-to-nuoc-ngoai-trong-drone-ukraine-my-thu-vu-khi-trong-khong-gian-100261206051302911.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796513040000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:24:00+00:00">2026-12-05T23:24:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/lich-thi-dau-bong-chuyen-dai-hoi-the-thao-toan-quoc-6-12-ngay-mo-man-tu-ket-100261206011506698.htm" rel="noopener noreferrer">Lịch thi đấu bóng chuyền Đại hội Thể thao toàn quốc 6-12: Ngày mở màn tứ kết</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Ngày 6-12, môn bóng chuyền tại Đại hội Thể thao toàn quốc 2026 chính thức bước vào vòng tứ kết tại Nhà thi đấu Rạch Miễu, TP.HCM. Các đội chủ nhà TP.HCM (cả nam và nữ) đều đặt mục tiêu giành chiến thắng để tiến vào bán kết và đảm bảo huy chương, bên cạnh các cặp đấu đáng chú ý khác.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/lich-thi-dau-bong-chuyen-dai-hoi-the-thao-toan-quoc-6-12-ngay-mo-man-tu-ket-100261206011506698.htm" rel="noopener noreferrer">https://tuoitre.vn/lich-thi-dau-bong-chuyen-dai-hoi-the-thao-toan-quoc-6-12-ngay-mo-man-tu-ket-100261206011506698.htm</a></p>
+</article>
+<article class="card card-top" data-category="thế-giới" data-ts="1796512920000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:22:00+00:00">2026-12-05T23:22:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/tong-thu-ky-lien-hop-quoc-de-xuat-my-chap-nhan-quyen-lam-giau-uranium-cua-iran-100261206043005093.htm" rel="noopener noreferrer">Tổng thư ký Liên hợp quốc đề xuất Mỹ chấp nhận quyền làm giàu uranium của Iran</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Tổng thư ký Liên hợp quốc Antonio Guterres đề xuất giải pháp cho xung đột Mỹ - Iran bằng cách yêu cầu Tehran mở lại eo biển Hormuz, đổi lại Washington chấp nhận quyền làm giàu uranium phục vụ mục đích dân sự của Iran. Đề xuất này dựa trên các quy định của Hiệp ước không phổ biến vũ khí hạt nhân (NPT) và yêu cầu sự giám sát quốc tế.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/tong-thu-ky-lien-hop-quoc-de-xuat-my-chap-nhan-quyen-lam-giau-uranium-cua-iran-100261206043005093.htm" rel="noopener noreferrer">https://tuoitre.vn/tong-thu-ky-lien-hop-quoc-de-xuat-my-chap-nhan-quyen-lam-giau-uranium-cua-iran-100261206043005093.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796512260000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:11:00+00:00">2026-12-05T23:11:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/haaland-ghi-ban-thang-thu-23-man-city-van-mat-2-diem-100261206044228806.htm" rel="noopener noreferrer">Haaland ghi bàn thắng thứ 23, Man City vẫn &#x27;mất&#x27; 2 điểm</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Dù tiền đạo Erling Haaland đã ghi bàn thắng thứ 23 trên mọi đấu trường mùa này từ chấm phạt đền, Manchester City vẫn bị Brentford cầm hòa 1-1 tại vòng 14 Premier League. Kết quả này khiến Man City bỏ lỡ cơ hội thu hẹp khoảng cách với đội đầu bảng Arsenal.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/haaland-ghi-ban-thang-thu-23-man-city-van-mat-2-diem-100261206044228806.htm" rel="noopener noreferrer">https://tuoitre.vn/haaland-ghi-ban-thang-thu-23-man-city-van-mat-2-diem-100261206044228806.htm</a></p>
+</article>
+<article class="card card-top" data-category="thế-giới" data-ts="1796512080000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T23:08:00+00:00">2026-12-05T23:08:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/thoi-bao-hoan-cau-trung-quoc-ceo-nvidia-jensen-huang-bi-nghi-si-my-hoi-nhung-cau-vo-ly-100261205224541272.htm" rel="noopener noreferrer">Thời báo Hoàn Cầu Trung Quốc: CEO Nvidia Jensen Huang bị nghị sĩ Mỹ &#x27;hỏi những câu vô lý&#x27;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Thời báo Hoàn Cầu của Trung Quốc đã chỉ trích các nghị sĩ Mỹ vì đặt những câu hỏi bị cho là &quot;vô lý&quot; và thiếu hiểu biết trong phiên điều trần của CEO Nvidia Jensen Huang. Trong khi đó, truyền thông Mỹ phân tích rằng ông Huang đã tỏ ra lúng túng trước các chất vấn về việc bán chip công nghệ cao cho Trung Quốc.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/thoi-bao-hoan-cau-trung-quoc-ceo-nvidia-jensen-huang-bi-nghi-si-my-hoi-nhung-cau-vo-ly-100261205224541272.htm" rel="noopener noreferrer">https://tuoitre.vn/thoi-bao-hoan-cau-trung-quoc-ceo-nvidia-jensen-huang-bi-nghi-si-my-hoi-nhung-cau-vo-ly-100261205224541272.htm</a></p>
+</article>
+<article class="card card-top" data-category="sức-khỏe" data-ts="1796511480000">
+  <header class="card-head">
+    <span class="badge">Sức khỏe</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T22:58:00+00:00">2026-12-05T22:58:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/tin-tuc-sang-6-12-tphcm-yeu-cau-giai-quyet-tinh-trang-thieu-thuoc-vac-xin-vat-tu-y-te-10026120519035222.htm" rel="noopener noreferrer">Tin tức sáng 6-12: TP.HCM yêu cầu giải quyết tình trạng thiếu thuốc, vắc xin, vật tư y tế</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>UBND TP.HCM đã chỉ đạo tập trung giải quyết tình trạng thiếu thuốc, vắc xin và vật tư y tế, đồng thời đẩy mạnh chuyển đổi số trong ngành y tế. Ngoài ra, thành phố cũng công bố kế hoạch tổ chức hội hoa xuân 2027 tại khu hồ Bán Nguyệt và thành lập hội đồng thẩm định tài liệu giáo dục địa phương.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/tin-tuc-sang-6-12-tphcm-yeu-cau-giai-quyet-tinh-trang-thieu-thuoc-vac-xin-vat-tu-y-te-10026120519035222.htm" rel="noopener noreferrer">https://tuoitre.vn/tin-tuc-sang-6-12-tphcm-yeu-cau-giai-quyet-tinh-trang-thieu-thuoc-vac-xin-vat-tu-y-te-10026120519035222.htm</a></p>
+</article>
+<article class="card card-top" data-category="khác" data-ts="1796497620000">
+  <header class="card-head">
+    <span class="badge">Khác</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T19:07:00+00:00">2026-12-05T19:07:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/thoi-tiet-hom-nay-6-12-ngay-cuoi-tuan-ca-nuoc-nang-rao-mot-so-noi-mua-chieu-100261205155411648.htm" rel="noopener noreferrer">Thời tiết hôm nay 6-12: Ngày cuối tuần cả nước nắng ráo, một số nơi mưa chiều</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Thời tiết ngày 6-12 trên cả nước nhìn chung ổn định với ban ngày trời nắng, sáng sớm có sương mù ở Bắc Bộ và từ Thanh Hóa đến Huế. Tuy nhiên, khu vực Nam Bộ và một số nơi khác có thể xuất hiện mưa rào và dông vào chiều tối; ngoài ra, vùng áp thấp trên Biển Đông cũng đang được theo dõi.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/thoi-tiet-hom-nay-6-12-ngay-cuoi-tuan-ca-nuoc-nang-rao-mot-so-noi-mua-chieu-100261205155411648.htm" rel="noopener noreferrer">https://tuoitre.vn/thoi-tiet-hom-nay-6-12-ngay-cuoi-tuan-ca-nuoc-nang-rao-mot-so-noi-mua-chieu-100261205155411648.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796487060000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T16:11:00+00:00">2026-12-05T16:11:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/tan-binh-bac-ninh-tiep-tuc-ghi-dau-an-o-v-league-100261205225015079.htm" rel="noopener noreferrer">Tân binh Bắc Ninh tiếp tục ghi dấu ấn ở V-League</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Tân binh Bắc Ninh tiếp tục gây ấn tượng tại V-League 2026-2027 khi giành chiến thắng 3-1 trước Hồng Lĩnh Hà Tĩnh ở vòng 10. Dù gặp khó khăn về lực lượng, đội bóng xứ Kinh Bắc đã thi đấu nỗ lực để vươn lên vị trí thứ 9 trên bảng xếp hạng.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/tan-binh-bac-ninh-tiep-tuc-ghi-dau-an-o-v-league-100261205225015079.htm" rel="noopener noreferrer">https://tuoitre.vn/tan-binh-bac-ninh-tiep-tuc-ghi-dau-an-o-v-league-100261205225015079.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796486880000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T16:08:00+00:00">2026-12-05T16:08:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/doi-pubg-mobile-viet-nam-gianh-tam-ve-vang-du-giai-tong-thuong-3-trieu-usd-100261205223248285.htm" rel="noopener noreferrer">Đội PUBG Mobile Việt Nam giành &#x27;tấm vé vàng&#x27; dự giải tổng thưởng 3 triệu USD</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Đội tuyển PUBG Mobile Việt Nam, Team Flash, đã xuất sắc giành quyền vào vòng chung kết Giải vô địch thế giới PUBG Mobile 2026 (PMGC) sau màn trình diễn ấn tượng tại vòng bảng. Với thành tích dẫn đầu bảng Green, đội tuyển Việt Nam đã vượt qua nhiều đối thủ mạnh và hiện đang tích cực chuẩn bị cho vòng chung kết diễn ra tại Istanbul (Thổ Nhĩ Kỳ) với tổng giải thưởng 3 triệu USD.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/doi-pubg-mobile-viet-nam-gianh-tam-ve-vang-du-giai-tong-thuong-3-trieu-usd-100261205223248285.htm" rel="noopener noreferrer">https://tuoitre.vn/doi-pubg-mobile-viet-nam-gianh-tam-ve-vang-du-giai-tong-thuong-3-trieu-usd-100261205223248285.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796486760000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T16:06:00+00:00">2026-12-05T16:06:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/xac-dinh-cap-dau-tu-ket-bong-chuyen-dai-hoi-the-thao-toan-quoc-100261205223949417.htm" rel="noopener noreferrer">Xác định cặp đấu tứ kết bóng chuyền Đại hội Thể thao toàn quốc</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Vòng bảng môn bóng chuyền tại Đại hội Thể thao toàn quốc 2026 đã chính thức khép lại, xác định các cặp đấu tứ kết cho cả nội dung nam và nữ. Đội bóng chuyền nam TP.HCM và nữ TP.HCM đều giành quyền đi tiếp với thành tích toàn thắng tại vòng bảng, hứa hẹn những trận đấu kịch tính ở vòng loại trực tiếp.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/xac-dinh-cap-dau-tu-ket-bong-chuyen-dai-hoi-the-thao-toan-quoc-100261205223949417.htm" rel="noopener noreferrer">https://tuoitre.vn/xac-dinh-cap-dau-tu-ket-bong-chuyen-dai-hoi-the-thao-toan-quoc-100261205223949417.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796485440000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T15:44:00+00:00">2026-12-05T15:44:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/minh-vuong-da-chinh-clb-cong-an-nhan-dan-noi-dai-chuoi-bat-bai-100261205221650871.htm" rel="noopener noreferrer">Minh Vương đá chính, CLB Công An Nhân Dân nối dài chuỗi bất bại</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Trong trận đấu tại vòng 11 Giải hạng nhất quốc gia 2026-2027, CLB Công An Nhân Dân đã có trận hòa 0-0 trước Thái Nguyên dù tiền vệ Trần Minh Vương đá chính và thi đấu nỗ lực. Kết quả này giúp đội bóng của HLV Nguyễn Đức Thắng nối dài chuỗi bất bại lên 4 vòng đấu và tiếp tục duy trì hy vọng trong cuộc đua thăng hạng lên V-League.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/minh-vuong-da-chinh-clb-cong-an-nhan-dan-noi-dai-chuoi-bat-bai-100261205221650871.htm" rel="noopener noreferrer">https://tuoitre.vn/minh-vuong-da-chinh-clb-cong-an-nhan-dan-noi-dai-chuoi-bat-bai-100261205221650871.htm</a></p>
+</article>
+<article class="card card-top" data-category="thế-giới" data-ts="1796484240000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T15:24:00+00:00">2026-12-05T15:24:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/iran-noi-khong-con-tin-my-canh-bao-tinh-hinh-rat-nguy-hiem-100261205220954021.htm" rel="noopener noreferrer">Iran nói không còn tin Mỹ, cảnh báo tình hình ‘rất nguy hiểm’</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Ngoại trưởng Iran Abbas Araghchi cảnh báo tình hình khu vực đang rất nguy hiểm và có thể vượt khỏi tầm kiểm soát bất cứ lúc nào do căng thẳng leo thang với Mỹ. Ông khẳng định Iran không còn tin tưởng Mỹ và nhấn mạnh đàm phán là con đường duy nhất, đồng thời bác bỏ các cáo buộc về việc tấn công cơ sở hạ tầng dân sự.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/iran-noi-khong-con-tin-my-canh-bao-tinh-hinh-rat-nguy-hiem-100261205220954021.htm" rel="noopener noreferrer">https://tuoitre.vn/iran-noi-khong-con-tin-my-canh-bao-tinh-hinh-rat-nguy-hiem-100261205220954021.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796484180000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T15:23:00+00:00">2026-12-05T15:23:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/chelsea-danh-bai-liverpool-3-0-tren-san-stamford-bridge-100261205215443019.htm" rel="noopener noreferrer">Chelsea đánh bại Liverpool 3-0 trên sân Stamford Bridge</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Chelsea đã giành chiến thắng thuyết phục 3-0 trước Liverpool tại vòng 14 Giải ngoại hạng Anh trên sân Stamford Bridge. Đội trưởng Moisés Caicedo mở tỉ số cho Chelsea, và lợi thế hơn người sau khi Bradley Barcola của Liverpool nhận thẻ đỏ đã giúp đội chủ nhà ghi thêm hai bàn thắng để ấn định kết quả.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/chelsea-danh-bai-liverpool-3-0-tren-san-stamford-bridge-100261205215443019.htm" rel="noopener noreferrer">https://tuoitre.vn/chelsea-danh-bai-liverpool-3-0-tren-san-stamford-bridge-100261205215443019.htm</a></p>
+</article>
+<article class="card card-top" data-category="thể-thao" data-ts="1796483760000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T15:16:00+00:00">2026-12-05T15:16:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/clb-hung-yen-tiep-tuc-dan-dau-giai-hang-nhat-100261205215240851.htm" rel="noopener noreferrer">CLB Hưng Yên tiếp tục dẫn đầu Giải hạng nhất</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>CLB Hưng Yên tiếp tục giữ vững ngôi đầu bảng Giải hạng nhất 2026-2027 sau chiến thắng 2-1 trước CLB Lâm Đồng tại vòng 11. Đây là chiến thắng thứ 4 liên tiếp của thầy trò HLV Bùi Đoàn Quang Huy, giúp họ duy trì khoảng cách 3 điểm với đội xếp thứ hai là Becamex TP.HCM.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/clb-hung-yen-tiep-tuc-dan-dau-giai-hang-nhat-100261205215240851.htm" rel="noopener noreferrer">https://tuoitre.vn/clb-hung-yen-tiep-tuc-dan-dau-giai-hang-nhat-100261205215240851.htm</a></p>
+</article>
+<article class="card card-top" data-category="văn-hóa-giải-trí" data-ts="1796483400000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T15:10:00+00:00">2026-12-05T15:10:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/kim-soo-hyun-nhan-giai-thuong-dau-tien-sau-hon-1-nam-vuong-be-boi-100261205215134901.htm" rel="noopener noreferrer">Kim Soo Hyun nhận giải thưởng đầu tiên sau hơn 1 năm vướng bê bối</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Nam diễn viên Kim Soo Hyun đã trở lại sân khấu tại lễ trao giải AAA 2026 và nhận giải thưởng Nghệ sĩ vượt thời gian sau hơn một năm tạm ngừng hoạt động vì bê bối đời tư. Sự kiện này đánh dấu bước tái xuất của anh sau khi được tuyên bố vô tội trong các cáo buộc liên quan đến Đạo luật Phúc lợi Trẻ em vào tháng 7-2026.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/kim-soo-hyun-nhan-giai-thuong-dau-tien-sau-hon-1-nam-vuong-be-boi-100261205215134901.htm" rel="noopener noreferrer">https://tuoitre.vn/kim-soo-hyun-nhan-giai-thuong-dau-tien-sau-hon-1-nam-vuong-be-boi-100261205215134901.htm</a></p>
+</article>
+<article class="card card-top" data-category="kinh-tế" data-ts="1796483340000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">Tuổi Trẻ Online</span>
+    <time datetime="2026-12-05T15:09:00+00:00">2026-12-05T15:09:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tuoitre.vn/lan-dau-moi-doanh-nghiep-quoc-te-den-tuan-le-du-lich-tphcm-khao-sat-lam-san-pham-100261205215358379.htm" rel="noopener noreferrer">Lần đầu mời doanh nghiệp quốc tế đến Tuần lễ Du lịch TP.HCM khảo sát làm sản phẩm</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Sở Du lịch TP.HCM lần đầu tiên kết hợp chương trình khảo sát điểm đến (Famtrip) cho các doanh nghiệp lữ hành Đức và Áo với Tuần lễ Du lịch TP.HCM 2026. Hoạt động này nhằm quảng bá hình ảnh, kết nối doanh nghiệp và phát triển các sản phẩm du lịch đặc trưng để thu hút khách quốc tế đến với thành phố.</p></section>
+  <p class="linkrow"><a class="full" href="https://tuoitre.vn/lan-dau-moi-doanh-nghiep-quoc-te-den-tuan-le-du-lich-tphcm-khao-sat-lam-san-pham-100261205215358379.htm" rel="noopener noreferrer">https://tuoitre.vn/lan-dau-moi-doanh-nghiep-quoc-te-den-tuan-le-du-lich-tphcm-khao-sat-lam-san-pham-100261205215358379.htm</a></p>
+</article>
+<h2 class="digest-section digest-section-muted">Tin từ các nguồn khác</h2>
+<article class="card" data-category="đời-sống" data-ts="1796522400000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T02:00:00+00:00">2026-12-06T02:00:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/cay-la-do-giua-pho-nha-giau-tphcm-bat-ngo-gay-sot-185261205145951377.htm" rel="noopener noreferrer">Cây lá đỏ giữa &#x27;phố nhà giàu&#x27; TP.HCM bất ngờ gây sốt</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Hình ảnh hàng cây lá đỏ tại khu vực công viên chung cư Vinhome Grand Park (TP.HCM) đang thu hút đông đảo người dân và giới trẻ đến chụp ảnh, tạo nên khung cảnh mùa thu lạ mắt giữa lòng thành phố. Người dân địa phương cho biết đây là cây sộp, có lá non màu đỏ, tạo nên điểm nhấn cảnh quan độc đáo trong khu đô thị.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/cay-la-do-giua-pho-nha-giau-tphcm-bat-ngo-gay-sot-185261205145951377.htm" rel="noopener noreferrer">https://thanhnien.vn/cay-la-do-giua-pho-nha-giau-tphcm-bat-ngo-gay-sot-185261205145951377.htm</a></p>
+</article>
+<article class="card" data-category="văn-hóa-giải-trí" data-ts="1796522400000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T02:00:00+00:00">2026-12-06T02:00:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/chieu-ben-song-hoai-truyen-ngan-cua-hoang-nhat-tuyen-185261205202547203.htm" rel="noopener noreferrer">Chiều bên sông Hoài - Truyện ngắn của Hoàng Nhật Tuyên</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Truyện ngắn &#x27;Chiều bên sông Hoài&#x27; của tác giả Hoàng Nhật Tuyên kể về ký ức của ông Duy về mối tình thời học trò tại Hội An. Câu chuyện tái hiện những buổi chiều bên dòng sông Hoài, nơi ông từng gặp và dành tình cảm cho cô nữ sinh tên An My, trước khi cuộc sống thay đổi và đưa họ đi những ngả đường khác nhau.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/chieu-ben-song-hoai-truyen-ngan-cua-hoang-nhat-tuyen-185261205202547203.htm" rel="noopener noreferrer">https://thanhnien.vn/chieu-ben-song-hoai-truyen-ngan-cua-hoang-nhat-tuyen-185261205202547203.htm</a></p>
+</article>
+<article class="card" data-category="văn-hóa-giải-trí" data-ts="1796522100000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T01:55:00+00:00">2026-12-06T01:55:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/tra-my-truot-top-11-my-nhan-philippines-dang-quang-miss-charm-2026-18526120608372566.htm" rel="noopener noreferrer">Trà My trượt top 11, mỹ nhân Philippines đăng quang Miss Charm 2026</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Người đẹp Philippines, Apriel Deguilmo Smith, đã đăng quang ngôi vị cao nhất tại cuộc thi Miss Charm 2026 diễn ra tại TP.HCM. Đại diện Việt Nam, Nguyễn Ngọc Trà My, đã nỗ lực thi đấu và lọt vào top 22 chung cuộc nhưng không thể tiến sâu hơn vào top 11.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/tra-my-truot-top-11-my-nhan-philippines-dang-quang-miss-charm-2026-18526120608372566.htm" rel="noopener noreferrer">https://thanhnien.vn/tra-my-truot-top-11-my-nhan-philippines-dang-quang-miss-charm-2026-18526120608372566.htm</a></p>
+</article>
+<article class="card" data-category="thế-giới" data-ts="1796519880000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T01:18:00+00:00">2026-12-06T01:18:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/tay-sung-tan-cong-khu-mo-vang-o-pakistan-doi-dau-voi-quan-doi-suot-24-gio-185261206080401178.htm" rel="noopener noreferrer">Tay súng tấn công khu mỏ vàng ở Pakistan, đối đầu với quân đội suốt 24 giờ</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Một nhóm tay súng đã tấn công dự án khai thác vàng và đồng Reko Diq tại tỉnh Balochistan, Pakistan, dẫn đến cuộc đối đầu kéo dài 24 giờ với quân đội. Vụ tấn công khiến 3 công dân nước ngoài, 5 dân thường Pakistan và 1 binh sĩ thiệt mạng, đồng thời tất cả 7 kẻ tấn công cũng bị tiêu diệt trong chiến dịch giải cứu.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/tay-sung-tan-cong-khu-mo-vang-o-pakistan-doi-dau-voi-quan-doi-suot-24-gio-185261206080401178.htm" rel="noopener noreferrer">https://thanhnien.vn/tay-sung-tan-cong-khu-mo-vang-o-pakistan-doi-dau-voi-quan-doi-suot-24-gio-185261206080401178.htm</a></p>
+</article>
+<article class="card" data-category="văn-hóa-giải-trí" data-ts="1796519760000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T01:16:00+00:00">2026-12-06T01:16:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/thieng-lieng-mai-loi-the-non-song-185261205235205658.htm" rel="noopener noreferrer">Thiêng liêng mãi Lời thề non sông</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Chương trình nghệ thuật chính luận &quot;Lời thề non sông&quot; đã diễn ra tối 5.12 tại Sân vận động Mỹ Đình (Hà Nội) nhằm kỷ niệm 80 năm Ngày toàn quốc kháng chiến và các ngày lễ lớn của Quân đội nhân dân Việt Nam. Sự kiện quy tụ đông đảo nghệ sĩ nổi tiếng, tái hiện hào khí giữ nước và tinh thần sẵn sàng nhận nhiệm vụ của các thế hệ người lính.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/thieng-lieng-mai-loi-the-non-song-185261205235205658.htm" rel="noopener noreferrer">https://thanhnien.vn/thieng-lieng-mai-loi-the-non-song-185261205235205658.htm</a></p>
+</article>
+<article class="card" data-category="thế-giới" data-ts="1796519100000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T01:05:00+00:00">2026-12-06T01:05:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/an-do-trien-khai-biet-kich-linh-ban-tia-uav-san-cop-song-chuong-185261206075250665.htm" rel="noopener noreferrer">Ấn Độ triển khai biệt kích, lính bắn tỉa, UAV &#x27;săn&#x27; cọp sổng chuồng</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bang Tamil Nadu (Ấn Độ) đang huy động lực lượng đặc nhiệm, lính bắn tỉa và máy bay không người lái để truy tìm một con cọp sổng chuồng từ công viên động vật học Arignar Anna. Con cọp này từng được bắt giữ trước đó do tấn công người và hiện giới chức đang nỗ lực tìm kiếm để đảm bảo an toàn.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/an-do-trien-khai-biet-kich-linh-ban-tia-uav-san-cop-song-chuong-185261206075250665.htm" rel="noopener noreferrer">https://thanhnien.vn/an-do-trien-khai-biet-kich-linh-ban-tia-uav-san-cop-song-chuong-185261206075250665.htm</a></p>
+</article>
+<article class="card" data-category="kinh-tế" data-ts="1796518860000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T01:01:00+00:00">2026-12-06T01:01:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/de-xuat-co-che-tu-dong-dong-ma-so-thue-18526120514542124.htm" rel="noopener noreferrer">Đề xuất cơ chế tự động đóng mã số thuế</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Trước tình trạng nhiều người gặp khó khăn khi bị tạm hoãn xuất cảnh do nợ thuế, chuyên gia kiến nghị cơ quan chức năng xây dựng cơ chế tự động đóng mã số thuế cho các doanh nghiệp đã ngừng hoạt động lâu năm. Giải pháp này nhằm đơn giản hóa thủ tục hành chính, giúp người dân, đặc biệt là kiều bào, giải quyết nghĩa vụ thuế nhanh chóng và thuận tiện hơn.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/de-xuat-co-che-tu-dong-dong-ma-so-thue-18526120514542124.htm" rel="noopener noreferrer">https://thanhnien.vn/de-xuat-co-che-tu-dong-dong-ma-so-thue-18526120514542124.htm</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796518800000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T01:00:00+00:00">2026-12-06T01:00:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/ca-canh-gia-len-den-hang-tram-trieu-dong-nhieu-nguoi-den-day-de-ngam-185261205153310981.htm" rel="noopener noreferrer">Cá cảnh giá lên đến hàng trăm triệu đồng, nhiều người đến đây để ngắm</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Một triển lãm sinh vật cảnh tại TP.HCM đang thu hút đông đảo người dân đến tham quan, chiêm ngưỡng những cá thể cá rồng có giá trị từ hàng chục đến hàng trăm triệu đồng. Sự kiện không chỉ là nơi trưng bày các loài cá quý hiếm mà còn là dịp để những người đam mê thú cưng giao lưu và tìm hiểu về cách chăm sóc.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/ca-canh-gia-len-den-hang-tram-trieu-dong-nhieu-nguoi-den-day-de-ngam-185261205153310981.htm" rel="noopener noreferrer">https://thanhnien.vn/ca-canh-gia-len-den-hang-tram-trieu-dong-nhieu-nguoi-den-day-de-ngam-185261205153310981.htm</a></p>
+</article>
+<article class="card" data-category="văn-hóa-giải-trí" data-ts="1796518560000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T00:56:00+00:00">2026-12-06T00:56:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/cuoc-song-cua-suboi-sau-hon-15-nam-lam-rapper-185261205204836992.htm" rel="noopener noreferrer">Cuộc sống của Suboi sau hơn 15 năm làm rapper</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Sau hơn 15 năm hoạt động nghệ thuật, rapper Suboi vẫn giữ vững phong cách âm nhạc cá tính và không chạy theo xu hướng nhất thời. Nữ nghệ sĩ chia sẻ cô chọn cách quan sát đời sống để làm chất liệu sáng tạo, đồng thời duy trì sự bền bỉ trong sự nghiệp thay vì xuất hiện dày đặc trên truyền thông.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/cuoc-song-cua-suboi-sau-hon-15-nam-lam-rapper-185261205204836992.htm" rel="noopener noreferrer">https://thanhnien.vn/cuoc-song-cua-suboi-sau-hon-15-nam-lam-rapper-185261205204836992.htm</a></p>
+</article>
+<article class="card" data-category="thế-giới" data-ts="1796518080000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Thanh Niên</span>
+    <time datetime="2026-12-06T00:48:00+00:00">2026-12-06T00:48:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thanhnien.vn/khach-viet-du-lich-an-do-duoc-mien-phi-thi-thuc-dien-tu-30-ngay-185261205193838678.htm" rel="noopener noreferrer">Khách Việt du lịch Ấn Độ được miễn phí thị thực điện tử 30 ngày</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bộ Du lịch và Văn hóa Ấn Độ vừa xác nhận chính sách miễn phí thị thực điện tử (e-visa) du lịch 30 ngày cho công dân thuộc 11 quốc gia ASEAN, trong đó có Việt Nam. Chính sách này nhằm tạo điều kiện thuận lợi, tiết kiệm chi phí và linh hoạt hơn cho du khách khi đến tham quan Ấn Độ.</p></section>
+  <p class="linkrow"><a class="full" href="https://thanhnien.vn/khach-viet-du-lich-an-do-duoc-mien-phi-thi-thuc-dien-tu-30-ngay-185261205193838678.htm" rel="noopener noreferrer">https://thanhnien.vn/khach-viet-du-lich-an-do-duoc-mien-phi-thi-thuc-dien-tu-30-ngay-185261205193838678.htm</a></p>
+</article>
+<article class="card" data-category="thể-thao" data-ts="1796517202000">
+  <header class="card-head">
+    <span class="badge">Thể thao</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:33:22+00:00">2026-12-06T00:33:22+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/the-thao/thang-dam-celta-vigo-barcelona-bo-xa-real-madrid-den-9-diem-20261206071930088.htm" rel="noopener noreferrer">Thắng đậm Celta Vigo, Barcelona bỏ xa Real Madrid đến 9 điểm</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Trong khuôn khổ vòng 15 La Liga, Barcelona đã giành chiến thắng thuyết phục 4-1 trước Celta Vigo trên sân nhà Nou Camp. Kết quả này giúp đội bóng củng cố vững chắc ngôi đầu bảng và nới rộng khoảng cách với đối thủ bám đuổi Real Madrid lên 9 điểm.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/the-thao/thang-dam-celta-vigo-barcelona-bo-xa-real-madrid-den-9-diem-20261206071930088.htm" rel="noopener noreferrer">https://dantri.com.vn/the-thao/thang-dam-celta-vigo-barcelona-bo-xa-real-madrid-den-9-diem-20261206071930088.htm</a></p>
+</article>
+<article class="card" data-category="pháp-luật" data-ts="1796517000000">
+  <header class="card-head">
+    <span class="badge">Pháp luật</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:30:00+00:00">2026-12-06T00:30:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/phap-luat/bi-hai-noi-khong-the-cho-shark-thuy-tra-no-o-kiep-sau-20261206064547584.htm" rel="noopener noreferrer">Bị hại nói không thể chờ Shark Thủy trả nợ ở kiếp sau</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Tại phiên tòa xét xử Shark Thủy, nhiều bị hại bày tỏ sự bức xúc trước phát ngôn của bị cáo về việc sẽ trả nợ ở &quot;kiếp sau&quot;. Các nạn nhân, phần lớn là người cao tuổi, tha thiết mong muốn tòa án có biện pháp buộc bị cáo khắc phục hậu quả để họ sớm lấy lại tài sản tích cóp cả đời.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/phap-luat/bi-hai-noi-khong-the-cho-shark-thuy-tra-no-o-kiep-sau-20261206064547584.htm" rel="noopener noreferrer">https://dantri.com.vn/phap-luat/bi-hai-noi-khong-the-cho-shark-thuy-tra-no-o-kiep-sau-20261206064547584.htm</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796516953000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:29:13+00:00">2026-12-06T00:29:13+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/doi-song/chuyen-it-nguoi-biet-ve-con-gai-noi-loan-nhat-cua-vua-song-bac-macau-20261204224352904.htm" rel="noopener noreferrer">Chuyện ít người biết về con gái nổi loạn nhất của &quot;vua sòng bạc Macau&quot;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Hà Siêu Nghi, con gái của cố tỷ phú sòng bạc Macau Hà Hồng Sân, được biết đến là người có lối đi riêng khi từ bỏ con đường kinh doanh gia tộc để theo đuổi đam mê nghệ thuật. Dù không nối nghiệp cha, cô vẫn nhận được sự ủng hộ từ gia đình và khẳng định dấu ấn cá nhân thông qua âm nhạc, diễn xuất và sản xuất phim.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/doi-song/chuyen-it-nguoi-biet-ve-con-gai-noi-loan-nhat-cua-vua-song-bac-macau-20261204224352904.htm" rel="noopener noreferrer">https://dantri.com.vn/doi-song/chuyen-it-nguoi-biet-ve-con-gai-noi-loan-nhat-cua-vua-song-bac-macau-20261204224352904.htm</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796516940000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:29:00+00:00">2026-12-06T00:29:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/noi-vu/ha-noi-de-xuat-lo-trinh-tinh-gian-bien-che-trong-5-nam-toi-20261205215958875.htm" rel="noopener noreferrer">Hà Nội đề xuất lộ trình tinh giản biên chế trong 5 năm tới</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>UBND TP Hà Nội vừa đề xuất lộ trình tinh giản biên chế công chức và viên chức hưởng lương ngân sách nhà nước trong giai đoạn 2027-2031. Theo kế hoạch, thành phố dự kiến cắt giảm tỷ lệ biên chế nhất định thông qua các đợt điều chỉnh, đồng thời gắn việc giảm biên chế với nâng cao mức tự chủ tài chính tại các đơn vị sự nghiệp công lập.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/noi-vu/ha-noi-de-xuat-lo-trinh-tinh-gian-bien-che-trong-5-nam-toi-20261205215958875.htm" rel="noopener noreferrer">https://dantri.com.vn/noi-vu/ha-noi-de-xuat-lo-trinh-tinh-gian-bien-che-trong-5-nam-toi-20261205215958875.htm</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796516901000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:28:21+00:00">2026-12-06T00:28:21+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/o-to-xe-may/rolls-royce-phantom-va-cham-xe-khach-khi-vuot-xe-tai-hu-hong-nang-phan-dau-20261205203108996.htm" rel="noopener noreferrer">Rolls-Royce Phantom va chạm xe khách khi vượt xe tải, hư hỏng nặng phần đầu</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Một chiếc Rolls-Royce Phantom đã bị hư hỏng nặng phần đầu sau va chạm với xe khách tại lối dẫn lên cầu Vĩnh Tuy (Hà Nội) vào chiều 5/12. Nguyên nhân ban đầu được cho là do khuất tầm nhìn khi cả hai phương tiện cùng chuyển hướng để vượt xe tải, dẫn đến tình huống va chạm đáng tiếc.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/o-to-xe-may/rolls-royce-phantom-va-cham-xe-khach-khi-vuot-xe-tai-hu-hong-nang-phan-dau-20261205203108996.htm" rel="noopener noreferrer">https://dantri.com.vn/o-to-xe-may/rolls-royce-phantom-va-cham-xe-khach-khi-vuot-xe-tai-hu-hong-nang-phan-dau-20261205203108996.htm</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796516872000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:27:52+00:00">2026-12-06T00:27:52+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/o-to-xe-may/mitsubishi-trang-bi-man-hinh-lon-hon-cho-pajero-sport-moi-20261205234037962.htm" rel="noopener noreferrer">Mitsubishi trang bị màn hình lớn hơn cho Pajero Sport mới</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Mitsubishi vừa thực hiện nâng cấp cho mẫu SUV Pajero Sport phiên bản 2027 tại thị trường Thái Lan và Indonesia với điểm nhấn là màn hình giải trí cảm ứng 12,6 inch đặt dọc. Mặc dù không thay đổi về hệ truyền động, những cải tiến về trang bị nội thất này nhằm giúp mẫu xe duy trì sức cạnh tranh trong phân khúc SUV ba hàng ghế.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/o-to-xe-may/mitsubishi-trang-bi-man-hinh-lon-hon-cho-pajero-sport-moi-20261205234037962.htm" rel="noopener noreferrer">https://dantri.com.vn/o-to-xe-may/mitsubishi-trang-bi-man-hinh-lon-hon-cho-pajero-sport-moi-20261205234037962.htm</a></p>
+</article>
+<article class="card" data-category="văn-hóa-giải-trí" data-ts="1796516640000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:24:00+00:00">2026-12-06T00:24:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/dt360/khach-nuoc-ngoai-thich-thu-trai-nghiem-viet-phuc-giua-long-tphcm-20261205231346517.htm" rel="noopener noreferrer">Khách nước ngoài thích thú trải nghiệm Việt phục giữa lòng TPHCM</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Nội dung bài viết không hiển thị đầy đủ thông tin chi tiết về sự kiện. Tiêu đề đề cập đến việc khách nước ngoài có trải nghiệm thú vị với Việt phục tại TPHCM.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/dt360/khach-nuoc-ngoai-thich-thu-trai-nghiem-viet-phuc-giua-long-tphcm-20261205231346517.htm" rel="noopener noreferrer">https://dantri.com.vn/dt360/khach-nuoc-ngoai-thich-thu-trai-nghiem-viet-phuc-giua-long-tphcm-20261205231346517.htm</a></p>
+</article>
+<article class="card" data-category="sức-khỏe" data-ts="1796516401000">
+  <header class="card-head">
+    <span class="badge">Sức khỏe</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:20:01+00:00">2026-12-06T00:20:01+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/suc-khoe/gan-mot-nua-so-ca-ung-thu-co-the-phong-ngua-lien-quan-den-2-thoi-quen-nay-20261202002145456.htm" rel="noopener noreferrer">Gần một nửa số ca ung thư có thể phòng ngừa liên quan đến 2 thói quen này</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Một phân tích từ Tổ chức Y tế Thế giới (WHO) chỉ ra rằng hút thuốc lá và uống rượu bia là hai yếu tố liên quan đến gần một nửa số ca ung thư có thể phòng ngừa được trên toàn cầu. Ngoài ra, việc thay đổi các thói quen sinh hoạt khác như kiểm soát cân nặng, tăng cường vận động và giảm thiểu tiếp xúc với ô nhiễm cũng giúp ngăn chặn đáng kể nguy cơ mắc bệnh.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/suc-khoe/gan-mot-nua-so-ca-ung-thu-co-the-phong-ngua-lien-quan-den-2-thoi-quen-nay-20261202002145456.htm" rel="noopener noreferrer">https://dantri.com.vn/suc-khoe/gan-mot-nua-so-ca-ung-thu-co-the-phong-ngua-lien-quan-den-2-thoi-quen-nay-20261202002145456.htm</a></p>
+</article>
+<article class="card" data-category="sức-khỏe" data-ts="1796516341000">
+  <header class="card-head">
+    <span class="badge">Sức khỏe</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:19:01+00:00">2026-12-06T00:19:01+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/suc-khoe/ha-noi-co-ca-dau-mua-khi-dieu-can-biet-ve-dich-benh-xuat-hien-o-nhieu-nuoc-20261205144845777.htm" rel="noopener noreferrer">Hà Nội có ca đậu mùa khỉ: Điều cần biết về dịch bệnh xuất hiện ở nhiều nước</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Hà Nội vừa ghi nhận 3 trường hợp mắc bệnh đậu mùa khỉ (mpox) đầu tiên trong năm 2026, hiện cơ quan chức năng đang tích cực điều tra nguồn lây và triển khai các biện pháp phòng dịch. Người dân cần nắm rõ đường lây truyền qua tiếp xúc gần và các dấu hiệu nhận biết để chủ động phòng ngừa, đi khám kịp thời khi có triệu chứng.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/suc-khoe/ha-noi-co-ca-dau-mua-khi-dieu-can-biet-ve-dich-benh-xuat-hien-o-nhieu-nuoc-20261205144845777.htm" rel="noopener noreferrer">https://dantri.com.vn/suc-khoe/ha-noi-co-ca-dau-mua-khi-dieu-can-biet-ve-dich-benh-xuat-hien-o-nhieu-nuoc-20261205144845777.htm</a></p>
+</article>
+<article class="card" data-category="thế-giới" data-ts="1796516257000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Dân Trí</span>
+    <time datetime="2026-12-06T00:17:37+00:00">2026-12-06T00:17:37+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://dantri.com.vn/the-gioi/quan-doi-my-lan-dau-tien-xu-tu-pham-nhan-trong-65-nam-qua-20261206070911002.htm" rel="noopener noreferrer">Quân đội Mỹ lần đầu tiên xử tử phạm nhân trong 65 năm qua</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Quân đội Mỹ vừa thực hiện vụ thi hành án tử hình bằng hình thức xử bắn đối với Nidal Hasan, cựu bác sĩ tâm thần từng sát hại 13 người tại căn cứ Fort Hood vào năm 2009. Đây là vụ xử tử đầu tiên do quân đội Mỹ tiến hành trong suốt 65 năm qua.</p></section>
+  <p class="linkrow"><a class="full" href="https://dantri.com.vn/the-gioi/quan-doi-my-lan-dau-tien-xu-tu-pham-nhan-trong-65-nam-qua-20261206070911002.htm" rel="noopener noreferrer">https://dantri.com.vn/the-gioi/quan-doi-my-lan-dau-tien-xu-tu-pham-nhan-trong-65-nam-qua-20261206070911002.htm</a></p>
+</article>
+<article class="card" data-category="văn-hóa-giải-trí" data-ts="1796461932000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T09:12:12+00:00">2026-12-05T09:12:12+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/khan-gia-phan-khich-xem-drift-tai-vietnam-mobility-show-5152746.html" rel="noopener noreferrer">Khán giả phấn khích xem drift tại Vietnam Mobility Show</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Tại sự kiện Vietnam Mobility Show, đông đảo khán giả đã tập trung theo dõi và cổ vũ cho các màn trình diễn drift xe tốc độ cao đầy kịch tính. Các màn đốt lốp và xoay xe điêu luyện đã mang lại không khí phấn khích cho người xem.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/khan-gia-phan-khich-xem-drift-tai-vietnam-mobility-show-5152746.html" rel="noopener noreferrer">https://vnexpress.net/khan-gia-phan-khich-xem-drift-tai-vietnam-mobility-show-5152746.html</a></p>
+</article>
+<article class="card" data-category="thế-giới" data-ts="1796461532000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T09:05:32+00:00">2026-12-05T09:05:32+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/iran-noi-tiem-kich-f-16-my-bi-dong-doi-ban-nham-5152728.html" rel="noopener noreferrer">Iran nói tiêm kích F-16 Mỹ bị đồng đội bắn nhầm</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Phía Iran cho rằng chiến đấu cơ F-16 của Mỹ rơi gần eo biển Hormuz là do bị một tiêm kích khác của Mỹ bắn nhầm trong quá trình tác chiến. Trong khi đó, Bộ tư lệnh Trung tâm Mỹ (CENTCOM) xác nhận đã giải cứu thành công phi công và đang tiến hành điều tra nguyên nhân chính xác của sự việc.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/iran-noi-tiem-kich-f-16-my-bi-dong-doi-ban-nham-5152728.html" rel="noopener noreferrer">https://vnexpress.net/iran-noi-tiem-kich-f-16-my-bi-dong-doi-ban-nham-5152728.html</a></p>
+</article>
+<article class="card" data-category="pháp-luật" data-ts="1796461064000">
+  <header class="card-head">
+    <span class="badge">Pháp luật</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T08:57:44+00:00">2026-12-05T08:57:44+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/nghi-pham-cuop-20-700-usd-gan-san-golf-long-bien-bi-bat-5152747.html" rel="noopener noreferrer">Nghi phạm cướp 20.700 USD gần sân golf Long Biên bị bắt</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Công an Hà Nội đã bắt giữ hai nghi phạm Nguyễn Đình Phong và Vương Văn Trình vì hành vi dùng bình xịt hơi cay để cướp 20.700 USD của một người phụ nữ gần sân golf Long Biên. Ngoài ra, hai đối tượng khác cũng bị khởi tố với cáo buộc che giấu tội phạm trong quá trình các nghi phạm bỏ trốn.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/nghi-pham-cuop-20-700-usd-gan-san-golf-long-bien-bi-bat-5152747.html" rel="noopener noreferrer">https://vnexpress.net/nghi-pham-cuop-20-700-usd-gan-san-golf-long-bien-bi-bat-5152747.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796460739000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T08:52:19+00:00">2026-12-05T08:52:19+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/xay-moi-cong-trinh-tuong-niem-lon-phai-bao-cao-bo-chinh-tri-ban-bi-thu-5152714.html" rel="noopener noreferrer">Xây mới công trình tưởng niệm lớn phải báo cáo Bộ Chính trị, Ban Bí thư</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bộ Chính trị vừa ban hành Chỉ thị 19, yêu cầu các công trình tưởng niệm có quy mô lớn và ý nghĩa quốc gia khi xây mới phải xin chủ trương từ Bộ Chính trị, Ban Bí thư. Chỉ thị nhấn mạnh việc ưu tiên bảo tồn các công trình hiện có, đồng thời đảm bảo các dự án đầu tư mới phải thiết thực, tránh phô trương và lãng phí.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/xay-moi-cong-trinh-tuong-niem-lon-phai-bao-cao-bo-chinh-tri-ban-bi-thu-5152714.html" rel="noopener noreferrer">https://vnexpress.net/xay-moi-cong-trinh-tuong-niem-lon-phai-bao-cao-bo-chinh-tri-ban-bi-thu-5152714.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796460014000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T08:40:14+00:00">2026-12-05T08:40:14+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/nam-sinh-lop-8-bi-nuoc-cuon-tren-duong-qua-oc-dao-5152732.html" rel="noopener noreferrer">Nam sinh lớp 8 bị nước cuốn trên đường qua ốc đảo</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Một nam sinh lớp 8 tại Quảng Ngãi đã bị dòng nước chảy xiết cuốn trôi khi đang dắt xe qua đường tràn vào ốc đảo Ân Phú. Hiện lực lượng chức năng đang nỗ lực tìm kiếm nạn nhân, tuy nhiên công tác cứu hộ gặp nhiều khó khăn do địa hình và thời tiết.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/nam-sinh-lop-8-bi-nuoc-cuon-tren-duong-qua-oc-dao-5152732.html" rel="noopener noreferrer">https://vnexpress.net/nam-sinh-lop-8-bi-nuoc-cuon-tren-duong-qua-oc-dao-5152732.html</a></p>
+</article>
+<article class="card" data-category="kinh-tế" data-ts="1796459651000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T08:34:11+00:00">2026-12-05T08:34:11+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/vi-sao-trung-quoc-tang-manh-nhap-nong-san-viet-5152408.html" rel="noopener noreferrer">Vì sao Trung Quốc tăng mạnh nhập nông sản Việt?</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Trung Quốc hiện là thị trường nhập khẩu nông, lâm, thủy sản lớn nhất của Việt Nam với kim ngạch tăng trưởng mạnh trong 11 tháng qua. Lợi thế về khoảng cách địa lý, chi phí logistics thấp cùng việc nâng cao chất lượng sản phẩm đã giúp nông sản Việt cạnh tranh tốt và đáp ứng được nhu cầu ngày càng cao tại thị trường này.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/vi-sao-trung-quoc-tang-manh-nhap-nong-san-viet-5152408.html" rel="noopener noreferrer">https://vnexpress.net/vi-sao-trung-quoc-tang-manh-nhap-nong-san-viet-5152408.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796454843000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T07:14:03+00:00">2026-12-05T07:14:03+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/nan-nhan-vu-no-o-tp-hcm-tran-nha-sap-de-len-vo-chong-toi-5152702.html" rel="noopener noreferrer">Nạn nhân vụ nổ ở TP HCM: &#x27;Trần nhà sập đè lên vợ chồng tôi&#x27;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Nội dung bài viết không hiển thị đầy đủ thông tin chi tiết về vụ việc. Tiêu đề đề cập đến lời kể của nạn nhân trong một vụ nổ tại TP.HCM.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/nan-nhan-vu-no-o-tp-hcm-tran-nha-sap-de-len-vo-chong-toi-5152702.html" rel="noopener noreferrer">https://vnexpress.net/nan-nhan-vu-no-o-tp-hcm-tran-nha-sap-de-len-vo-chong-toi-5152702.html</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796453712000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T06:55:12+00:00">2026-12-05T06:55:12+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/nguoi-cuu-nan-truoc-mui-tau-hoa-tu-choi-nhan-quyen-gop-5152705.html" rel="noopener noreferrer">Người cứu nạn trước mũi tàu hỏa từ chối nhận quyên góp</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Ông Thân Nhơn, người đã dũng cảm lao vào đường ray cứu một người gặp nạn trước mũi tàu hỏa tại Đà Nẵng, đã từ chối nhận tiền quyên góp từ các nhà hảo tâm. Ông chia sẻ gia đình mình vẫn đủ sống và hành động cứu người xuất phát từ tâm, không mong cầu vật chất.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/nguoi-cuu-nan-truoc-mui-tau-hoa-tu-choi-nhan-quyen-gop-5152705.html" rel="noopener noreferrer">https://vnexpress.net/nguoi-cuu-nan-truoc-mui-tau-hoa-tu-choi-nhan-quyen-gop-5152705.html</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796450836000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T06:07:16+00:00">2026-12-05T06:07:16+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/starlink-giam-mot-nua-gia-thiet-bi-tai-viet-nam-5152698.html" rel="noopener noreferrer">Starlink giảm một nửa giá thiết bị tại Việt Nam</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Starlink vừa thông báo giảm 50% giá cho hai thiết bị Internet vệ tinh tại Việt Nam, đưa mức chi phí ban đầu cho người dùng xuống dưới 5 triệu đồng. Đây là chương trình ưu đãi có thời hạn nhằm mở rộng dịch vụ Internet vệ tinh của SpaceX tại thị trường Việt Nam.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/starlink-giam-mot-nua-gia-thiet-bi-tai-viet-nam-5152698.html" rel="noopener noreferrer">https://vnexpress.net/starlink-giam-mot-nua-gia-thiet-bi-tai-viet-nam-5152698.html</a></p>
+</article>
+<article class="card" data-category="kinh-tế" data-ts="1796437782000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">VnExpress — Tin nổi bật</span>
+    <time datetime="2026-12-05T02:29:42+00:00">2026-12-05T02:29:42+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vnexpress.net/khai-mac-vietnam-mobility-show-2026-5152194-tong-thuat.html" rel="noopener noreferrer">Gần 100 mẫu xe mới ra mắt &#x27;Vietnam Mobility Show 2026&#x27;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Triển lãm Vietnam Mobility Show 2026 đã khai mạc tại Hà Nội với sự góp mặt của hơn 40 thương hiệu ôtô, xe máy và phụ trợ, trưng bày khoảng 100 mẫu xe mới. Sự kiện năm nay nhấn mạnh vào xu hướng di chuyển xanh, bền vững với hơn một nửa số sản phẩm thuộc nhóm xe điện hóa.</p></section>
+  <p class="linkrow"><a class="full" href="https://vnexpress.net/khai-mac-vietnam-mobility-show-2026-5152194-tong-thuat.html" rel="noopener noreferrer">https://vnexpress.net/khai-mac-vietnam-mobility-show-2026-5152194-tong-thuat.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796521915000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Báo Tin Tức — Tin mới</span>
+    <time datetime="2026-12-06T01:51:55+00:00">2026-12-06T01:51:55+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://baotintuc.vn/apec-2027-huong-toi-thuc-day-quyen-nang-kinh-te-cho-phu-nu-post1408736.html" rel="noopener noreferrer">APEC 2027: Hướng tới thúc đẩy quyền năng kinh tế cho phụ nữ</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bài viết đề cập đến việc Việt Nam có thể học hỏi kinh nghiệm từ Thái Lan trong việc kết nối chiến lược phát triển quốc gia với lợi ích khu vực để xây dựng các sáng kiến tăng trưởng xanh tại APEC 2027. Nội dung tập trung vào việc áp dụng mô hình kinh tế sinh học - tuần hoàn - xanh.</p></section>
+  <p class="linkrow"><a class="full" href="https://baotintuc.vn/apec-2027-huong-toi-thuc-day-quyen-nang-kinh-te-cho-phu-nu-post1408736.html" rel="noopener noreferrer">https://baotintuc.vn/apec-2027-huong-toi-thuc-day-quyen-nang-kinh-te-cho-phu-nu-post1408736.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796521870000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Báo Tin Tức — Tin mới</span>
+    <time datetime="2026-12-06T01:51:10+00:00">2026-12-06T01:51:10+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://baotintuc.vn/apec-2027-ho-tro-thuc-chat-de-doanh-nghiep-dua-co-hoi-vao-don-hang-post1408713.html" rel="noopener noreferrer">APEC 2027: Hỗ trợ thực chất để doanh nghiệp &#x27;đưa cơ hội vào đơn hàng&#x27;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Tỉnh Gia Lai đang chủ động triển khai đồng bộ các phương án về an ninh, y tế, giao thông và kiểm soát chất lượng hàng hóa để chuẩn bị phục vụ Hội nghị ISOM APEC 2027. Công tác này nhằm đảm bảo an toàn và ổn định thị trường cho sự kiện quốc tế quan trọng.</p></section>
+  <p class="linkrow"><a class="full" href="https://baotintuc.vn/apec-2027-ho-tro-thuc-chat-de-doanh-nghiep-dua-co-hoi-vao-don-hang-post1408713.html" rel="noopener noreferrer">https://baotintuc.vn/apec-2027-ho-tro-thuc-chat-de-doanh-nghiep-dua-co-hoi-vao-don-hang-post1408713.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796521813000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Báo Tin Tức — Tin mới</span>
+    <time datetime="2026-12-06T01:50:13+00:00">2026-12-06T01:50:13+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://baotintuc.vn/gan-vi-tri-viec-lam-voi-phan-quyen-va-cai-cach-tien-luong-post1408714.html" rel="noopener noreferrer">Gắn vị trí việc làm với phân quyền và cải cách tiền lương</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Phó Thủ tướng Phạm Thị Thanh Trà đã ký quyết định thành lập các Tổ công tác của Ban Chỉ đạo Chính phủ nhằm hoàn thiện hệ thống vị trí việc làm. Động thái này gắn liền với mục tiêu xây dựng đội ngũ cán bộ, quản lý biên chế và cải cách tiền lương.</p></section>
+  <p class="linkrow"><a class="full" href="https://baotintuc.vn/gan-vi-tri-viec-lam-voi-phan-quyen-va-cai-cach-tien-luong-post1408714.html" rel="noopener noreferrer">https://baotintuc.vn/gan-vi-tri-viec-lam-voi-phan-quyen-va-cai-cach-tien-luong-post1408714.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796521755000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Báo Tin Tức — Tin mới</span>
+    <time datetime="2026-12-06T01:49:15+00:00">2026-12-06T01:49:15+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://baotintuc.vn/tp-ho-chi-minh-16-thuyen-vien-duoc-cuu-song-khi-tau-ca-bi-chim-post1408732.html" rel="noopener noreferrer">TP Hồ Chí Minh: 16 thuyền viên được cứu sống khi tàu cá bị chìm</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Nội dung bài viết không cung cấp thông tin chi tiết về vụ chìm tàu cá tại TP.HCM như tiêu đề, mà hiển thị thông tin về Hội nghị APEC 2027 và kinh nghiệm tăng trưởng xanh từ Thái Lan. Do văn bản không khớp với tiêu đề, thông tin về vụ cứu hộ không được xác nhận.</p></section>
+  <p class="linkrow"><a class="full" href="https://baotintuc.vn/tp-ho-chi-minh-16-thuyen-vien-duoc-cuu-song-khi-tau-ca-bi-chim-post1408732.html" rel="noopener noreferrer">https://baotintuc.vn/tp-ho-chi-minh-16-thuyen-vien-duoc-cuu-song-khi-tau-ca-bi-chim-post1408732.html</a></p>
+</article>
+<article class="card" data-category="thế-giới" data-ts="1796521749000">
+  <header class="card-head">
+    <span class="badge">Thế giới</span>
+    
+    <span class="src">Báo Tin Tức — Tin mới</span>
+    <time datetime="2026-12-06T01:49:09+00:00">2026-12-06T01:49:09+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://baotintuc.vn/my-thi-hanh-an-tu-hinh-quan-su-lan-dau-tien-trong-65-nam-post1408742.html" rel="noopener noreferrer">Mỹ thi hành án tử hình quân sự lần đầu tiên trong 65 năm</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Nội dung bài viết không đề cập đến việc Mỹ thi hành án tử hình quân sự, mà đưa tin về việc một máy bay F-16 của Mỹ rơi gần eo biển Hormuz do bị tiêm kích khác của Mỹ bắn nhầm, theo thông tin từ phía quân đội Iran.</p></section>
+  <p class="linkrow"><a class="full" href="https://baotintuc.vn/my-thi-hanh-an-tu-hinh-quan-su-lan-dau-tien-trong-65-nam-post1408742.html" rel="noopener noreferrer">https://baotintuc.vn/my-thi-hanh-an-tu-hinh-quan-su-lan-dau-tien-trong-65-nam-post1408742.html</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796544900000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">Soha</span>
+    <time datetime="2026-12-06T08:15:00+00:00">2026-12-06T08:15:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://soha.vn/nguoi-dan-sinh-vao-4-nam-nay-bat-buoc-doi-can-cuoc--cccd-trong-nam-2027-198261206070256927.htm" rel="noopener noreferrer">Người dân sinh vào 4 năm này bắt buộc đổi Căn cước/ CCCD trong năm 2027</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Theo Luật Căn cước, công dân sinh năm 2013, 2002, 1987 và 1967 bắt buộc phải thực hiện thủ tục cấp đổi thẻ căn cước trong năm 2027 khi đến các mốc tuổi quy định. Người dân nên kiểm tra thời hạn trên thẻ để tránh bị phạt hoặc gián đoạn giao dịch ngân hàng.</p></section>
+  <p class="linkrow"><a class="full" href="https://soha.vn/nguoi-dan-sinh-vao-4-nam-nay-bat-buoc-doi-can-cuoc--cccd-trong-nam-2027-198261206070256927.htm" rel="noopener noreferrer">https://soha.vn/nguoi-dan-sinh-vao-4-nam-nay-bat-buoc-doi-can-cuoc--cccd-trong-nam-2027-198261206070256927.htm</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796544120000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">Soha</span>
+    <time datetime="2026-12-06T08:02:00+00:00">2026-12-06T08:02:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://soha.vn/de-xuat-quy-dinh-moi-ve-dat-ten-duong-pho-xu-ly-trung-ten-sau-sap-nhap-198261206084325333.htm" rel="noopener noreferrer">Đề xuất quy định mới về đặt tên đường phố, xử lý trùng tên sau sáp nhập</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bộ Văn hóa, Thể thao và Du lịch đề xuất quy định mới về đặt tên đường phố, trong đó bổ sung cơ chế xử lý tình trạng trùng tên sau khi sáp nhập đơn vị hành chính. Dự thảo nhằm đảm bảo tính ổn định của tên gọi, tránh gây nhầm lẫn trong quản lý và giao dịch dân sự.</p></section>
+  <p class="linkrow"><a class="full" href="https://soha.vn/de-xuat-quy-dinh-moi-ve-dat-ten-duong-pho-xu-ly-trung-ten-sau-sap-nhap-198261206084325333.htm" rel="noopener noreferrer">https://soha.vn/de-xuat-quy-dinh-moi-ve-dat-ten-duong-pho-xu-ly-trung-ten-sau-sap-nhap-198261206084325333.htm</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796543160000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">Soha</span>
+    <time datetime="2026-12-06T07:46:00+00:00">2026-12-06T07:46:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://soha.vn/khan-truong-tim-kiem-hoc-sinh-lop-8-bi-nuoc-cuon-mat-tich-198261206070359836.htm" rel="noopener noreferrer">Khẩn trương tìm kiếm học sinh lớp 8 bị nước cuốn mất tích</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Một học sinh lớp 8 tại Quảng Ngãi đã bị nước cuốn trôi khi đi qua tràn An Phú vào ngày 5/12. Chính quyền địa phương đang phối hợp với lực lượng cứu hộ chuyên dụng để khẩn trương tìm kiếm nạn nhân tại khu vực đã có biển cảnh báo nguy hiểm.</p></section>
+  <p class="linkrow"><a class="full" href="https://soha.vn/khan-truong-tim-kiem-hoc-sinh-lop-8-bi-nuoc-cuon-mat-tich-198261206070359836.htm" rel="noopener noreferrer">https://soha.vn/khan-truong-tim-kiem-hoc-sinh-lop-8-bi-nuoc-cuon-mat-tich-198261206070359836.htm</a></p>
+</article>
+<article class="card" data-category="pháp-luật" data-ts="1796542200000">
+  <header class="card-head">
+    <span class="badge">Pháp luật</span>
+    
+    <span class="src">Soha</span>
+    <time datetime="2026-12-06T07:30:00+00:00">2026-12-06T07:30:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://soha.vn/de-nghi-92-chu-phuong-tien-trong-danh-sach-lien-he-voi-cong-an-198261205221517839.htm" rel="noopener noreferrer">Đề nghị chủ 92 phương tiện trong danh sách dưới đây liên hệ với công an</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Công an phường Long An (Tây Ninh) thông báo tìm chủ sở hữu của 92 xe mô tô đang bị tạm giữ do quá thời hạn xử lý. Nếu sau 1 năm kể từ thông báo lần hai không có người đến giải quyết, các phương tiện này sẽ bị tịch thu sung công quỹ Nhà nước.</p></section>
+  <p class="linkrow"><a class="full" href="https://soha.vn/de-nghi-92-chu-phuong-tien-trong-danh-sach-lien-he-voi-cong-an-198261205221517839.htm" rel="noopener noreferrer">https://soha.vn/de-nghi-92-chu-phuong-tien-trong-danh-sach-lien-he-voi-cong-an-198261205221517839.htm</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796541720000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">Soha</span>
+    <time datetime="2026-12-06T07:22:00+00:00">2026-12-06T07:22:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://soha.vn/mien-bac-tiep-tuc-oi-nong-hiem-gap-truoc-khi-don-khong-khi-lanh-198261206065533352.htm" rel="noopener noreferrer">Miền Bắc tiếp tục oi nóng hiếm gặp trước khi đón không khí lạnh</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Miền Bắc đang trải qua đợt oi nóng hiếm gặp trong tháng chính đông với nhiệt độ cao nhất từ 30-32 độ C. Hình thái thời tiết này dự kiến kéo dài đến ngày 8/12 trước khi không khí lạnh tràn về và gây mưa dông, chuyển rét từ ngày 10/12.</p></section>
+  <p class="linkrow"><a class="full" href="https://soha.vn/mien-bac-tiep-tuc-oi-nong-hiem-gap-truoc-khi-don-khong-khi-lanh-198261206065533352.htm" rel="noopener noreferrer">https://soha.vn/mien-bac-tiep-tuc-oi-nong-hiem-gap-truoc-khi-don-khong-khi-lanh-198261206065533352.htm</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796522455000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">TinhTe</span>
+    <time datetime="2026-12-06T02:00:55+00:00">2026-12-06T02:00:55+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tinhte.vn/thread/viettel-money-ra-mat-the-visa-quoc-te-mien-phi-mo-the-phi-chuyen-doi-ngoai-te-1-5.4198569/" rel="noopener noreferrer">Viettel Money ra mắt thẻ Visa quốc tế, miễn phí mở thẻ, phí chuyển đổi ngoại tệ 1,5%</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Viettel Money vừa ra mắt thẻ Visa quốc tế phi vật lý do Sacombank phát hành, hỗ trợ thanh toán không tiếp xúc trên toàn cầu. Người dùng có thể quản lý thẻ, khóa thẻ và điều chỉnh hạn mức giao dịch trực tiếp trên ứng dụng.</p></section>
+  <p class="linkrow"><a class="full" href="https://tinhte.vn/thread/viettel-money-ra-mat-the-visa-quoc-te-mien-phi-mo-the-phi-chuyen-doi-ngoai-te-1-5.4198569/" rel="noopener noreferrer">https://tinhte.vn/thread/viettel-money-ra-mat-the-visa-quoc-te-mien-phi-mo-the-phi-chuyen-doi-ngoai-te-1-5.4198569/</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796521529000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">TinhTe</span>
+    <time datetime="2026-12-06T01:45:29+00:00">2026-12-06T01:45:29+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tinhte.vn/thread/lo-gioi-han-dung-siri-ai-tren-ios-27-3-beta-moi-may-20-luot-mot-ngay-muon-them-phai-nang-goi.4198167/" rel="noopener noreferrer">Lộ giới hạn dùng Siri AI trên iOS 27.3 beta: mỗi máy 20 lượt một ngày, muốn thêm phải nâng gói...</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bản iOS 27.3 beta ghi nhận giới hạn sử dụng Siri AI ở mức 20 lượt mỗi ngày cho mỗi thiết bị, với các tính năng chỉnh sửa ảnh AI có hạn mức riêng. Người dùng muốn tăng số lượt sử dụng cần nâng cấp các gói iCloud+ trả phí.</p></section>
+  <p class="linkrow"><a class="full" href="https://tinhte.vn/thread/lo-gioi-han-dung-siri-ai-tren-ios-27-3-beta-moi-may-20-luot-mot-ngay-muon-them-phai-nang-goi.4198167/" rel="noopener noreferrer">https://tinhte.vn/thread/lo-gioi-han-dung-siri-ai-tren-ios-27-3-beta-moi-may-20-luot-mot-ngay-muon-them-phai-nang-goi.4198167/</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796512691000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">TinhTe</span>
+    <time datetime="2026-12-05T23:18:11+00:00">2026-12-05T23:18:11+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tinhte.vn/thread/exynos-2700-vuot-snapdragon-tren-geekbench-samsung-sap-het-mang-tieng-chip-yeu.4197720/" rel="noopener noreferrer">Exynos 2700 vượt Snapdragon trên Geekbench: Samsung sắp hết mang tiếng chip yếu?</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Chip Exynos 2700 trên nguyên mẫu Galaxy S27 Pro vừa đạt điểm số Geekbench ấn tượng, vượt qua các phiên bản Snapdragon thương mại hiện nay. Đây được xem là bước tiến đáng chú ý của Samsung trong việc cải thiện hiệu năng dòng chip cây nhà lá vườn.</p></section>
+  <p class="linkrow"><a class="full" href="https://tinhte.vn/thread/exynos-2700-vuot-snapdragon-tren-geekbench-samsung-sap-het-mang-tieng-chip-yeu.4197720/" rel="noopener noreferrer">https://tinhte.vn/thread/exynos-2700-vuot-snapdragon-tren-geekbench-samsung-sap-het-mang-tieng-chip-yeu.4197720/</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796498327000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">TinhTe</span>
+    <time datetime="2026-12-05T19:18:47+00:00">2026-12-05T19:18:47+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tinhte.vn/thread/z-fold8-gap-lai-rong-hon-dien-thoai-thuong-mo-ra-xem-video-to-hon-iphone-pro-max-42.4197264/" rel="noopener noreferrer">Z Fold8: gập lại rộng hơn điện thoại thường, mở ra xem video to hơn iPhone Pro Max 42%</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Galaxy Z Fold8 mang đến thay đổi lớn với màn hình ngoài rộng 74mm, tạo cảm giác cầm nắm và sử dụng như điện thoại thông thường. Khi mở ra, màn hình trong được tối ưu hóa giúp không gian hiển thị video lớn hơn đáng kể so với các dòng smartphone cao cấp khác.</p></section>
+  <p class="linkrow"><a class="full" href="https://tinhte.vn/thread/z-fold8-gap-lai-rong-hon-dien-thoai-thuong-mo-ra-xem-video-to-hon-iphone-pro-max-42.4197264/" rel="noopener noreferrer">https://tinhte.vn/thread/z-fold8-gap-lai-rong-hon-dien-thoai-thuong-mo-ra-xem-video-to-hon-iphone-pro-max-42.4197264/</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796521600000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">TienPhong</span>
+    <time datetime="2026-12-06T01:46:40+00:00">2026-12-06T01:46:40+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tienphong.vn/50000-khan-gia-nhuom-do-my-dinh-trong-dem-loi-the-non-song-post1900495.tpo" rel="noopener noreferrer">50.000 khán giả nhuộm đỏ Mỹ Đình trong đêm &#x27;Lời thề non sông&#x27;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bài viết chia sẻ những suy ngẫm cá nhân về cuộc sống và hành trình đã qua của tác giả ở tuổi 33. Nội dung không đề cập đến sự kiện &quot;50.000 khán giả nhuộm đỏ Mỹ Đình&quot; như tiêu đề đã nêu.</p></section>
+  <p class="linkrow"><a class="full" href="https://tienphong.vn/50000-khan-gia-nhuom-do-my-dinh-trong-dem-loi-the-non-song-post1900495.tpo" rel="noopener noreferrer">https://tienphong.vn/50000-khan-gia-nhuom-do-my-dinh-trong-dem-loi-the-non-song-post1900495.tpo</a></p>
+</article>
+<article class="card" data-category="kinh-tế" data-ts="1796521307000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">TienPhong</span>
+    <time datetime="2026-12-06T01:41:47+00:00">2026-12-06T01:41:47+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tienphong.vn/festival-hoa-da-lat-sap-dien-ra-co-gi-dac-biet-post1900124.tpo" rel="noopener noreferrer">Festival hoa Đà Lạt sắp diễn ra có gì đặc biệt?</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Nội dung bài viết tập trung vào việc Vietjet giới thiệu website mới nhân dịp kỷ niệm 15 năm chuyến bay thương mại đầu tiên. Thông tin về Festival hoa Đà Lạt như tiêu đề không xuất hiện trong văn bản được cung cấp.</p></section>
+  <p class="linkrow"><a class="full" href="https://tienphong.vn/festival-hoa-da-lat-sap-dien-ra-co-gi-dac-biet-post1900124.tpo" rel="noopener noreferrer">https://tienphong.vn/festival-hoa-da-lat-sap-dien-ra-co-gi-dac-biet-post1900124.tpo</a></p>
+</article>
+<article class="card" data-category="đời-sống" data-ts="1796520937000">
+  <header class="card-head">
+    <span class="badge">Đời sống</span>
+    
+    <span class="src">TienPhong</span>
+    <time datetime="2026-12-06T01:35:37+00:00">2026-12-06T01:35:37+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tienphong.vn/no-nuc-check-in-voi-linh-vat-de-2027-dau-tien-tai-tphcm-post1900498.tpo" rel="noopener noreferrer">Nô nức check-in với linh vật dê 2027 đầu tiên tại TPHCM</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bài viết đề cập đến hoạt động check-in tại địa điểm có linh vật dê năm 2027 tại TP.HCM. Nội dung chi tiết hiện chưa được cung cấp đầy đủ trong văn bản.</p></section>
+  <p class="linkrow"><a class="full" href="https://tienphong.vn/no-nuc-check-in-voi-linh-vat-de-2027-dau-tien-tai-tphcm-post1900498.tpo" rel="noopener noreferrer">https://tienphong.vn/no-nuc-check-in-voi-linh-vat-de-2027-dau-tien-tai-tphcm-post1900498.tpo</a></p>
+</article>
+<article class="card" data-category="kinh-tế" data-ts="1796520736000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">TienPhong</span>
+    <time datetime="2026-12-06T01:32:16+00:00">2026-12-06T01:32:16+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tienphong.vn/can-ho-ngay-cang-dat-do-nguoi-mua-tim-nha-dien-tich-nho-post1900514.tpo" rel="noopener noreferrer">Căn hộ ngày càng đắt đỏ, người mua tìm nhà diện tích nhỏ</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bài viết giới thiệu về dự án Vinhomes Royal Island tại Hải Phòng với kiến trúc tân cổ điển và hệ sinh thái tiện ích cao cấp. Nội dung về xu hướng tìm mua căn hộ diện tích nhỏ như tiêu đề không được đề cập trong văn bản.</p></section>
+  <p class="linkrow"><a class="full" href="https://tienphong.vn/can-ho-ngay-cang-dat-do-nguoi-mua-tim-nha-dien-tich-nho-post1900514.tpo" rel="noopener noreferrer">https://tienphong.vn/can-ho-ngay-cang-dat-do-nguoi-mua-tim-nha-dien-tich-nho-post1900514.tpo</a></p>
+</article>
+<article class="card" data-category="khác" data-ts="1796520647000">
+  <header class="card-head">
+    <span class="badge">Khác</span>
+    
+    <span class="src">TienPhong</span>
+    <time datetime="2026-12-06T01:30:47+00:00">2026-12-06T01:30:47+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://tienphong.vn/lo-dien-nhieu-loai-thu-bi-an-o-mien-tay-thanh-hoa-post1900414.tpo" rel="noopener noreferrer">Lộ diện nhiều loài thú bí ẩn ở miền Tây Thanh Hoá</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bài viết đưa tin về việc 6 nhà khoa học nghiên cứu đại dương được trao Giải thưởng Chính VinFuture 2026 trị giá 3 triệu USD. Thông tin về các loài thú bí ẩn ở miền Tây Thanh Hóa như tiêu đề không xuất hiện trong nội dung.</p></section>
+  <p class="linkrow"><a class="full" href="https://tienphong.vn/lo-dien-nhieu-loai-thu-bi-an-o-mien-tay-thanh-hoa-post1900414.tpo" rel="noopener noreferrer">https://tienphong.vn/lo-dien-nhieu-loai-thu-bi-an-o-mien-tay-thanh-hoa-post1900414.tpo</a></p>
+</article>
+<article class="card" data-category="pháp-luật" data-ts="1796546220000">
+  <header class="card-head">
+    <span class="badge">Pháp luật</span>
+    
+    <span class="src">GenK</span>
+    <time datetime="2026-12-06T08:37:00+00:00">2026-12-06T08:37:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://genk.vn/phat-hien-thu-doan-moi-khien-nguoi-dan-bi-danh-cap-toan-bo-thong-tin-tai-khoan-ngan-hang-mat-khau-chi-bang-nut-enter-cong-an-canh-bao-nong-tat-ca-nguoi-dung-may-tinh-laptop-165261206084420763.chn" rel="noopener noreferrer">Phát hiện thủ đoạn mới khiến người dân bị đánh cắp toàn bộ thông tin tài khoản ngân hàng, mật khẩu chỉ bằng nút Enter: Công an cảnh báo &#x27;nóng&#x27; tất cả người dùng máy tính, laptop</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Công an tỉnh Phú Thọ cảnh báo thủ đoạn lừa đảo mới, trong đó kẻ xấu lợi dụng thao tác xác minh CAPTCHA để dụ người dùng chạy mã độc trên máy tính. Hành động này giúp đối tượng chiếm quyền điều khiển thiết bị và đánh cắp thông tin tài khoản ngân hàng của nạn nhân.</p></section>
+  <p class="linkrow"><a class="full" href="https://genk.vn/phat-hien-thu-doan-moi-khien-nguoi-dan-bi-danh-cap-toan-bo-thong-tin-tai-khoan-ngan-hang-mat-khau-chi-bang-nut-enter-cong-an-canh-bao-nong-tat-ca-nguoi-dung-may-tinh-laptop-165261206084420763.chn" rel="noopener noreferrer">https://genk.vn/phat-hien-thu-doan-moi-khien-nguoi-dan-bi-danh-cap-toan-bo-thong-tin-tai-khoan-ngan-hang-mat-khau-chi-bang-nut-enter-cong-an-canh-bao-nong-tat-ca-nguoi-dung-may-tinh-laptop-165261206084420763.chn</a></p>
+</article>
+<article class="card" data-category="kinh-tế" data-ts="1796544840000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">GenK</span>
+    <time datetime="2026-12-06T08:14:00+00:00">2026-12-06T08:14:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://genk.vn/thi-khoi-nghiep-ma-nhu-phong-van-xin-viec-o-thung-lung-silicon-10-phut-noi-tieng-anh-bi-giam-khao-quoc-te-hoi-van-165261205142453246.chn" rel="noopener noreferrer">Thi khởi nghiệp mà như phỏng vấn xin việc ở Thung lũng Silicon: 10 phút, nói tiếng Anh, bị giám khảo quốc tế hỏi vặn</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Cuộc thi Tìm kiếm tài năng khởi nghiệp sáng tạo quốc gia (TECHFEST Việt Nam 2026) vừa tổ chức vòng bán kết với thể thức thi đấu bằng tiếng Anh đầy thử thách. Các đội thi phải trình bày mô hình kinh doanh và chứng minh tác động xã hội trước hội đồng giám khảo quốc tế trong vòng 10 phút để giành vé vào chung kết.</p></section>
+  <p class="linkrow"><a class="full" href="https://genk.vn/thi-khoi-nghiep-ma-nhu-phong-van-xin-viec-o-thung-lung-silicon-10-phut-noi-tieng-anh-bi-giam-khao-quoc-te-hoi-van-165261205142453246.chn" rel="noopener noreferrer">https://genk.vn/thi-khoi-nghiep-ma-nhu-phong-van-xin-viec-o-thung-lung-silicon-10-phut-noi-tieng-anh-bi-giam-khao-quoc-te-hoi-van-165261205142453246.chn</a></p>
+</article>
+<article class="card" data-category="kinh-tế" data-ts="1796544180000">
+  <header class="card-head">
+    <span class="badge">Kinh tế</span>
+    
+    <span class="src">GenK</span>
+    <time datetime="2026-12-06T08:03:00+00:00">2026-12-06T08:03:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://genk.vn/bitcoin-thung-day-xuong-duoi-42000-usd-mat-hon-66-gia-tri-va-boc-hoi-hon-1600-ty-usd-von-hoa-ke-tu-dinh-lich-su-126000-usd-thang-10-2025-16526120608103663.chn" rel="noopener noreferrer">Bitcoin thủng đáy xuống dưới 42.000 USD, mất hơn 66% giá trị và bốc hơi hơn 1.600 tỷ USD vốn hóa kể từ đỉnh lịch sử 126.000 USD tháng 10/2025</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Giá Bitcoin giảm mạnh xuống dưới 42.000 USD, xóa sạch vốn hóa lớn sau khi đạt đỉnh lịch sử vào năm 2025. Đà bán tháo diễn ra trong bối cảnh lo ngại về an ninh mạng trước các tiến bộ trong điện toán lượng tử và tin đồn liên quan đến khả năng giải mã của AI.</p></section>
+  <p class="linkrow"><a class="full" href="https://genk.vn/bitcoin-thung-day-xuong-duoi-42000-usd-mat-hon-66-gia-tri-va-boc-hoi-hon-1600-ty-usd-von-hoa-ke-tu-dinh-lich-su-126000-usd-thang-10-2025-16526120608103663.chn" rel="noopener noreferrer">https://genk.vn/bitcoin-thung-day-xuong-duoi-42000-usd-mat-hon-66-gia-tri-va-boc-hoi-hon-1600-ty-usd-von-hoa-ke-tu-dinh-lich-su-126000-usd-thang-10-2025-16526120608103663.chn</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796521860000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">GenK</span>
+    <time datetime="2026-12-06T01:51:00+00:00">2026-12-06T01:51:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://genk.vn/mrwhosetheboss-chon-oppo-find-x10-pro-max-la-dien-thoai-cua-nam-2026-165261206012206218.chn" rel="noopener noreferrer">Mrwhosetheboss chọn OPPO Find X10 Pro Max là điện thoại của năm 2026</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Kênh YouTube công nghệ nổi tiếng Mrwhosetheboss đã vinh danh OPPO Find X10 Pro Max là &quot;Điện thoại của năm 2026&quot; nhờ vào những ưu điểm vượt trội về hệ thống ba camera 200 MP và thời lượng pin ấn tượng. Đây là năm thứ hai liên tiếp một sản phẩm thuộc dòng Find X của OPPO giành được danh hiệu này, dù mức giá bán tại Việt Nam khá cao.</p></section>
+  <p class="linkrow"><a class="full" href="https://genk.vn/mrwhosetheboss-chon-oppo-find-x10-pro-max-la-dien-thoai-cua-nam-2026-165261206012206218.chn" rel="noopener noreferrer">https://genk.vn/mrwhosetheboss-chon-oppo-find-x10-pro-max-la-dien-thoai-cua-nam-2026-165261206012206218.chn</a></p>
+</article>
+<article class="card" data-category="công-nghệ" data-ts="1796488380000">
+  <header class="card-head">
+    <span class="badge">Công nghệ</span>
+    
+    <span class="src">GenK</span>
+    <time datetime="2026-12-05T16:33:00+00:00">2026-12-05T16:33:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://genk.vn/starlink-giam-mot-nua-gia-thiet-bi-tai-viet-nam-khoi-diem-chi-tu-hon-4-trieu-dong-165261205153828047.chn" rel="noopener noreferrer">Starlink giảm một nửa giá thiết bị tại Việt Nam, khởi điểm chỉ từ hơn 4 triệu đồng</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Starlink vừa thực hiện đợt giảm giá 50% cho các thiết bị mạng tại thị trường Việt Nam, đưa mức giá khởi điểm xuống còn hơn 4 triệu đồng nhằm thu hút người dùng. Dù có lợi thế về kết nối ở vùng sâu vùng xa, dịch vụ Internet vệ tinh này vẫn đối mặt với sự cạnh tranh lớn từ hạ tầng cáp quang và 4G/5G vốn đã rất phổ biến trong nước.</p></section>
+  <p class="linkrow"><a class="full" href="https://genk.vn/starlink-giam-mot-nua-gia-thiet-bi-tai-viet-nam-khoi-diem-chi-tu-hon-4-trieu-dong-165261205153828047.chn" rel="noopener noreferrer">https://genk.vn/starlink-giam-mot-nua-gia-thiet-bi-tai-viet-nam-khoi-diem-chi-tu-hon-4-trieu-dong-165261205153828047.chn</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796521351000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">VietnamNet</span>
+    <time datetime="2026-12-06T01:42:31+00:00">2026-12-06T01:42:31+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vietnamnet.vn/chuyen-tau-se4-co-hanh-khach-dac-biet-khoanh-khac-ca-toa-tau-vo-oa-2582338.html" rel="noopener noreferrer">Chuyến tàu SE4 có hành khách đặc biệt, cả toa tàu vỡ òa hạnh phúc</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Bài viết ghi nhận hành động dũng cảm của ông Thân Nhơn (59 tuổi), người đã không ngần ngại lao vào đường ray để cứu một người đàn ông bất tỉnh ngay trước mũi tàu SE2 đang đến gần. Hành động cứu người kịp thời của ông đã nhận được sự cảm phục từ cộng đồng.</p></section>
+  <p class="linkrow"><a class="full" href="https://vietnamnet.vn/chuyen-tau-se4-co-hanh-khach-dac-biet-khoanh-khac-ca-toa-tau-vo-oa-2582338.html" rel="noopener noreferrer">https://vietnamnet.vn/chuyen-tau-se4-co-hanh-khach-dac-biet-khoanh-khac-ca-toa-tau-vo-oa-2582338.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796517910000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">VietnamNet</span>
+    <time datetime="2026-12-06T00:45:10+00:00">2026-12-06T00:45:10+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vietnamnet.vn/cau-be-nhanh-tri-giu-xe-khi-ong-lao-ra-duong-ray-cuu-nguoi-duoc-csgt-bieu-duong-2582322.html" rel="noopener noreferrer">Cậu bé nhanh trí giữ xe khi ông lao ra đường ray cứu người được CSGT biểu dương</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Sau khi hành động dũng cảm lao ra đường ray cứu người của ông Thân Nhơn được lan tỏa, gia đình ông cho biết không có nguyện vọng nhận hỗ trợ tài chính từ cộng đồng. Bên cạnh đó, một cậu bé cũng được biểu dương vì đã nhanh trí giữ xe giúp ông trong tình huống khẩn cấp này.</p></section>
+  <p class="linkrow"><a class="full" href="https://vietnamnet.vn/cau-be-nhanh-tri-giu-xe-khi-ong-lao-ra-duong-ray-cuu-nguoi-duoc-csgt-bieu-duong-2582322.html" rel="noopener noreferrer">https://vietnamnet.vn/cau-be-nhanh-tri-giu-xe-khi-ong-lao-ra-duong-ray-cuu-nguoi-duoc-csgt-bieu-duong-2582322.html</a></p>
+</article>
+<article class="card" data-category="môi-trường" data-ts="1796512740000">
+  <header class="card-head">
+    <span class="badge">Môi trường</span>
+    
+    <span class="src">VietnamNet</span>
+    <time datetime="2026-12-05T23:19:00+00:00">2026-12-05T23:19:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vietnamnet.vn/du-bao-thoi-tiet-5-12-2026-mien-bac-nang-manh-nam-bo-mua-giong-2572337.html" rel="noopener noreferrer">Dự báo thời tiết 5/12/2026: Miền Bắc vẫn nắng mạnh, Nam Bộ mưa giông</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Dự báo thời tiết ngày 5/12/2026 cho thấy miền Bắc đang bước vào chuỗi ngày nắng mạnh bất thường với nhiệt độ tại Hà Nội có thể lên tới 32 độ C, mức nhiệt cao hiếm gặp vào đầu tháng 12. Trong khi đó, khu vực Nam Bộ được dự báo có mưa giông.</p></section>
+  <p class="linkrow"><a class="full" href="https://vietnamnet.vn/du-bao-thoi-tiet-5-12-2026-mien-bac-nang-manh-nam-bo-mua-giong-2572337.html" rel="noopener noreferrer">https://vietnamnet.vn/du-bao-thoi-tiet-5-12-2026-mien-bac-nang-manh-nam-bo-mua-giong-2572337.html</a></p>
+</article>
+<article class="card" data-category="thời-sự" data-ts="1796511600000">
+  <header class="card-head">
+    <span class="badge">Thời sự</span>
+    
+    <span class="src">VietnamNet</span>
+    <time datetime="2026-12-05T23:00:00+00:00">2026-12-05T23:00:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vietnamnet.vn/hanh-dong-nhanh-tri-cuu-nguoi-trong-gang-tac-cua-nhung-nguoi-hung-binh-di-2581820.html" rel="noopener noreferrer">Hành động nhanh trí cứu người trong gang tấc của những người hùng bình dị</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Sau khi được chính quyền và ngành đường sắt khen thưởng, ông Thân Nhơn tiếp tục được Chủ tịch UBND TP Đà Nẵng tặng bằng khen vì hành động dũng cảm cứu người trên đường ray. Thành phố cũng đã đề nghị trao tặng Huân chương Dũng cảm cho ông.</p></section>
+  <p class="linkrow"><a class="full" href="https://vietnamnet.vn/hanh-dong-nhanh-tri-cuu-nguoi-trong-gang-tac-cua-nhung-nguoi-hung-binh-di-2581820.html" rel="noopener noreferrer">https://vietnamnet.vn/hanh-dong-nhanh-tri-cuu-nguoi-trong-gang-tac-cua-nhung-nguoi-hung-binh-di-2581820.html</a></p>
+</article>
+<article class="card" data-category="môi-trường" data-ts="1796508360000">
+  <header class="card-head">
+    <span class="badge">Môi trường</span>
+    
+    <span class="src">VietnamNet</span>
+    <time datetime="2026-12-05T22:06:00+00:00">2026-12-05T22:06:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://vietnamnet.vn/vi-sao-mien-bac-nang-oi-nhu-mua-he-khi-nao-don-khong-khi-lanh-2572336.html" rel="noopener noreferrer">Vì sao miền Bắc nắng oi như mùa hè giữa mùa đông, bao giờ đón không khí lạnh?</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Hiện tượng thời tiết nắng oi như mùa hè tại miền Bắc vào mùa đông được ghi nhận trong bối cảnh El Nino duy trì cường độ mạnh. Tình trạng này cũng khiến Nam Bộ đối mặt với nắng nóng và thiếu hụt lượng mưa trong tháng 12, với nhiệt độ cao hơn trung bình nhiều năm.</p></section>
+  <p class="linkrow"><a class="full" href="https://vietnamnet.vn/vi-sao-mien-bac-nang-oi-nhu-mua-he-khi-nao-don-khong-khi-lanh-2572336.html" rel="noopener noreferrer">https://vietnamnet.vn/vi-sao-mien-bac-nang-oi-nhu-mua-he-khi-nao-don-khong-khi-lanh-2572336.html</a></p>
+</article>
+<article class="card" data-category="văn-hóa-giải-trí" data-ts="1796546640000">
+  <header class="card-head">
+    <span class="badge">Văn hóa – Giải trí</span>
+    
+    <span class="src">Kenh14</span>
+    <time datetime="2026-12-06T08:44:00+00:00">2026-12-06T08:44:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://kenh14.vn/vstra-toi-nghi-tro-thanh-mot-ngoi-sao-quoc-te-la-muc-tieu-rat-dang-de-dat-ra-215261205020014162.chn" rel="noopener noreferrer">VSTRA: “Tôi nghĩ trở thành một ngôi sao quốc tế là mục tiêu rất đáng để đặt ra”</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Trong bài phỏng vấn, nghệ sĩ VSTRA chia sẻ về quá trình thực hiện album mới và những bài học rút ra từ việc tự sản xuất âm nhạc. Cô khẳng định việc trở thành một ngôi sao quốc tế là mục tiêu xứng đáng để theo đuổi và nỗ lực.</p></section>
+  <p class="linkrow"><a class="full" href="https://kenh14.vn/vstra-toi-nghi-tro-thanh-mot-ngoi-sao-quoc-te-la-muc-tieu-rat-dang-de-dat-ra-215261205020014162.chn" rel="noopener noreferrer">https://kenh14.vn/vstra-toi-nghi-tro-thanh-mot-ngoi-sao-quoc-te-la-muc-tieu-rat-dang-de-dat-ra-215261205020014162.chn</a></p>
+</article>
+<article class="card" data-category="khác" data-ts="1796546580000">
+  <header class="card-head">
+    <span class="badge">Khác</span>
+    
+    <span class="src">Kenh14</span>
+    <time datetime="2026-12-06T08:43:00+00:00">2026-12-06T08:43:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://kenh14.vn/8-gio-sang-hom-qua-5-12-san-bay-tan-son-nhat-ghi-nhan-mot-may-bay-dac-biet-dai-hon-70-m-cao-ngang-toa-nha-6-tang-co-4-dong-co-phan-luc-vuot-hanh-trinh-gan-900-km-ha-canh-215261206072946568.chn" rel="noopener noreferrer">8 giờ sáng hôm qua 5/12, sân bay Tân Sơn Nhất ghi nhận một máy bay đặc biệt dài hơn 70 m, cao ngang tòa nhà 6 tầng, có 4 động cơ phản lực, vượt hành trình gần 900 km hạ cánh</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Sáng ngày 5/12, sân bay Tân Sơn Nhất đã đón chiếc máy bay vận tải Boeing 747-400BCF của hãng National Airlines. Đây là dòng máy bay có kích thước khổng lồ, từng phục vụ hành khách trước khi được hoán cải để chuyên chở hàng hóa và vẫn đang thực hiện các chuyến bay xuyên lục địa dù đã 35 năm tuổi.</p></section>
+  <p class="linkrow"><a class="full" href="https://kenh14.vn/8-gio-sang-hom-qua-5-12-san-bay-tan-son-nhat-ghi-nhan-mot-may-bay-dac-biet-dai-hon-70-m-cao-ngang-toa-nha-6-tang-co-4-dong-co-phan-luc-vuot-hanh-trinh-gan-900-km-ha-canh-215261206072946568.chn" rel="noopener noreferrer">https://kenh14.vn/8-gio-sang-hom-qua-5-12-san-bay-tan-son-nhat-ghi-nhan-mot-may-bay-dac-biet-dai-hon-70-m-cao-ngang-toa-nha-6-tang-co-4-dong-co-phan-luc-vuot-hanh-trinh-gan-900-km-ha-canh-215261206072946568.chn</a></p>
+</article>
+<article class="card" data-category="giáo-dục" data-ts="1796546580000">
+  <header class="card-head">
+    <span class="badge">Giáo dục</span>
+    
+    <span class="src">Kenh14</span>
+    <time datetime="2026-12-06T08:43:00+00:00">2026-12-06T08:43:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://kenh14.vn/giao-su-u80-nhan-giai-thuong-500000-usd-tu-ong-pham-nhat-vuong-de-xuat-xay-dung-nhung-dai-quan-sat-dac-biet-tren-khap-viet-nam-de-khai-mo-khoan-dau-tu-mang-lai-gia-tri-cho-nhieu-the-he-215261206072117382.chn" rel="noopener noreferrer">Giáo sư U80 nhận giải thưởng 500.000 USD từ ông Phạm Nhật Vượng đề xuất xây dựng những “đài quan sát” đặc biệt trên khắp Việt Nam để khai mở khoản đầu tư mang lại giá trị cho nhiều thế hệ</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Giáo sư Jeffrey I. Gordon, chủ nhân giải đặc biệt VinFuture 2026, đã chia sẻ về hành trình khoa học của mình và đề xuất ý tưởng xây dựng các đài quan sát tại Việt Nam. Ông nhấn mạnh tầm quan trọng của việc giữ niềm hy vọng và mở lòng đón nhận những điều bất ngờ trong cuộc sống cũng như nghiên cứu.</p></section>
+  <p class="linkrow"><a class="full" href="https://kenh14.vn/giao-su-u80-nhan-giai-thuong-500000-usd-tu-ong-pham-nhat-vuong-de-xuat-xay-dung-nhung-dai-quan-sat-dac-biet-tren-khap-viet-nam-de-khai-mo-khoan-dau-tu-mang-lai-gia-tri-cho-nhieu-the-he-215261206072117382.chn" rel="noopener noreferrer">https://kenh14.vn/giao-su-u80-nhan-giai-thuong-500000-usd-tu-ong-pham-nhat-vuong-de-xuat-xay-dung-nhung-dai-quan-sat-dac-biet-tren-khap-viet-nam-de-khai-mo-khoan-dau-tu-mang-lai-gia-tri-cho-nhieu-the-he-215261206072117382.chn</a></p>
+</article>
+<article class="card" data-category="sức-khỏe" data-ts="1796546280000">
+  <header class="card-head">
+    <span class="badge">Sức khỏe</span>
+    
+    <span class="src">Kenh14</span>
+    <time datetime="2026-12-06T08:38:00+00:00">2026-12-06T08:38:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://kenh14.vn/ngay-cang-co-nhieu-nguoi-tu-vong-vi-ung-thu-buong-trung-bac-si-canh-bao-6-dau-hieu-ban-da-lot-vao-danh-sach-den-215261206084529297.chn" rel="noopener noreferrer">Ngày càng có nhiều người tử vong vì ung thư buồng trứng: Bác sĩ cảnh báo 6 dấu hiệu bạn đã lọt vào &quot;danh sách đen&quot;</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Các bác sĩ cảnh báo về sự gia tăng số ca tử vong do ung thư buồng trứng và liệt kê 6 dấu hiệu cảnh báo sớm như đau bụng dưới, rối loạn tiểu tiện, đầy hơi dai dẳng, rối loạn kinh nguyệt, vấn đề tiêu hóa và mệt mỏi không rõ nguyên nhân. Việc phát hiện sớm các triệu chứng này là yếu tố then chốt để nâng cao hiệu quả điều trị.</p></section>
+  <p class="linkrow"><a class="full" href="https://kenh14.vn/ngay-cang-co-nhieu-nguoi-tu-vong-vi-ung-thu-buong-trung-bac-si-canh-bao-6-dau-hieu-ban-da-lot-vao-danh-sach-den-215261206084529297.chn" rel="noopener noreferrer">https://kenh14.vn/ngay-cang-co-nhieu-nguoi-tu-vong-vi-ung-thu-buong-trung-bac-si-canh-bao-6-dau-hieu-ban-da-lot-vao-danh-sach-den-215261206084529297.chn</a></p>
+</article>
+<article class="card" data-category="pháp-luật" data-ts="1796546280000">
+  <header class="card-head">
+    <span class="badge">Pháp luật</span>
+    
+    <span class="src">Kenh14</span>
+    <time datetime="2026-12-06T08:38:00+00:00">2026-12-06T08:38:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://kenh14.vn/truy-to-ba-chu-vai-ao-dai-dat-lanh-dung-chatgpt-nhai-mau-ao-dai-cua-thay-cu-215261206071910863.chn" rel="noopener noreferrer">Truy tố bà chủ &#x27;Vải áo dài Đất Lành&#x27; dùng ChatGPT nhái mẫu áo dài của thầy cũ</a></h2>
+  <section class="block"><h3>Tóm tắt</h3><p>Viện KSND khu vực 9 (TPHCM) đã truy tố Hoàng Thị Bích Ngọc về tội &quot;Xâm phạm quyền tác giả&quot; do hành vi sử dụng ChatGPT để sao chép mẫu thiết kế áo dài của thầy cũ. Bị can đã sản xuất và bán hàng trăm sản phẩm vi phạm, hiện đang đối mặt với yêu cầu bồi thường thiệt hại dân sự lớn từ phía bị hại.</p></section>
+  <p class="linkrow"><a class="full" href="https://kenh14.vn/truy-to-ba-chu-vai-ao-dai-dat-lanh-dung-chatgpt-nhai-mau-ao-dai-cua-thay-cu-215261206071910863.chn" rel="noopener noreferrer">https://kenh14.vn/truy-to-ba-chu-vai-ao-dai-dat-lanh-dung-chatgpt-nhai-mau-ao-dai-cua-thay-cu-215261206071910863.chn</a></p>
+</article>
+    </div>
+    <div id="pane-summary" class="tab-pane" hidden>
+<div class="summary-wrap"><div class="reader-tools summary-actions">
+        <button type="button" class="apply read" id="readSummary">▶ Đọc bản tổng hợp</button>
+        <button type="button" class="reset stop" id="stopSummary" disabled>Dừng đọc</button>
+        <p id="summaryStatus"></p>
+      </div><div id="summaryText"><p>Trong lĩnh vực thời sự và chính trị, Tổng Bí thư, Chủ tịch nước Tô Lâm đã tham dự chương trình nghệ thuật chính luận Lời thề non sông tại sân vận động Mỹ Đình, kỷ niệm 80 năm Ngày Toàn quốc kháng chiến. Bộ Chính trị vừa ban hành Chỉ thị 19, yêu cầu các công trình tưởng niệm quy mô lớn phải xin chủ trương từ cấp Trung ương. Tại Hà Nội, chính quyền đề xuất lộ trình tinh giản biên chế giai đoạn 2027-2031. Trong khi đó, tại Đà Nẵng, ông Thân Nhơn đã được đề nghị trao tặng Huân chương Dũng cảm sau hành động cứu người kịp thời trước mũi tàu hỏa. Tại TP.HCM, cơ quan chức năng đang hỗ trợ 16 thuyền viên sau vụ chìm tàu cá, đồng thời nỗ lực giải quyết tình trạng thiếu thuốc, vắc xin và vật tư y tế.</p><p>Về tình hình thế giới, căng thẳng Mỹ - Iran tiếp tục leo thang khi Tehran cảnh báo tình hình nguy hiểm và bác bỏ các cáo buộc tấn công dân sự, trong khi Tổng thư ký Liên hợp quốc đề xuất giải pháp trao đổi quyền làm giàu uranium lấy an ninh eo biển Hormuz. Tại Pakistan, quân đội đã tiêu diệt nhóm tay súng tấn công dự án khai thác tài nguyên sau 24 giờ đối đầu. Mỹ xác nhận thử nghiệm vũ khí không gian và thực hiện vụ xử tử quân sự đầu tiên sau 65 năm. Ngoài ra, Ấn Độ đã miễn phí thị thực điện tử 30 ngày cho công dân Việt Nam và các nước ASEAN, đồng thời đang huy động lực lượng truy tìm một con cọp sổng chuồng tại bang Tamil Nadu.</p><p>Trong lĩnh vực kinh tế và công nghệ, Bitcoin ghi nhận đà bán tháo mạnh, giảm xuống dưới 42.000 USD. Tại Việt Nam, triển lãm Vietnam Mobility Show 2026 đã khai mạc với sự góp mặt của hơn 100 mẫu xe, nhấn mạnh xu hướng xe điện hóa. Starlink thông báo giảm giá 50% thiết bị tại thị trường Việt Nam. Trong lĩnh vực khởi nghiệp, vòng bán kết TECHFEST 2026 đã diễn ra với các phần thi bằng tiếng Anh. Bên cạnh đó, chuyên gia kiến nghị cơ chế tự động đóng mã số thuế cho doanh nghiệp ngừng hoạt động lâu năm để hỗ trợ thủ tục hành chính.</p><p>Thể thao ghi nhận những thay đổi quan trọng khi AFC điều chỉnh thể thức vòng loại U17 châu Á, tạo thuận lợi cho các đội bóng Đông Nam Á. Tại giải ngoại hạng Anh, Manchester City bị Brentford cầm hòa, trong khi Chelsea giành chiến thắng thuyết phục 3-0 trước Liverpool. Tại V-League, tân binh Bắc Ninh tiếp tục gây ấn tượng với chiến thắng 3-1 trước Hồng Lĩnh Hà Tĩnh. Ở môn bóng chuyền, Đại hội Thể thao toàn quốc 2026 đã xác định các cặp đấu tứ kết. Đáng chú ý, đội tuyển PUBG Mobile Việt Nam - Team Flash đã giành quyền vào chung kết giải vô địch thế giới với tổng giải thưởng 3 triệu USD.</p><p>Về văn hóa và đời sống, người đẹp Philippines Apriel Deguilmo Smith đã đăng quang Miss Charm 2026 tại TP.HCM, đại diện Việt Nam dừng chân ở top 22. Nam diễn viên Kim Soo Hyun đã trở lại sân khấu sau bê bối đời tư. Tại Hà Nội, một vụ va chạm giao thông nghiêm trọng giữa xe Rolls-Royce và xe khách đã xảy ra tại cầu Vĩnh Tuy. Về y tế, Hà Nội ghi nhận 3 ca đậu mùa khỉ đầu tiên trong năm 2026, trong khi các chuyên gia cảnh báo về sự gia tăng các ca ung thư buồng trứng và nhấn mạnh tầm quan trọng của việc phòng ngừa thông qua lối sống lành mạnh. Thời tiết cả nước nhìn chung ổn định, tuy nhiên miền Bắc đang trải qua đợt oi nóng hiếm gặp trước khi đón không khí lạnh vào ngày 10/12.</p></div></div>
+    </div>
+  </div>
+  <script>
+(function() {
+  function countVisible() {
+    var n = document.querySelectorAll("article.card:not([hidden])").length;
+    var el = document.getElementById("visibleCount");
+    if (el) el.textContent = n;
+  }
+  function applyDayFilter() {
+    var input = document.getElementById("dayWindow");
+    var n = parseInt(input && input.value, 10);
+    if (!input || !isFinite(n) || n < 1) { alert("Nhập số ngày dương."); return; }
+    var cutoff = Date.now() - n * 86400000;
+    document.querySelectorAll("article.card").forEach(function(el) {
+      var raw = el.getAttribute("data-ts");
+      if (raw === null || raw === "") { el.hidden = true; return; }
+      var ts = parseInt(raw, 10);
+      if (!isFinite(ts)) { el.hidden = true; return; }
+      el.hidden = ts < cutoff;
+    });
+    countVisible();
+  }
+  function resetFilter() {
+    document.querySelectorAll("article.card").forEach(function(el) { el.hidden = false; });
+    countVisible();
+  }
+  var b1 = document.getElementById("applyDays");
+  var b2 = document.getElementById("resetDays");
+  if (b1) b1.addEventListener("click", applyDayFilter);
+  if (b2) b2.addEventListener("click", resetFilter);
+})();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.51.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js" onerror="var s=document.createElement('script');s.src='https://aka.ms/csspeech/jsbrowserpackageraw';s.onerror=function(){window.__readerSdkBlocked=true;};document.head.appendChild(s);"></script>
+  <script>
+
+(function() {
+  var LANG = "vi";
+  var VOICE = "vi-VN-HoaiMyNeural";
+  var VOICE_FALLBACK = "vi-VN-NamMinhNeural";
+  var DEFAULT_REGION = "";
+  try {
+    var sp = new URLSearchParams(window.location.search || "");
+    var rv = sp.get("readerVoice");
+    var rvf = sp.get("readerVoiceFallback");
+    var rr = sp.get("readerRegion");
+    if (rv && String(rv).trim()) VOICE = String(rv).trim();
+    if (rvf && String(rvf).trim()) VOICE_FALLBACK = String(rvf).trim();
+    if (rr && String(rr).trim()) DEFAULT_REGION = String(rr).trim();
+  } catch (e) {}
+  var KEY_AZURE = "reportsDigestReaderAzureKey";
+  var KEY_REGION = "reportsDigestReaderAzureRegion";
+  var readAborted = false;
+  var currentAudio = null;
+  var stopPlayback = null;  // set while audio plays; stopRead() calls it to resolve the play promise
+  var READ_LABEL = LANG === "vi" ? "Đọc tin" : "Read news";
+  var resumeIndex = 0;   // where the next "Read" starts (0 = beginning; set after an error/stop)
+  var currentIndex = 0;  // item currently being read (for resume + status)
+  var currentRun = null; // the in-flight runRead() promise (null when idle)
+  var currentTotal = 0;  // number of items in the in-flight card read (0 when not reading cards)
+  var cardReading = false; // true while runRead() (not the summary) is playing
+  var RATE_STORAGE_KEY = "reportsDigestReaderSpeechRate";
+  var RATE_MIN = 0.5;
+  var RATE_MAX = 2;
+  var RATE_STEP = 0.25;
+  var speechRateCached = 1;
+
+  function clampSpeechRate(r) {
+    if (!isFinite(r)) return 1;
+    return Math.min(RATE_MAX, Math.max(RATE_MIN, Math.round(r / RATE_STEP) * RATE_STEP));
+  }
+  function persistSpeechRate(r) {
+    r = clampSpeechRate(r);
+    try { sessionStorage.setItem(RATE_STORAGE_KEY, String(r)); } catch (e) {}
+    return r;
+  }
+  function loadSpeechRateOnce() {
+    var fromQs = null;
+    try {
+      var sp = new URLSearchParams(window.location.search || "");
+      var qs = sp.get("readerSpeed");
+      if (qs != null && String(qs).trim() !== "") {
+        var q = parseFloat(String(qs).replace(",", "."));
+        if (isFinite(q)) fromQs = clampSpeechRate(q);
+      }
+    } catch (e) {}
+    if (fromQs != null) { speechRateCached = persistSpeechRate(fromQs); return; }
+    try {
+      var raw = sessionStorage.getItem(RATE_STORAGE_KEY);
+      if (raw != null && String(raw).trim() !== "") {
+        var val = parseFloat(String(raw).replace(",", "."));
+        if (isFinite(val)) { speechRateCached = clampSpeechRate(val); return; }
+      }
+    } catch (e) {}
+    speechRateCached = 1;
+  }
+  function getSpeechRate() { return speechRateCached; }
+  function formatSpeechRateDisplay(r) {
+    var x = clampSpeechRate(r);
+    var s = (Math.round(x * 100) / 100).toString();
+    if (s.indexOf(".") === -1) s += ".0";
+    return s + "\u00d7";
+  }
+  function refreshSpeechRateUI() {
+    var el = document.getElementById("readerSpeedValue");
+    var dn = document.getElementById("readerSpeedDown");
+    var up = document.getElementById("readerSpeedUp");
+    var rr = getSpeechRate();
+    if (el) el.textContent = formatSpeechRateDisplay(rr);
+    if (dn) dn.disabled = rr <= RATE_MIN + 1e-9;
+    if (up) up.disabled = rr >= RATE_MAX - 1e-9;
+    applySpeechRateToPlayingAudio();
+  }
+  function applySpeechRateToPlayingAudio() {
+    if (currentAudio && currentAudio.playbackRate != null) {
+      try { currentAudio.playbackRate = getSpeechRate(); } catch (e) {}
+    }
+  }
+  function bumpSpeechRate(delta) {
+    speechRateCached = persistSpeechRate(getSpeechRate() + delta);
+    refreshSpeechRateUI();
+  }
+  loadSpeechRateOnce();
+
+  function status(msg, isErr) {
+    var el = document.getElementById("readStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function readKeyHint(msg) {
+    var el = document.getElementById("readerKeySavedHint");
+    if (el) el.textContent = msg || "";
+  }
+
+  function readStored(k) {
+    // localStorage so the key + region persist across days (until the visitor edits/clears them).
+    try { var v = localStorage.getItem(k); return v ? String(v).trim() : ""; } catch (e) { return ""; }
+  }
+  function getAzureKey() {
+    var s = readStored(KEY_AZURE);
+    if (s) return s;
+    var inp = document.getElementById("readerAzureKeyInput");
+    return inp ? String(inp.value || "").trim() : "";
+  }
+  function getAzureRegion() {
+    var inp = document.getElementById("readerAzureRegionInput");
+    var live = inp ? String(inp.value || "").trim() : "";
+    if (live) return live;
+    var s = readStored(KEY_REGION);
+    return s || DEFAULT_REGION || "";
+  }
+  function persistReaderKeys() {
+    var keyInp = document.getElementById("readerAzureKeyInput");
+    var regInp = document.getElementById("readerAzureRegionInput");
+    var key = keyInp ? String(keyInp.value || "").trim() : "";
+    var reg = regInp ? String(regInp.value || "").trim() : "";
+    if (!key && !reg) {
+      readKeyHint(LANG === "vi" ? "Nhập khóa + vùng rồi Lưu." : "Enter key + region, then Save.");
+      return false;
+    }
+    try {
+      if (key) localStorage.setItem(KEY_AZURE, key);
+      if (reg) localStorage.setItem(KEY_REGION, reg);
+    } catch (e) {
+      readKeyHint(LANG === "vi" ? "Không lưu được (localStorage)." : "Could not save (localStorage).");
+      return false;
+    }
+    var hk = readStored(KEY_AZURE);
+    var hr = readStored(KEY_REGION);
+    if (!hk || !hr) {
+      readKeyHint(
+        LANG === "vi"
+          ? (!hk ? "Thiếu khóa Azure — nhập và Lưu." : "Thiếu vùng — nhập và Lưu.")
+          : (!hk ? "Missing Azure key — enter and Save." : "Missing region — enter and Save.")
+      );
+    } else {
+      readKeyHint(LANG === "vi" ? "Đã lưu trên trình duyệt này." : "Saved on this browser.");
+    }
+    if (keyInp && key) keyInp.value = "";
+    return true;
+  }
+  function syncKeyHintOnLoad() {
+    var regInp = document.getElementById("readerAzureRegionInput");
+    var storedReg = readStored(KEY_REGION) || DEFAULT_REGION;
+    if (regInp && storedReg && !regInp.value) regInp.value = storedReg;
+    var k = readStored(KEY_AZURE);
+    if (k) readKeyHint(LANG === "vi" ? "Đã lưu khóa Azure trên trình duyệt này." : "Azure key saved on this browser.");
+  }
+
+  function visibleCards() {
+    return Array.prototype.slice.call(document.querySelectorAll("article.card")).filter(function(c) { return !c.hidden; });
+  }
+  function cardTitle(card) {
+    var ta = card.querySelector(".topic a");
+    return ta ? ta.textContent.trim() : "";
+  }
+  function cardText(card) {
+    var title = cardTitle(card);
+    var blocks = card.querySelectorAll(".block p");
+    var chunks = [];
+    for (var i = 0; i < blocks.length; i++) chunks.push(blocks[i].textContent.trim());
+    return (title ? title + ". " : "") + chunks.join(" ");
+  }
+
+  // One synthesizer per voice, kept alive across cards so the Azure websocket
+  // stays warm instead of reconnecting per card (per-card reconnects were a
+  // source of wss 1006). Disposed on error (so a retry reconnects) and when the
+  // read finishes/stops or the credentials change.
+  var synthCache = {};   // voiceId -> SpeechSynthesizer
+  var synthCreds = null;   // { key, region } the cached synthesizers were built with
+
+  function disposeSynth(voiceId) {
+    var s = synthCache[voiceId];
+    if (s) { try { s.close(); } catch (e) {} delete synthCache[voiceId]; }
+  }
+  function disposeAllSynths() {
+    for (var k in synthCache) { if (Object.prototype.hasOwnProperty.call(synthCache, k)) disposeSynth(k); }
+    synthCache = {};
+    synthCreds = null;
+  }
+  function getSynth(SDK, key, region, voiceId) {
+    if (!synthCreds || synthCreds.key !== key || synthCreds.region !== region) {
+      disposeAllSynths();
+      synthCreds = { key: key, region: region };
+    }
+    if (!synthCache[voiceId]) {
+      var cfg = SDK.SpeechConfig.fromSubscription(key, region);
+      cfg.speechSynthesisVoiceName = voiceId;
+      cfg.speechSynthesisOutputFormat = SDK.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;
+      synthCache[voiceId] = new SDK.SpeechSynthesizer(cfg, null);
+    }
+    return synthCache[voiceId];
+  }
+
+  function synthOnce(key, region, text, voiceId) {
+    return new Promise(function(resolve, reject) {
+      var SDK = window.SpeechSDK;
+      if (!SDK) {
+        var blocked = !!window.__readerSdkBlocked;
+        reject(new Error(
+          LANG === "vi"
+            ? (blocked
+                ? "Chưa tải được Azure Speech SDK — trình duyệt đang chặn (tắt trình chặn quảng cáo/VPN của Opera hoặc dùng trình duyệt khác)."
+                : "Chưa tải được Azure Speech SDK — thử tải lại trang.")
+            : (blocked
+                ? "Azure Speech SDK failed to load — your browser is blocking it (disable Opera's built-in ad blocker/VPN, or use another browser)."
+                : "Azure Speech SDK failed to load — try reloading the page.")
+        ));
+        return;
+      }
+      var synth;
+      try {
+        synth = getSynth(SDK, key, region, voiceId);
+      } catch (e) { disposeSynth(voiceId); reject(e); return; }
+      synth.speakTextAsync(
+        text,
+        function(result) {
+          if (result.reason === SDK.ResultReason.SynthesizingAudioCompleted) {
+            resolve(result.audioData);  // keep the synthesizer open for the next card
+          } else {
+            var msg = result.errorDetails || ("TTS failed: " + result.reason);
+            disposeSynth(voiceId);      // drop it so a retry rebuilds the connection
+            reject(new Error(msg));
+          }
+        },
+        function(err) { disposeSynth(voiceId); reject(new Error(String(err))); }
+      );
+    });
+  }
+  // Ignore a pending prefetch we no longer await, so closing its synthesizer
+  // does not surface as an unhandled promise rejection.
+  function swallow(p) { if (p && typeof p.then === "function") { try { p.then(null, function() {}); } catch (e) {} } }
+  function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+  function isTransientErr(e) {
+    var m = (e && e.message ? e.message : String(e)) || "";
+    // 1006 = abnormal websocket close; also generic connect/timeout/network drops.
+    return /1006|Unable to contact server|websocket|connection\s|connection\.|timed out|timeout|network/i.test(m);
+  }
+  // Retry the SAME voice on transient connection drops (e.g. wss 1006) before giving up.
+  // Backoff grows (1s, 2s, 4s, 6s) to ride through short Azure outages rather than aborting.
+  var SYNTH_RETRIES = 5;
+  var SYNTH_BACKOFF_MS = [1000, 2000, 4000, 6000];
+  async function synthWithRetry(key, region, text, voiceId) {
+    var lastErr;
+    for (var attempt = 0; attempt < SYNTH_RETRIES; attempt++) {
+      if (readAborted) throw new Error("aborted");
+      try {
+        return await synthOnce(key, region, text, voiceId);
+      } catch (e) {
+        lastErr = e;
+        if (!isTransientErr(e) || attempt === SYNTH_RETRIES - 1) throw e;
+        console.warn("Reader TTS: transient failure, retrying (" + (attempt + 1) + ")", e);
+        await sleep(SYNTH_BACKOFF_MS[Math.min(attempt, SYNTH_BACKOFF_MS.length - 1)]);
+      }
+    }
+    throw lastErr;
+  }
+  async function synth(key, region, text) {
+    try {
+      return await synthWithRetry(key, region, text, VOICE);
+    } catch (e1) {
+      if (!VOICE_FALLBACK || VOICE_FALLBACK === VOICE) throw e1;
+      console.warn("Reader TTS: primary voice failed, trying fallback", e1);
+      return await synthWithRetry(key, region, text, VOICE_FALLBACK);
+    }
+  }
+
+  function playMp3Buffer(buf) {
+    return new Promise(function(resolve, reject) {
+      if (readAborted) { resolve(); return; }
+      var blob = new Blob([buf], { type: "audio/mpeg" });
+      var url = URL.createObjectURL(blob);
+      var audio = new Audio(url);
+      currentAudio = audio;
+      try { audio.playbackRate = getSpeechRate(); } catch (e) {}  // apply speed to EVERY item, not just the first
+      var settled = false;
+      function finish(err) {
+        if (settled) return;
+        settled = true;
+        stopPlayback = null;
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        currentAudio = null;
+        // A stop() tears down the element (fires 'error'/rejects play) — that's expected, resolve.
+        if (err && !readAborted) { reject(err); } else { resolve(); }
+      }
+      // stopRead() calls this so the awaiting loop unblocks immediately on "Dừng đọc"
+      // (removing the src does not reliably fire an event, which would hang the read).
+      stopPlayback = function() { finish(null); };
+      audio.onended = function() { finish(null); };
+      audio.onerror = function() { finish(new Error("Audio playback failed.")); };
+      audio.play().catch(function(e) { finish(e); });
+    });
+  }
+
+  function setReadingUI(reading) {
+    var readBtn = document.getElementById("readNews");
+    var stopBtn = document.getElementById("stopRead");
+    if (readBtn) readBtn.disabled = reading;
+    if (stopBtn) stopBtn.disabled = !reading;
+    cardReading = reading;
+    updateNavButtons();
+  }
+  function updateNavButtons() {
+    var prevBtn = document.getElementById("prevRead");
+    var nextBtn = document.getElementById("nextRead");
+    if (prevBtn) prevBtn.disabled = !cardReading || currentIndex <= 0;
+    if (nextBtn) nextBtn.disabled = !cardReading || currentIndex >= currentTotal - 1;
+  }
+  // Skip to the previous/next article while reading (restarts the read loop at that item).
+  function jumpRelative(delta) {
+    if (!cardReading) return;
+    var idx = currentIndex + delta;
+    if (idx < 0 || idx >= currentTotal) return;
+    cardReading = false;  // block repeat clicks until the restarted loop is running
+    updateNavButtons();
+    startFromIndex(idx).catch(function(e) { status(String(e), true); });
+  }
+  function updateReadButtonLabel() {
+    var readBtn = document.getElementById("readNews");
+    if (!readBtn) return;
+    readBtn.textContent = resumeIndex > 0
+      ? (LANG === "vi" ? "Đọc tiếp (mục " : "Continue (item ") + (resumeIndex + 1) + ")"
+      : READ_LABEL;
+  }
+  function itemLabel(j, total, title) {
+    var t = title ? ": " + (title.length > 80 ? title.slice(0, 79) + "…" : title) : "";
+    return (j + 1) + "/" + total + t;
+  }
+
+  async function runRead(startIndex) {
+    readAborted = false;
+    var cards = visibleCards();
+    if (!cards.length) {
+      status(LANG === "vi" ? "Không có bài đang hiển thị." : "No articles visible.", true);
+      return;
+    }
+    var key = getAzureKey();
+    var region = getAzureRegion();
+    if (!key || !region) {
+      status(
+        LANG === "vi"
+          ? "Nhập và lưu khóa Azure Speech + vùng để đọc."
+          : "Enter and save an Azure Speech key + region to read.",
+        true
+      );
+      var f = document.getElementById(key ? "readerAzureRegionInput" : "readerAzureKeyInput");
+      if (f) f.focus();
+      return;
+    }
+
+    // Index-aligned with visibleCards() so a per-card "read from here" maps 1:1 to texts[].
+    var texts = cards.map(cardText);
+    var titles = cards.map(cardTitle);
+    var total = texts.length;
+    currentTotal = total;
+    if (!total) {
+      status(LANG === "vi" ? "Không có nội dung để đọc." : "No readable content.", true);
+      return;
+    }
+    var start = Math.min(Math.max(parseInt(startIndex, 10) || 0, 0), total - 1);
+
+    setReadingUI(true);
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+
+    var prefetch = null;
+    var j = start;
+    try {
+      prefetch = synth(key, region, texts[start]);
+      for (j = start; j < total; j++) {
+        if (readAborted) break;
+        currentIndex = j;
+        updateNavButtons();
+        status((LANG === "vi" ? "Đang đọc " : "Reading ") + itemLabel(j, total, titles[j]));
+        var buf = await prefetch;
+        if (readAborted) break;
+        prefetch = (j + 1 < total) ? synth(key, region, texts[j + 1]) : null;
+        await playMp3Buffer(buf);
+      }
+    } catch (e) {
+      swallow(prefetch); disposeAllSynths();
+      if (readAborted) {
+        resumeIndex = currentIndex;
+        status((LANG === "vi" ? "Đã dừng ở mục " : "Stopped at item ") + itemLabel(currentIndex, total, titles[currentIndex]) +
+          (LANG === "vi" ? " — bấm Đọc tiếp để tiếp tục." : " — click Continue to resume."), false);
+      } else {
+        resumeIndex = j;  // remember the failed item so the user can retry from here
+        status((LANG === "vi" ? "Lỗi ở mục " : "Error at item ") + itemLabel(j, total, titles[j]) + " — " +
+          String(e && e.message ? e.message : e) + " " +
+          (LANG === "vi" ? "Bấm \u201cĐọc tiếp\u201d để đọc lại từ mục này." : "Click \u201cContinue\u201d to retry from this item."), true);
+      }
+      setReadingUI(false);
+      updateReadButtonLabel();
+      return;
+    }
+
+    swallow(prefetch); disposeAllSynths();
+    if (readAborted) {
+      resumeIndex = currentIndex;  // resume from where the user stopped
+      status((LANG === "vi" ? "Đã dừng ở mục " : "Stopped at item ") + itemLabel(currentIndex, total, titles[currentIndex]) +
+        (LANG === "vi" ? " — bấm Đọc tiếp để tiếp tục." : " — click Continue to resume."), false);
+    } else {
+      resumeIndex = 0;  // finished the whole list — next read starts from the top
+      status(LANG === "vi" ? "Đã đọc xong." : "Finished reading.", false);
+    }
+    setReadingUI(false);
+    updateReadButtonLabel();
+  }
+
+  function stopRead() {
+    // Just signal the abort + tear down audio; runRead's loop reports the stop point,
+    // sets resumeIndex, and restores the buttons (so "Đọc tiếp" resumes from here).
+    readAborted = true;
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.removeAttribute("src"); currentAudio.load(); } catch (e) {}
+      currentAudio = null;
+    }
+    if (stopPlayback) { try { stopPlayback(); } catch (e) {} }  // unblock the awaiting read loop
+    disposeAllSynths();  // free the Azure websocket immediately on stop
+  }
+
+  // Start reading at a chosen item. If a read is already running, stop it and wait for the
+  // loop to unwind before starting the new one (so the two don't overlap on shared state).
+  async function startFromIndex(idx) {
+    if (currentRun) {
+      stopRead();
+      try { await currentRun; } catch (e) {}
+    }
+    resumeIndex = idx > 0 ? idx : 0;
+    currentRun = runRead(idx);
+    currentRun.then(function() { currentRun = null; }, function() { currentRun = null; });
+    return currentRun;
+  }
+
+  var CARD_BTN_LABEL = LANG === "vi" ? "▶ Đọc từ đây" : "▶ Read from here";
+  function injectCardReadButtons() {
+    var cards = document.querySelectorAll("article.card");
+    for (var i = 0; i < cards.length; i++) {
+      (function(card) {
+        if (card.querySelector(".reader-card-btn")) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "reader-card-btn";
+        btn.textContent = CARD_BTN_LABEL;
+        btn.title = LANG === "vi" ? "Đọc từ bài này trở đi" : "Read from this article onward";
+        btn.addEventListener("click", function() {
+          var vis = visibleCards();
+          var idx = vis.indexOf(card);
+          if (idx < 0) return;  // hidden by the day filter
+          startFromIndex(idx).catch(function(e) { status(String(e), true); });
+        });
+        var topic = card.querySelector(".topic");
+        if (topic) topic.appendChild(btn); else card.insertBefore(btn, card.firstChild);
+      })(cards[i]);
+    }
+  }
+
+  // ---- Summary ("Tổng hợp") tab: read the synthesized briefing via the same TTS engine ----
+  function summaryStatus(msg, isErr) {
+    var el = document.getElementById("summaryStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function setSummaryReadingUI(reading) {
+    var rb = document.getElementById("readSummary");
+    var sb = document.getElementById("stopSummary");
+    if (rb) rb.disabled = reading;
+    if (sb) sb.disabled = !reading;
+  }
+  function collectSummaryChunks() {
+    var el = document.getElementById("summaryText");
+    if (!el) return [];
+    var chunks = [];
+    var ps = el.querySelectorAll("p");
+    for (var i = 0; i < ps.length; i++) { var t = ps[i].textContent.trim(); if (t) chunks.push(t); }
+    if (!chunks.length) { var all = el.textContent.trim(); if (all) chunks.push(all); }
+    return chunks;
+  }
+  async function runSummary() {
+    // Reuse the shared engine (synth/playMp3Buffer/stopPlayback/speed); paragraph = chunk.
+    if (currentRun) { stopRead(); try { await currentRun; } catch (e) {} }
+    currentRun = (async function() {
+      readAborted = false;
+      var chunks = collectSummaryChunks();
+      if (!chunks.length) {
+        summaryStatus(LANG === "vi" ? "Chưa có bản tổng hợp." : "No summary available.", true);
+        return;
+      }
+      var key = getAzureKey(), region = getAzureRegion();
+      if (!key || !region) {
+        summaryStatus(LANG === "vi" ? "Nhập và lưu khóa Azure Speech + vùng để đọc." : "Enter and save an Azure Speech key + region to read.", true);
+        return;
+      }
+      setSummaryReadingUI(true);
+      if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+      var prefetch = null;
+      try {
+        prefetch = synth(key, region, chunks[0]);
+        for (var j = 0; j < chunks.length; j++) {
+          if (readAborted) break;
+          summaryStatus((LANG === "vi" ? "Đang đọc bản tổng hợp… " : "Reading the summary… ") + (j + 1) + "/" + chunks.length);
+          var buf = await prefetch;
+          if (readAborted) break;
+          prefetch = (j + 1 < chunks.length) ? synth(key, region, chunks[j + 1]) : null;
+          await playMp3Buffer(buf);
+        }
+      } catch (e) {
+        swallow(prefetch); disposeAllSynths();
+        if (!readAborted) summaryStatus(String(e && e.message ? e.message : e), true);
+        else summaryStatus(LANG === "vi" ? "Đã dừng." : "Stopped.", false);
+        setSummaryReadingUI(false);
+        return;
+      }
+      swallow(prefetch); disposeAllSynths();
+      summaryStatus(readAborted ? (LANG === "vi" ? "Đã dừng." : "Stopped.") : (LANG === "vi" ? "Đã đọc xong." : "Finished."), false);
+      setSummaryReadingUI(false);
+    })();
+    currentRun.then(function() { currentRun = null; }, function() { currentRun = null; });
+    return currentRun;
+  }
+
+  function initTabs() {
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function() {
+        var target = this.getAttribute("data-tab");
+        var allBtns = document.querySelectorAll(".tab-btn");
+        for (var k = 0; k < allBtns.length; k++) {
+          var t = allBtns[k].getAttribute("data-tab");
+          var pane = document.getElementById(t);
+          var on = t === target;
+          allBtns[k].className = on ? "tab-btn active" : "tab-btn";
+          if (pane) pane.hidden = !on;
+        }
+      });
+    }
+  }
+
+  var r = document.getElementById("readNews");
+  var s = document.getElementById("stopRead");
+  var saveBtn = document.getElementById("saveReaderApiKey");
+  var keyInp = document.getElementById("readerAzureKeyInput");
+  var regInp = document.getElementById("readerAzureRegionInput");
+  if (r) r.addEventListener("click", function() { startFromIndex(resumeIndex).catch(function(e) { status(String(e), true); }); });
+  if (s) s.addEventListener("click", stopRead);
+  var pv = document.getElementById("prevRead");
+  var nx = document.getElementById("nextRead");
+  if (pv) pv.addEventListener("click", function() { jumpRelative(-1); });
+  if (nx) nx.addEventListener("click", function() { jumpRelative(1); });
+  var sumR = document.getElementById("readSummary");
+  var sumS = document.getElementById("stopSummary");
+  if (sumR) sumR.addEventListener("click", function() { runSummary().catch(function(e) { summaryStatus(String(e), true); }); });
+  if (sumS) sumS.addEventListener("click", stopRead);
+  if (saveBtn) saveBtn.addEventListener("click", persistReaderKeys);
+  function onEnter(el) {
+    if (!el) return;
+    el.addEventListener("keydown", function(ev) { if (ev.key === "Enter") { ev.preventDefault(); persistReaderKeys(); } });
+  }
+  onEnter(keyInp);
+  onEnter(regInp);
+  var spdDn = document.getElementById("readerSpeedDown");
+  var spdUp = document.getElementById("readerSpeedUp");
+  if (spdDn) spdDn.addEventListener("click", function() { bumpSpeechRate(-RATE_STEP); });
+  if (spdUp) spdUp.addEventListener("click", function() { bumpSpeechRate(RATE_STEP); });
+  refreshSpeechRateUI();
+  syncKeyHintOnLoad();
+  injectCardReadButtons();
+  initTabs();
+})();
+
+  </script>
+  <script>
+
+(function() {
+  var LANG = "vi";
+  var REPO = "HiepTon/reports";
+  var REF = "main";
+  var KEY_TOKEN = "reportsDigestRebuildGithubToken";
+
+  function status(msg, isErr) {
+    var el = document.getElementById("rebuildStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function hint(msg) {
+    var el = document.getElementById("rebuildTokenHint");
+    if (el) el.textContent = msg || "";
+  }
+  function readToken() {
+    try { var v = localStorage.getItem(KEY_TOKEN); return v ? String(v).trim() : ""; } catch (e) { return ""; }
+  }
+  function getToken() {
+    var s = readToken();
+    if (s) return s;
+    var inp = document.getElementById("rebuildTokenInput");
+    return inp ? String(inp.value || "").trim() : "";
+  }
+  function saveToken() {
+    var inp = document.getElementById("rebuildTokenInput");
+    var t = inp ? String(inp.value || "").trim() : "";
+    if (!t) { hint(LANG === "vi" ? "Nhập token rồi Lưu." : "Enter a token, then Save."); return; }
+    try { localStorage.setItem(KEY_TOKEN, t); } catch (e) {
+      hint(LANG === "vi" ? "Không lưu được (localStorage)." : "Could not save (localStorage)."); return;
+    }
+    if (inp) inp.value = "";
+    hint(LANG === "vi" ? "Đã lưu token trên trình duyệt này." : "Token saved on this browser.");
+  }
+
+  async function runRebuild() {
+    var token = getToken();
+    if (!token) {
+      status(LANG === "vi" ? "Nhập và lưu GitHub token để chạy." : "Enter and save a GitHub token to run.", true);
+      var f = document.getElementById("rebuildTokenInput");
+      if (f) f.focus();
+      return;
+    }
+    var sel = document.getElementById("rebuildWorkflow");
+    var wf = sel ? sel.value : "";
+    if (!wf) { status(LANG === "vi" ? "Chọn bản tin để tạo lại." : "Choose a digest to rebuild.", true); return; }
+    var btn = document.getElementById("rebuildRun");
+    if (btn) btn.disabled = true;
+    status(LANG === "vi" ? "Đang gửi yêu cầu…" : "Dispatching…");
+    try {
+      var url = "https://api.github.com/repos/" + REPO + "/actions/workflows/" + encodeURIComponent(wf) + "/dispatches";
+      var resp = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + token,
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ref: REF })
+      });
+      if (resp.status === 204) {
+        status(LANG === "vi"
+          ? "Đã kích hoạt build ✓ (chạy vài phút; tải lại trang sau khi xong)."
+          : "Build queued ✓ (takes a few minutes; reload the page when it finishes).", false);
+      } else {
+        var detail = "";
+        try { var j = await resp.json(); detail = j && j.message ? j.message : ""; } catch (e) {}
+        var base = (LANG === "vi" ? "Không kích hoạt được (HTTP " : "Dispatch failed (HTTP ") + resp.status + ")";
+        if (resp.status === 401 || resp.status === 403) base += LANG === "vi" ? " — token thiếu quyền Actions ghi." : " — token lacks Actions write access.";
+        else if (resp.status === 404) base += LANG === "vi" ? " — sai repo/workflow hoặc token không có quyền." : " — wrong repo/workflow, or the token can't see it.";
+        status(detail ? base + ": " + detail : base, true);
+      }
+    } catch (e) {
+      status(String(e && e.message ? e.message : e), true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  var runBtn = document.getElementById("rebuildRun");
+  var saveBtn = document.getElementById("saveRebuildToken");
+  var tokInp = document.getElementById("rebuildTokenInput");
+  if (runBtn) runBtn.addEventListener("click", function() { runRebuild().catch(function(e) { status(String(e), true); }); });
+  if (saveBtn) saveBtn.addEventListener("click", saveToken);
+  if (tokInp) tokInp.addEventListener("keydown", function(ev) { if (ev.key === "Enter") { ev.preventDefault(); saveToken(); } });
+  if (readToken()) hint(LANG === "vi" ? "Đã lưu GitHub token trên trình duyệt này." : "GitHub token saved on this browser.");
+})();
+
+  </script>
+</body>
+</html>
