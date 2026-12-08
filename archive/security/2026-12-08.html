@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Security news digest</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --text: #e7ecf3;
+      --muted: #9fb0c8;
+      --accent: #5b9bd5;
+      --border: #2a3a52;
+      --li: #0a66c2;
+      --li-hover: #004182;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 1.35rem; font-weight: 650; margin: 0 0 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .submeta { display: inline-block; margin-top: 0.35rem; font-size: 0.82rem; color: #8fa6bf; line-height: 1.45; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 0.92rem;
+    }
+    .toolbar label { color: var(--muted); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .toolbar input[type="number"] {
+      width: 4.5rem; padding: 0.35rem 0.45rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    .toolbar button {
+      cursor: pointer; border: none; border-radius: 6px; padding: 0.4rem 0.85rem;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .toolbar .apply { background: var(--accent); color: #0a111a; }
+    .toolbar .reset { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .toolbar .apply:hover { filter: brightness(1.08); }
+    .toolbar .reset:hover { color: var(--text); }
+    .filter-hint { width: 100%; font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.15rem 1.1rem; margin-bottom: 1rem;
+    }
+    .card-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between;
+      align-items: baseline; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .src { font-weight: 600; color: var(--accent); }
+    .card-head time { margin-left: auto; }
+    .badge-nosum { background: transparent; color: #d8a24a; border: 1px solid #6b562f;
+      border-radius: 6px; padding: 0.1rem 0.45rem; font-weight: 600; font-size: 0.78rem; }
+    .topic { font-size: 1.1rem; margin: 0.2rem 0 0.75rem; line-height: 1.35; }
+    .topic a { color: var(--text); text-decoration: none; }
+    .topic a:hover { text-decoration: underline; color: var(--accent); }
+    .block h3 { margin: 0 0 0.35rem; font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); font-weight: 650; }
+    .block p { margin: 0; font-size: 0.95rem; color: #d5dde8; }
+    .analysis p { color: #cfe0c9; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+    .actions a {
+      display: inline-block; text-decoration: none; border-radius: 6px; padding: 0.45rem 0.9rem;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .btn-li { background: var(--li); color: #fff; }
+    .btn-li:hover { background: var(--li-hover); }
+    .btn-sec { background: transparent; color: var(--accent); border: 1px solid var(--border); }
+    .btn-sec:hover { border-color: var(--accent); }
+    .linkrow { margin: 0.85rem 0 0; word-break: break-all; font-size: 0.85rem; }
+    a.full { color: var(--accent); }
+
+    .reader-tools { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid var(--border); }
+    .reader-key-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem; width: 100%; font-size: 0.88rem; }
+    .reader-key-row label { color: var(--muted); font-weight: 600; }
+    .reader-api-input {
+      flex: 1 1 12rem; min-width: 9rem; max-width: 100%; padding: 0.4rem 0.55rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.88rem;
+    }
+    .reader-region-input { flex: 0 1 8rem; min-width: 6rem; }
+    .reader-save-key { flex: 0 0 auto; }
+    .reader-key-hint { flex: 1 1 10rem; font-size: 0.78rem; color: var(--muted); }
+    .reader-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+    .reader-speed-wrap {
+      display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;
+      padding: 0.15rem 0.35rem; border-radius: 6px; border: 1px solid var(--border); background: rgba(0,0,0,0.12);
+    }
+    .reader-speed-wrap .reader-speed-heading { color: var(--muted); font-size: 0.78rem; font-weight: 600; margin: 0; }
+    .reader-speed-btn {
+      cursor: pointer; min-width: 2rem; padding: 0.3rem 0.45rem; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; font-weight: 700; line-height: 1;
+    }
+    .reader-speed-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .reader-speed-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    #readerSpeedValue {
+      min-width: 3rem; text-align: center; font-size: 0.82rem; font-variant-numeric: tabular-nums;
+      font-weight: 650; color: var(--text);
+    }
+    .reader-tools .read { background: var(--accent); color: #0a111a; }
+    .reader-tools .stop { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .reader-tools .read:disabled, .reader-tools .stop:disabled { opacity: 0.45; cursor: not-allowed; }
+    #readStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #readStatus.err { color: #f0a4a4; }
+    .reader-card-btn {
+      display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem; vertical-align: middle;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; border-radius: 5px;
+      border: 1px solid var(--border); background: transparent; color: var(--muted); white-space: nowrap;
+    }
+    .reader-card-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tabs { display: flex; gap: 0.4rem; margin: 0.9rem 0 0.2rem; border-bottom: 1px solid var(--border); }
+    .tab-btn {
+      cursor: pointer; padding: 0.45rem 0.9rem; font-size: 0.92rem; font-weight: 650;
+      background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none;
+      border-radius: 8px 8px 0 0; margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-color: var(--border); border-bottom: 1px solid var(--bg); background: var(--card, rgba(255,255,255,0.02)); }
+    .tab-pane[hidden] { display: none; }
+    .summary-wrap { margin-top: 0.9rem; }
+    #summaryText { font-size: 1rem; line-height: 1.65; color: #d5dde8; }
+    #summaryText p { margin: 0 0 0.9rem; }
+    .summary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.4rem 0 1rem; }
+    #summaryStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #summaryStatus.err { color: #f0a4a4; }
+    .summary-empty { color: var(--muted); }
+
+
+    .rebuild-select { flex: 0 1 12rem; min-width: 8rem; cursor: pointer; }
+    #rebuildStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #rebuildStatus.err { color: #f0a4a4; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Security news digest</h1>
+    <p class="meta">Generated 2026-12-08 18:41 (UTC+7) · <span id="visibleCount">50</span> shown · <a class="full" href="archive/">🕘 History</a><br/>
+    <span class="submeta">Summaries and analysis were generated by Gemini (gemini-3.1-flash-lite) from plain text extracted from each article page (not only RSS snippets); verify critical facts against the source.</span></p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="pane-news">News</button>
+      <button type="button" class="tab-btn" data-tab="pane-summary">Summary</button>
+    </div>
+    <div id="pane-news" class="tab-pane">
+    <div class="toolbar">
+      <label>Show articles from last
+        <input type="number" id="dayWindow" min="1" max="3650" value="1"/>
+        days
+      </label>
+      <button type="button" class="apply" id="applyDays">Apply</button>
+      <button type="button" class="reset" id="resetDays">Show all</button>
+      <p class="filter-hint">Feed window (server): last 1 day(s), parseable publish dates only. Client filter hides cards without a machine date. Read news: Azure AI Speech synthesizes the summaries on this page (voice en-US-AriaNeural / fallback en-US-JennyNeural); Azure key + region in-toolbar, saved in localStorage (persists across visits).</p>
+<div class="reader-tools">
+      <div class="reader-key-row">
+        <label for="readerAzureKeyInput">Azure Speech key</label>
+        <input type="password" id="readerAzureKeyInput" class="reader-api-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Speech resource key"/>
+        <label for="readerAzureRegionInput">Region</label>
+        <input type="text" id="readerAzureRegionInput" class="reader-api-input reader-region-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. eastus"/>
+        <button type="button" class="reset reader-save-key" id="saveReaderApiKey">Save</button>
+        <span id="readerKeySavedHint" class="reader-key-hint" aria-live="polite"></span>
+      </div>
+      <div class="reader-actions-row">
+        <button type="button" class="apply read" id="readNews">Read news</button>
+        <button type="button" class="reset stop" id="prevRead" title="Read the previous article" disabled>⏮ Previous</button>
+        <button type="button" class="reset stop" id="stopRead" disabled>Stop</button>
+        <button type="button" class="reset stop" id="nextRead" title="Read the next article" disabled>Next ⏭</button>
+        <div class="reader-speed-wrap" role="group" aria-label="Reading speed">
+          <span class="reader-speed-heading">Speed</span>
+          <button type="button" class="reader-speed-btn" id="readerSpeedDown" title="Slower" aria-label="Slower">−</button>
+          <span id="readerSpeedValue">1.0×</span>
+          <button type="button" class="reader-speed-btn" id="readerSpeedUp" title="Faster" aria-label="Faster">+</button>
+        </div>
+        <p id="readStatus"></p>
+      </div>
+    </div>
+<div class="reader-tools rebuild-tools">
+      <div class="reader-key-row">
+        <label for="rebuildTokenInput">GitHub token</label>
+        <input type="password" id="rebuildTokenInput" class="reader-api-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Token with Actions write access"/>
+        <button type="button" class="reset reader-save-key" id="saveRebuildToken">Save</button>
+        <span id="rebuildTokenHint" class="reader-key-hint" aria-live="polite"></span>
+      </div>
+      <div class="reader-actions-row">
+        <label for="rebuildWorkflow">Digest</label>
+        <select id="rebuildWorkflow" class="reader-api-input rebuild-select"><option value="vietnam-news-daily.yml">Vietnam digest</option><option value="security-news-daily.yml" selected>Security digest</option><option value="weekly-news-digest.yml">Weekly digest</option></select>
+        <button type="button" class="apply read" id="rebuildRun">Rebuild</button>
+        <p id="rebuildStatus"></p>
+      </div>
+    </div>
+    </div>
+<article class="card" data-ts="1796729720000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-08T11:35:20+00:00">2026-12-08T11:35:20+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/" rel="noopener noreferrer">CISA orders feds to mitigate exploited Exchange flaw by Thursday</a></h2>
+  <section class="block"><h3>Summary</h3><p>CISA has issued an emergency directive requiring federal agencies to mitigate a vulnerability in Microsoft Exchange Server that is currently being exploited in the wild. Agencies must implement the required security measures by the upcoming Thursday deadline to secure their environments.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This directive highlights the high risk associated with the Exchange flaw, signaling that active exploitation is widespread or severe enough to warrant immediate federal intervention. Defenders should prioritize patching Exchange servers immediately, as public disclosure often leads to rapid adoption of the exploit by additional threat actors.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fcisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/</a></p>
+</article>
+<article class="card" data-ts="1796723826000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-08T09:57:06+00:00">2026-12-08T09:57:06+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/" rel="noopener noreferrer">Australia Post discloses data breach affecting 5 million customers</a></h2>
+  <section class="block"><h3>Summary</h3><p>Australia Post has confirmed a significant data breach involving the personal information of approximately 5 million customers and over 300,000 current and former employees. The organization is currently investigating the incident to determine the scope of the stolen data.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Large-scale breaches of this nature often lead to targeted phishing and identity theft campaigns against the affected individuals. Organizations should monitor for increased social engineering attempts and ensure that affected users are notified to reset credentials or remain vigilant for suspicious communications.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Faustralia-post-discloses-data-breach-affecting-5-million-customers%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/</a></p>
+</article>
+<article class="card" data-ts="1796719120000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-08T08:38:40+00:00">2026-12-08T08:38:40+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/" rel="noopener noreferrer">Woolworths shuts down website, online shopping after new breach</a></h2>
+  <section class="block"><h3>Summary</h3><p>Retailer Woolworths has taken its website and online shopping platforms offline following a new security breach. The company is working to contain the incident and restore services while investigating the extent of the unauthorized access.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Taking services offline is a drastic but necessary containment measure to prevent further data exfiltration or customer impact. Security teams should review access logs and incident response protocols to identify the entry point and ensure that the restoration process includes hardening against the specific attack vector used.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fwoolworths-shuts-down-website-online-shopping-after-new-breach%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/</a></p>
+</article>
+<article class="card" data-ts="1796715369000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-08T07:36:09+00:00">2026-12-08T07:36:09+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/" rel="noopener noreferrer">Fortra revokes all Cobalt Strike license keys after cyberattack</a></h2>
+  <section class="block"><h3>Summary</h3><p>Fortra has taken its Cobalt Strike download server offline and revoked all existing license keys following an &quot;AI-driven cybersecurity event.&quot; This move is intended to disrupt unauthorized access and prevent the continued misuse of the penetration testing tool.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Cobalt Strike is a frequent tool of choice for threat actors, so this revocation is a significant disruption to malicious operations. Defenders should be aware that threat actors may attempt to use older, cracked versions or pivot to alternative C2 frameworks while the legitimate licensing infrastructure is stabilized.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Ffortra-revokes-all-cobalt-strike-license-keys-after-cyberattack%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/</a></p>
+</article>
+<article class="card" data-ts="1796693153000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-08T01:25:53+00:00">2026-12-08T01:25:53+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/" rel="noopener noreferrer">AARP takes systems offline over AI-related security concerns</a></h2>
+  <section class="block"><h3>Summary</h3><p>AARP has proactively taken several online systems offline to enhance security safeguards in response to rapid advancements in artificial intelligence. This disruption affects member access to various online accounts and services.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This action suggests a defensive posture against AI-powered threats, such as automated credential stuffing or sophisticated social engineering. Organizations should evaluate their own exposure to AI-driven attacks and consider implementing stronger authentication measures, such as phishing-resistant MFA, to mitigate these evolving risks.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Faarp-takes-systems-offline-over-ai-related-security-concerns%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/</a></p>
+</article>
+<article class="card" data-ts="1796682722000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-07T22:32:02+00:00">2026-12-07T22:32:02+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/" rel="noopener noreferrer">Hackers flood GitHub with fake Windows apps to spread infostealers</a></h2>
+  <section class="block"><h3>Summary</h3><p>Threat actors are populating GitHub with hundreds of fake repositories that impersonate popular Windows software to distribute information-stealing malware. These campaigns utilize &#x27;ClickFix&#x27; tactics to trick users into executing malicious code.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This campaign demonstrates the continued abuse of trusted platforms like GitHub for malware distribution. Security teams should implement strict policies regarding the download of software from public repositories and educate employees on identifying social engineering lures that mimic legitimate installation processes.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fhackers-flood-github-with-fake-windows-apps-in-clickfix-attacks%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/</a></p>
+</article>
+<article class="card" data-ts="1796681718000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-07T22:15:18+00:00">2026-12-07T22:15:18+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/" rel="noopener noreferrer">Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach</a></h2>
+  <section class="block"><h3>Summary</h3><p>NHN Cloud has confirmed a breach of its infrastructure resulting from the exploitation of vulnerabilities within NVIDIA GPU drivers. The attackers successfully compromised the company&#x27;s hypervisor environment.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Exploiting driver-level vulnerabilities allows attackers to bypass traditional OS-level security controls, making this a high-severity incident for cloud providers. Defenders must ensure that GPU drivers and hypervisor software are included in their patch management lifecycle, as these components are increasingly targeted for privilege escalation.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fhackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/</a></p>
+</article>
+<article class="card" data-ts="1796675440000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-07T20:30:40+00:00">2026-12-07T20:30:40+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" rel="noopener noreferrer">LG Energy Solution cyberattack disrupts global production</a></h2>
+  <section class="block"><h3>Summary</h3><p>LG Energy Solution has suspended production across its global facilities as a precautionary measure following the detection of a cyberattack. The company is currently assessing the impact on its operations.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The decision to halt global production indicates a significant concern regarding the potential spread of malware or the integrity of industrial control systems. Manufacturing organizations should prioritize network segmentation between IT and OT environments to prevent localized incidents from causing global operational shutdowns.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Flg-energy-solution-cyberattack-disrupts-global-production%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/</a></p>
+</article>
+<article class="card" data-ts="1796667928000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-07T18:25:28+00:00">2026-12-07T18:25:28+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" rel="noopener noreferrer">HashiCorp GitHub breach exposes keys used to publish software</a></h2>
+  <section class="block"><h3>Summary</h3><p>Attackers compromised two HashiCorp bot accounts on GitHub, allowing them to run malicious workflows across 12 repositories, including major projects like Vault and Terraform. The breach likely resulted in the theft of release-signing credentials.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Compromise of software supply chain credentials is a critical risk that could lead to the distribution of backdoored software. Organizations using HashiCorp products should verify the integrity of recent releases and implement stricter access controls and monitoring for service accounts and CI/CD pipelines.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fhashicorp-github-breach-exposes-keys-used-to-publish-software%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/</a></p>
+</article>
+<article class="card" data-ts="1796655610000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-07T15:00:10+00:00">2026-12-07T15:00:10+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/" rel="noopener noreferrer">Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem</a></h2>
+  <section class="block"><h3>Summary</h3><p>Cybercriminals are leveraging high public interest in the upcoming GTA VI game to distribute infostealers and deploy remote access malware. These campaigns often target gaming PCs to harvest corporate credentials and session tokens.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Gamers who use their personal PCs for work-related tasks are at high risk of having their corporate credentials compromised through these lures. Defenders should enforce policies that restrict the use of personal devices for corporate access and monitor for unauthorized session token usage, which can bypass traditional MFA.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fgrand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/</a></p>
+</article>
+<article class="card" data-ts="1796655102000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-07T14:51:42+00:00">2026-12-07T14:51:42+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/" rel="noopener noreferrer">DoorDash hack allegedly exposed 274 million email addresses</a></h2>
+  <section class="block"><h3>Summary</h3><p>The breach notification service Have I Been Pwned has received a dataset containing 274 million unique email addresses allegedly stolen from DoorDash. This follows a previous disclosure of a hack involving the company.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The exposure of such a large volume of email addresses significantly increases the risk of targeted phishing and credential stuffing attacks. Users should be advised to enable multi-factor authentication on their accounts and be wary of suspicious emails claiming to be from the service.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fdoordash-hack-allegedly-exposed-274-million-email-addresses%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/</a></p>
+</article>
+<article class="card" data-ts="1796646102000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-07T12:21:42+00:00">2026-12-07T12:21:42+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" rel="noopener noreferrer">TeamViewer urges customers to patch max severity RCE chain</a></h2>
+  <section class="block"><h3>Summary</h3><p>TeamViewer has issued an urgent warning for customers to patch a chain of vulnerabilities that could allow remote code execution on unpatched systems. The company has classified these flaws as having maximum severity.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Remote access software is a prime target for attackers seeking initial entry into corporate networks. Given the &#x27;max severity&#x27; rating, organizations should treat this as a critical patching priority and ensure that all TeamViewer instances are updated immediately to prevent exploitation.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fteamviewer-urges-customers-to-patch-max-severity-rce-chain%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/</a></p>
+</article>
+<article class="card" data-ts="1796719697000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-08T08:48:17+00:00">2026-12-08T08:48:17+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" rel="noopener noreferrer">HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack</a></h2>
+  <section class="block"><h3>Summary</h3><p>HashiCorp has advised users to temporarily pause automated upgrades for Terraform and Vault following a CI system compromise where automation accounts were used to push malicious code to several repositories. While the company states that no published releases were compromised, credentials used in the CI environment were potentially exposed.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Defenders should immediately pin provider versions using dependency lock files to prevent unauthorized updates and avoid automated upgrades until the investigation concludes. Organizations should also audit their own environments for any signs of compromise related to these specific HashiCorp tools, though the current risk appears limited to the vendor&#x27;s internal CI infrastructure.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fhashicorp-urges-users-to-pause.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html</a></p>
+</article>
+<article class="card" data-ts="1796715882000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-08T07:44:42+00:00">2026-12-08T07:44:42+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html" rel="noopener noreferrer">WhatsApp Rolls Out On-Device Scam Detection With End-to-End Encryption Preserved</a></h2>
+  <section class="block"><h3>Summary</h3><p>WhatsApp is rolling out an optional &quot;Scam Alert&quot; feature that uses on-device machine learning to warn users about potential scam messages from unknown senders. The feature preserves end-to-end encryption, as the classification happens locally on the user&#x27;s device without reporting content to Meta.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This feature provides a valuable layer of defense against social engineering, particularly for non-technical users who may be susceptible to common scam patterns. Security teams should note that while this helps mitigate risk, it does not replace the need for broader user awareness training regarding phishing and fraud.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fwhatsapp-rolls-out-on-device-scam.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html</a></p>
+</article>
+<article class="card" data-ts="1796710257000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-08T06:10:57+00:00">2026-12-08T06:10:57+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html" rel="noopener noreferrer">CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts</a></h2>
+  <section class="block"><h3>Summary</h3><p>CISA has added a critical spoofing vulnerability in Microsoft Exchange Server (CVE-2026-145693) to its Known Exploited Vulnerabilities catalog after confirming active exploitation. The flaw allows unauthenticated attackers to execute scripts in a user&#x27;s Outlook on the Web session, potentially enabling them to read or send mail as the victim.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Organizations must prioritize applying the emergency mitigation provided by Microsoft, as the vulnerability is currently being exploited in the wild. Defenders should be aware that this mitigation is not a permanent patch and does not protect sessions accessed via Internet Explorer or Edge in IE mode, necessitating urgent review of browser usage policies.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fcisa-warns-of-critical-microsoft.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html</a></p>
+</article>
+<article class="card" data-ts="1796665804000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-07T17:50:04+00:00">2026-12-07T17:50:04+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" rel="noopener noreferrer">AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets</a></h2>
+  <section class="block"><h3>Summary</h3><p>An unknown threat actor utilized an AI-assisted, human-guided workflow to breach Apereo Central Authentication Service (CAS) servers, resulting in the theft of approximately 9,000 MFA secrets. The attack exploited a Spring Expression Language (SpEL) injection vulnerability that lacked a CVE identifier, highlighting the risks of unpatched vulnerabilities in widely used SSO solutions.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident demonstrates the increasing speed and precision of AI-augmented attacks, which can rapidly adapt to target environments and reverse-engineer proprietary code. Defenders should ensure all SSO and authentication infrastructure is fully patched and monitored for anomalous behavior, as these systems are high-value targets for initial access brokers.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fai-assisted-hacker-breaches-apereo-cas.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html</a></p>
+</article>
+<article class="card" data-ts="1796659962000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-07T16:12:42+00:00">2026-12-07T16:12:42+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" rel="noopener noreferrer">⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More</a></h2>
+  <section class="block"><h3>Summary</h3><p>This weekly recap highlights several major security developments, including the active exploitation of a critical Microsoft Exchange zero-day and new disclosures regarding cryptography weaknesses found by AI models. Additionally, it covers the U.K.&#x27;s legislative move to ban ransomware payments for critical infrastructure and public sector entities.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Security leaders should use this summary to track the rapid evolution of AI-driven threats and the shifting regulatory landscape regarding ransomware. The disclosure of potential mathematical weaknesses in current encryption standards by AI models underscores the urgency of accelerating the transition to post-quantum cryptography.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fweekly-recap-exchange-0-day-iphone.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html</a></p>
+</article>
+<article class="card" data-ts="1796651070000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-07T13:44:30+00:00">2026-12-07T13:44:30+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html" rel="noopener noreferrer">The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It</a></h2>
+  <section class="block"><h3>Summary</h3><p>This article discusses the limitations of single-stage detection systems against AI-driven attackers who can easily adapt tactics to evade simple rules. It advocates for a combined approach of multi-layer detection, which uses various engines to identify threats, and multi-stage detection, which correlates these findings across time and entities to map the full attack chain.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Defenders should move beyond atomic indicators like file hashes and focus on behavioral baselines and cross-system correlation to detect &quot;low and slow&quot; attacks. Integrating network evidence into AI-driven SOC investigations is crucial for maintaining the visibility required to counter attackers who operate at machine speed.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fthe-detection-gap-ai-driven-attackers.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html</a></p>
+</article>
+<article class="card" data-ts="1796648186000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-07T12:56:26+00:00">2026-12-07T12:56:26+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" rel="noopener noreferrer">TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution</a></h2>
+  <section class="block"><h3>Summary</h3><p>TeamViewer has released urgent security updates to address a critical vulnerability chain (CVE-2026-125690) that could allow remote code execution. While there is no evidence of exploitation, the company has implemented server-side protections and strongly advises all users to update immediately.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Given the CVSS 10.0 severity and the attractiveness of RMM tools to threat actors, organizations should treat this as a high-priority patching task. If immediate patching is not feasible, administrators should consider restricting network access to TeamViewer services or temporarily stopping the application to mitigate the risk of unauthorized access.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fteamviewer-warns-of-critical-cvss-100.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html</a></p>
+</article>
+<article class="card" data-ts="1796643580000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-07T11:39:40+00:00">2026-12-07T11:39:40+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" rel="noopener noreferrer">Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware</a></h2>
+  <section class="block"><h3>Summary</h3><p>Polish Prime Minister Donald Tusk has alleged that NSO Group, the manufacturer of the Pegasus spyware, had full access to data collected by the previous government&#x27;s surveillance of political opponents. This revelation challenges NSO Group&#x27;s long-standing claims that it does not have access to intelligence gathered by its customers.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This situation highlights the significant geopolitical and privacy risks associated with the use of commercial spyware by state actors. Organizations and public figures should be aware that devices targeted by such tools may have their data exfiltrated to third parties, reinforcing the need for robust mobile security and threat detection.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fpolands-pm-says-nso-group-had-full.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html</a></p>
+</article>
+<article class="card" data-ts="1796688000000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-08T00:00:00+00:00">2026-12-08T00:00:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system" rel="noopener noreferrer">State Department confirms cyberattack on diplomat payment system</a></h2>
+  <section class="block"><h3>Summary</h3><p>The U.S. State Department confirmed a cyberattack on the Secure HTTP Internet File Transfer System (SHIFTS), which is used to process payments for diplomats and overseas workers. The department stated that it identified the breach quickly, patched the underlying vulnerability, and implemented a workaround to maintain payment processing.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident serves as a reminder that even internal, unclassified systems are prime targets for nation-state actors seeking sensitive data on government personnel. Defenders should prioritize the segmentation and monitoring of systems that handle financial or sensitive personal information to ensure rapid detection and containment of potential breaches.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Fstate-department-confirms-cyberattack-on-diplomat-payment-system" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system" rel="noopener noreferrer">https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system</a></p>
+</article>
+<article class="card" data-ts="1796676240000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-07T20:44:00+00:00">2026-12-07T20:44:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/australia-under-16-social-media-ban-meta" rel="noopener noreferrer">Under pressure from Australia, Meta says it has removed 1.5 million under-16 accounts</a></h2>
+  <section class="block"><h3>Summary</h3><p>Meta announced the removal of 1.5 million Facebook and Instagram accounts belonging to users under 16 in Australia, following the implementation of a national social media ban. The company is utilizing AI-driven detection to identify and remove underage accounts, though the Australian government continues to pressure platforms to improve compliance.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This development illustrates the growing regulatory pressure on social media platforms to enforce age restrictions and protect minors. Security and compliance teams at similar platforms should anticipate increased scrutiny and prepare to implement more robust, AI-supported age verification and monitoring systems to meet evolving legal requirements.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Faustralia-under-16-social-media-ban-meta" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/australia-under-16-social-media-ban-meta" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/australia-under-16-social-media-ban-meta" rel="noopener noreferrer">https://therecord.media/australia-under-16-social-media-ban-meta</a></p>
+</article>
+<article class="card" data-ts="1796660520000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-07T16:22:00+00:00">2026-12-07T16:22:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees" rel="noopener noreferrer">UN Refugee Agency says 660,000 impacted by data breach</a></h2>
+  <section class="block"><h3>Summary</h3><p>The UN Refugee Agency (UNHCR) reported a data breach affecting 660,000 individuals across 11 countries, with 140,000 victims having sensitive healthcare information exposed. The breach occurred via a vulnerability in the Integrated Refugee Health Information System (iRHIS), and the agency is currently working to support those affected.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This breach highlights the extreme vulnerability of humanitarian organizations, which often hold sensitive data on highly at-risk populations. Organizations managing similar datasets must prioritize the security of their information platforms, as they are attractive targets for threat actors seeking to exploit or expose vulnerable individuals.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Funhcr-says-660000-impacted-data-breach-refugees" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees" rel="noopener noreferrer">https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees</a></p>
+</article>
+<article class="card" data-ts="1796653920000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-07T14:32:00+00:00">2026-12-07T14:32:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/greece-tax-portal-myaade-disruption" rel="noopener noreferrer">Greece takes tax portal offline amid investigation into cyberattack</a></h2>
+  <section class="block"><h3>Summary</h3><p>Greek authorities temporarily took the myAADE online tax portal offline following a cyberattack that targeted state IT infrastructure. While officials have not confirmed any data leakage, they have advised citizens to change their passwords for government services as a precautionary measure.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident demonstrates the potential for state-level services to be disrupted by cyberattacks, causing significant operational impact. Defenders of government infrastructure should focus on rapid incident response and clear communication strategies to maintain public trust and protect citizen data during ongoing investigations.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Fgreece-tax-portal-myaade-disruption" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/greece-tax-portal-myaade-disruption" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/greece-tax-portal-myaade-disruption" rel="noopener noreferrer">https://therecord.media/greece-tax-portal-myaade-disruption</a></p>
+</article>
+<article class="card" data-ts="1796653800000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-07T14:30:00+00:00">2026-12-07T14:30:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/reddit-online-safety-uk-fine" rel="noopener noreferrer">Reddit agrees to nearly $19 million fine over alleged UK online child safety violations</a></h2>
+  <section class="block"><h3>Summary</h3><p>Reddit has agreed to drop its appeal against a nearly $19 million (£14.4 million) fine imposed by the U.K. Information Commissioner&#x27;s Office (ICO). The regulator penalized the platform for failing to implement robust age verification and for neglecting to assess data protection risks regarding children on its site.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This case highlights the increasing regulatory focus on child safety and data protection by design. Defenders should ensure that age-gating mechanisms and data protection impact assessments (DPIAs) are not just formalities but are rigorously implemented and audited to meet strict compliance standards.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Freddit-online-safety-uk-fine" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/reddit-online-safety-uk-fine" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/reddit-online-safety-uk-fine" rel="noopener noreferrer">https://therecord.media/reddit-online-safety-uk-fine</a></p>
+</article>
+<article class="card" data-ts="1796695203000">
+  <header class="card-head">
+    <span class="src">SANS ISC-daily handler diaries + StormCast</span>
+    
+    <time datetime="2026-12-08T02:00:03+00:00">2026-12-08T02:00:03+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://isc.sans.edu/diary/rss/33586" rel="noopener noreferrer">ISC Stormcast For Tuesday, December 8th, 2026 https://isc.sans.edu/podcastdetail/10208, (Tue, Dec 8th)</a></h2>
+  <section class="block"><h3>Summary</h3><p>This entry links to the SANS ISC Stormcast podcast for December 8th, 2026.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The content is a podcast link and provides no textual information for analysis.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fisc.sans.edu%2Fdiary%2Frss%2F33586" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://isc.sans.edu/diary/rss/33586" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://isc.sans.edu/diary/rss/33586" rel="noopener noreferrer">https://isc.sans.edu/diary/rss/33586</a></p>
+</article>
+<article class="card" data-ts="1796680192000">
+  <header class="card-head">
+    <span class="src">SANS ISC-daily handler diaries + StormCast</span>
+    
+    <time datetime="2026-12-07T21:49:52+00:00">2026-12-07T21:49:52+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://isc.sans.edu/diary/rss/33584" rel="noopener noreferrer">Shoulders I Have Stood Upon, (Mon, Dec 7th)</a></h2>
+  <section class="block"><h3>Summary</h3><p>This diary entry is a personal reflection by Kevin Tackett on his career, specifically acknowledging the mentorship and influence of Johannes Ullrich of the Internet Storm Center.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This is a personal tribute and contains no actionable cybersecurity intelligence or technical findings.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fisc.sans.edu%2Fdiary%2Frss%2F33584" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://isc.sans.edu/diary/rss/33584" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://isc.sans.edu/diary/rss/33584" rel="noopener noreferrer">https://isc.sans.edu/diary/rss/33584</a></p>
+</article>
+<article class="card" data-ts="1796673935000">
+  <header class="card-head">
+    <span class="src">SANS ISC-daily handler diaries + StormCast</span>
+    
+    <time datetime="2026-12-07T20:05:35+00:00">2026-12-07T20:05:35+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://isc.sans.edu/diary/rss/33582" rel="noopener noreferrer">One Does Not Simply Panic About Agentic AI, (Mon, Dec 7th)</a></h2>
+  <section class="block"><h3>Summary</h3><p>The author argues that while Agentic Offensive Frameworks (AOFs) are increasing the speed and noise of attacks, they do not introduce fundamentally new categories of threats. The recommended defense is to focus on the basics: maintaining an accurate asset inventory, understanding data exposure, and reducing the time to detect changes.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Defenders should prioritize visibility into their SaaS and cloud footprint, as automated agents excel at finding exposed, unmanaged assets. Implementing continuous, automated reconnaissance—such as monitoring certificate transparency logs and subdomain enumeration—is essential to keep pace with the speed of modern, AI-driven attacks.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fisc.sans.edu%2Fdiary%2Frss%2F33582" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://isc.sans.edu/diary/rss/33582" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://isc.sans.edu/diary/rss/33582" rel="noopener noreferrer">https://isc.sans.edu/diary/rss/33582</a></p>
+</article>
+<article class="card" data-ts="1796684001000">
+  <header class="card-head">
+    <span class="src">Dark Reading</span>
+    
+    <time datetime="2026-12-07T22:53:21+00:00">2026-12-07T22:53:21+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog" rel="noopener noreferrer">CISA Adds Critical Azure API Flaw to KEV Catalog</a></h2>
+  <section class="block"><h3>Summary</h3><p>CISA has added a critical vulnerability in Microsoft&#x27;s Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog. Microsoft released a platform-side fix for the issue in November.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Organizations using Azure API Management should verify that their environments are fully patched and updated. Given its inclusion in the KEV catalog, this vulnerability is actively being exploited, making remediation a high priority for security teams.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.darkreading.com%2Fvulnerabilities-threats%2Fcisa-adds-critical-azure-api-flaw-kev-catalog" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog" rel="noopener noreferrer">https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog</a></p>
+</article>
+<article class="card" data-ts="1796679347000">
+  <header class="card-head">
+    <span class="src">Dark Reading</span>
+    
+    <time datetime="2026-12-07T21:35:47+00:00">2026-12-07T21:35:47+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures" rel="noopener noreferrer">FBI: Artex Won&#x27;t Wait for Human-Speed Containment Measures</a></h2>
+  <section class="block"><h3>Summary</h3><p>A new FBI advisory warns that the &#x27;Artex&#x27; threat actor operates at machine speed, rendering traditional human-led containment measures ineffective. The advisory suggests that automated credential revocation and system isolation are necessary to counter these attacks.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Security teams must shift toward automated incident response capabilities to handle high-velocity threats. Relying on manual intervention for containment will likely result in significant dwell time and data loss when facing sophisticated, automated adversaries.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.darkreading.com%2Fidentity-access-management-security%2Ffbi-artex-human-speed-containment-measures" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures" rel="noopener noreferrer">https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures</a></p>
+</article>
+<article class="card" data-ts="1796667628000">
+  <header class="card-head">
+    <span class="src">Dark Reading</span>
+    
+    <time datetime="2026-12-07T18:20:28+00:00">2026-12-07T18:20:28+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk" rel="noopener noreferrer">Access Reviews Are Compliance Theater; Here&#x27;s What Actually Reduces Risk</a></h2>
+  <section class="block"><h3>Summary</h3><p>The article critiques traditional access reviews as being primarily focused on compliance rather than actual risk reduction. It suggests alternative strategies to better manage and secure user access.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Organizations should move away from &#x27;check-the-box&#x27; compliance exercises and toward risk-based access management. Focusing on high-risk accounts, automated provisioning, and behavioral analysis can provide more effective security than periodic, manual reviews.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.darkreading.com%2Fcybersecurity-operations%2Faccess-reviews-are-compliance-theater-what-reduces-risk" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk" rel="noopener noreferrer">https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk</a></p>
+</article>
+<article class="card" data-ts="1796658918000">
+  <header class="card-head">
+    <span class="src">Dark Reading</span>
+    
+    <time datetime="2026-12-07T15:55:18+00:00">2026-12-07T15:55:18+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day" rel="noopener noreferrer">Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw</a></h2>
+  <section class="block"><h3>Summary</h3><p>Attackers are actively exploiting an unpatched, critical zero-day vulnerability in on-premises versions of Microsoft Exchange Server SE. The flaw allows unauthenticated attackers to hijack Outlook Web Access (OWA) sessions.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This is a critical threat for organizations running on-premises Exchange servers. Defenders should monitor for suspicious OWA activity and prioritize applying any available mitigations or vendor guidance while awaiting a patch.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.darkreading.com%2Fvulnerabilities-threats%2Fattackers-critical-microsoft-exchange-zero-day" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day" rel="noopener noreferrer">https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day</a></p>
+</article>
+<article class="card" data-ts="1796727020000">
+  <header class="card-head">
+    <span class="src">SecurityWeek</span>
+    
+    <time datetime="2026-12-08T10:50:20+00:00">2026-12-08T10:50:20+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/" rel="noopener noreferrer">South Korean Battery Maker LG Energy Solution Resumes Production Following Cyberattack</a></h2>
+  <section class="block"><h3>Summary</h3><p>LG Energy Solution suspended global production after detecting an external cyberattack, but has since resumed operations at most facilities. The company proactively shut down systems to contain the incident and is currently working with authorities to investigate the extent of the breach.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident demonstrates the effectiveness of proactive system isolation in limiting the spread of a cyberattack, even at the cost of temporary production downtime. Organizations should maintain robust incident response plans that include clear procedures for emergency network shutdowns to protect critical infrastructure.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.securityweek.com%2Fsouth-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/" rel="noopener noreferrer">https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/</a></p>
+</article>
+<article class="card" data-ts="1796726424000">
+  <header class="card-head">
+    <span class="src">SecurityWeek</span>
+    
+    <time datetime="2026-12-08T10:40:24+00:00">2026-12-08T10:40:24+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.securityweek.com/researcher-earns-75000-for-google-com-vulnerability/" rel="noopener noreferrer">Researcher Earns $75,000 for Google.com Vulnerability</a></h2>
+  <section class="block"><h3>Summary</h3><p>Security researcher Simon Koeck earned a $75,000 bug bounty for discovering a complex, four-step vulnerability chain in Google&#x27;s &#x27;Formbox&#x27; service. The flaw involved server-side template injection (SSTI) that could have led to remote code execution and access to internal Google services.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This discovery highlights the dangers of complex template rendering and the importance of strict input validation. Developers should ensure that user-supplied data is never executed or compiled, and that service accounts are restricted with the principle of least privilege to prevent lateral movement if a service is compromised.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.securityweek.com%2Fresearcher-earns-75000-for-google-com-vulnerability%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.securityweek.com/researcher-earns-75000-for-google-com-vulnerability/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.securityweek.com/researcher-earns-75000-for-google-com-vulnerability/" rel="noopener noreferrer">https://www.securityweek.com/researcher-earns-75000-for-google-com-vulnerability/</a></p>
+</article>
+<article class="card" data-ts="1796725819000">
+  <header class="card-head">
+    <span class="src">SecurityWeek</span>
+    
+    <time datetime="2026-12-08T10:30:19+00:00">2026-12-08T10:30:19+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/" rel="noopener noreferrer">Nestle Investigating Potential Cyberattack as Hackers Claim Data Theft</a></h2>
+  <section class="block"><h3>Summary</h3><p>Nestle is investigating a potential cyberattack after two hacking groups, &#x27;Emperador&#x27; and &#x27;The Cabal,&#x27; claimed to have stolen nearly one million employee and partner records from the company&#x27;s Azure AD/Entra directory. Nestle stated that operations remain unaffected and they are working with third-party experts.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The claims suggest a potential compromise of identity infrastructure, which is a high-value target for attackers. Organizations should prioritize securing their identity providers (e.g., Azure AD/Entra) with multi-factor authentication, conditional access policies, and continuous monitoring for unauthorized access or configuration changes.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.securityweek.com%2Fnestle-investigating-potential-cyberattack-as-hackers-claim-data-theft%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/" rel="noopener noreferrer">https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/</a></p>
+</article>
+<article class="card" data-ts="1796720255000">
+  <header class="card-head">
+    <span class="src">SecurityWeek</span>
+    
+    <time datetime="2026-12-08T08:57:35+00:00">2026-12-08T08:57:35+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/" rel="noopener noreferrer">274 Million Emails Potentially Impacted by DoorDash Data Breach</a></h2>
+  <section class="block"><h3>Summary</h3><p>DoorDash recently disclosed an AI-assisted cyberattack that occurred between late October and November 2026, which may have compromised approximately 274 million email addresses. While the company claims it contained the incident, hackers have published samples of stolen data, and some users reported not receiving breach notifications.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The scale of this breach and the reported failure to notify some affected users highlight significant gaps in incident communication. Organizations must ensure that their breach notification processes are comprehensive and that they have robust monitoring to detect and stop AI-assisted intrusions before large-scale data exfiltration occurs.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.securityweek.com%2F274-million-emails-potentially-impacted-by-doordash-data-breach%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/" rel="noopener noreferrer">https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/</a></p>
+</article>
+<article class="card" data-ts="1796653602000">
+  <header class="card-head">
+    <span class="src">SecurityWeek</span>
+    
+    <time datetime="2026-12-07T14:26:42+00:00">2026-12-07T14:26:42+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b/" rel="noopener noreferrer">Method Security Hits $1.4 Billion Valuation With $140 Million Series B</a></h2>
+  <section class="block"><h3>Summary</h3><p>Cybersecurity startup Method Security has raised $140 million in a Series B funding round, bringing its total valuation to $1.4 billion. The company specializes in cyber mission systems that integrate AI agents and security tools to help organizations stress-test production environments and identify vulnerabilities.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Method Security&#x27;s focus on &#x27;cyber mission systems&#x27; and agentic AI for stress-testing suggests a shift toward proactive, automated red-teaming and resilience testing. Defenders should monitor how these agent-based tools are integrated into existing CI/CD pipelines, as they represent a new class of automated security testing that could significantly reduce the window of exposure for production defects.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.securityweek.com%2Fmethod-security-hits-1-4-billion-valuation-with-140-million-series-b%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b/" rel="noopener noreferrer">https://www.securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b/</a></p>
+</article>
+<article class="card" data-ts="1796645000000">
+  <header class="card-head">
+    <span class="src">Schneier</span>
+    
+    <time datetime="2026-12-07T12:03:20+00:00">2026-12-07T12:03:20+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" rel="noopener noreferrer">Privacy Violations in LLMs</a></h2>
+  <section class="block"><h3>Summary</h3><p>A five-month study involving two million AI prompts containing unique, trackable secrets revealed that Large Language Models (LLMs) frequently fail to protect sensitive data. The research uncovered instances of security breaches, prompt theft, and the exposure of customer data.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This highlights a critical risk for organizations using LLMs: the potential for data leakage through model training or output. Defenders must implement strict data sanitization and PII redaction processes before submitting any data to AI services, and treat LLM interfaces as potential data exfiltration vectors.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.schneier.com%2Fblog%2Farchives%2F2026%2F12%2Fprivacy-violations-in-llms.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" rel="noopener noreferrer">https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html</a></p>
+</article>
+<article class="card" data-ts="1796729400000">
+  <header class="card-head">
+    <span class="src">Infosecurity Magazine</span>
+    
+    <time datetime="2026-12-08T11:30:00+00:00">2026-12-08T11:30:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.infosecurity-magazine.com/news/woolworths-australia-website/" rel="noopener noreferrer">Woolworths Australia Website Offline Following Suspected Cyber Incident</a></h2>
+  <section class="block"><h3>Summary</h3><p>Australian retailer Woolworths has taken its websites and e-commerce services offline following a suspected cyberattack, marking a precautionary measure after a separate data breach on December 4. The company is working with national cybersecurity authorities to contain the incident, though in-store operations remain functional.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Woolworths&#x27; decision to proactively take systems offline demonstrates a &#x27;security-first&#x27; incident response strategy to prevent lateral movement. Organizations should have pre-defined &#x27;kill switches&#x27; or isolation procedures for critical e-commerce infrastructure to minimize the blast radius when unauthorized activity is detected.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.infosecurity-magazine.com%2Fnews%2Fwoolworths-australia-website%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.infosecurity-magazine.com/news/woolworths-australia-website/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.infosecurity-magazine.com/news/woolworths-australia-website/" rel="noopener noreferrer">https://www.infosecurity-magazine.com/news/woolworths-australia-website/</a></p>
+</article>
+<article class="card" data-ts="1796725800000">
+  <header class="card-head">
+    <span class="src">Infosecurity Magazine</span>
+    
+    <time datetime="2026-12-08T10:30:00+00:00">2026-12-08T10:30:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.infosecurity-magazine.com/news/lg-energy-recovers-cyberattack/" rel="noopener noreferrer">LG Energy Recovers After Cyber-Attack Forced Global Shutdown</a></h2>
+  <section class="block"><h3>Summary</h3><p>LG Energy, a major EV battery manufacturer, has resumed operations at most global facilities following a cyberattack that forced a preemptive shutdown of network systems. The company is conducting safety inspections and phased restarts to ensure system integrity after the incident.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The incident highlights the operational risks of interconnected IT/OT environments in manufacturing. Defenders should prioritize network segmentation between office and production systems to ensure that a compromise in the corporate network does not necessitate a total shutdown of physical production facilities.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.infosecurity-magazine.com%2Fnews%2Flg-energy-recovers-cyberattack%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.infosecurity-magazine.com/news/lg-energy-recovers-cyberattack/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.infosecurity-magazine.com/news/lg-energy-recovers-cyberattack/" rel="noopener noreferrer">https://www.infosecurity-magazine.com/news/lg-energy-recovers-cyberattack/</a></p>
+</article>
+<article class="card" data-ts="1796722200000">
+  <header class="card-head">
+    <span class="src">Infosecurity Magazine</span>
+    
+    <time datetime="2026-12-08T09:30:00+00:00">2026-12-08T09:30:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.infosecurity-magazine.com/news/south-african-port-transnet-force/" rel="noopener noreferrer">South African Port Giant Transnet Reboots After Malware Incident</a></h2>
+  <section class="block"><h3>Summary</h3><p>South African port operator Transnet Port Terminals is undergoing a phased recovery after a malware infection in its NAVIS terminal operating system forced a shutdown on December 4. The company successfully contained the threat, with operations resuming in stages.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The successful containment of this incident was aided by architectural segmentation, which allowed unaffected terminals to continue operating. This reinforces the importance of segmenting critical infrastructure hubs to prevent a single malware infection from paralyzing an entire national logistics network.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.infosecurity-magazine.com%2Fnews%2Fsouth-african-port-transnet-force%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.infosecurity-magazine.com/news/south-african-port-transnet-force/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.infosecurity-magazine.com/news/south-african-port-transnet-force/" rel="noopener noreferrer">https://www.infosecurity-magazine.com/news/south-african-port-transnet-force/</a></p>
+</article>
+<article class="card" data-ts="1796659440000">
+  <header class="card-head">
+    <span class="src">Infosecurity Magazine</span>
+    
+    <time datetime="2026-12-07T16:04:00+00:00">2026-12-07T16:04:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.infosecurity-magazine.com/news/hashicorp-ci-breach-signing-keys/" rel="noopener noreferrer">HashiCorp CI Breach Exposes Signing Keys for Terraform and Vault</a></h2>
+  <section class="block"><h3>Summary</h3><p>Researchers at Aikido Security discovered that attackers compromised HashiCorp’s build systems, potentially exposing signing keys for Terraform and Vault. While no malicious code was found in existing releases, the exposure of these keys poses a significant risk to future software supply chain integrity.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This is a high-severity supply chain risk. Organizations using HashiCorp products should pause automatic updates, pin current versions, and verify the integrity of future releases through official channels. Defenders must treat all CI/CD pipeline credentials as high-value targets and implement robust secret rotation and monitoring.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.infosecurity-magazine.com%2Fnews%2Fhashicorp-ci-breach-signing-keys%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.infosecurity-magazine.com/news/hashicorp-ci-breach-signing-keys/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.infosecurity-magazine.com/news/hashicorp-ci-breach-signing-keys/" rel="noopener noreferrer">https://www.infosecurity-magazine.com/news/hashicorp-ci-breach-signing-keys/</a></p>
+</article>
+<article class="card" data-ts="1796655600000">
+  <header class="card-head">
+    <span class="src">Infosecurity Magazine</span>
+    
+    <time datetime="2026-12-07T15:00:00+00:00">2026-12-07T15:00:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.infosecurity-magazine.com/news/openai-anthropic-crypto-weaknesses/" rel="noopener noreferrer">OpenAI and Anthropic Find Weaknesses in Internet Cryptography</a></h2>
+  <section class="block"><h3>Summary</h3><p>OpenAI and Anthropic have identified mathematical weaknesses in certain internet encryption standards, prompting the US government to urge an accelerated transition to post-quantum cryptography (PQC). Both companies have moved their own PQC migration timelines forward to 2027.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>While the immediate threat is not public, the urgency from both AI labs and the NSA suggests a non-trivial vulnerability in current cryptographic standards. Organizations should audit their use of P-256 and other vulnerable algorithms and begin planning for a transition to PQC-ready infrastructure immediately.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.infosecurity-magazine.com%2Fnews%2Fopenai-anthropic-crypto-weaknesses%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.infosecurity-magazine.com/news/openai-anthropic-crypto-weaknesses/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.infosecurity-magazine.com/news/openai-anthropic-crypto-weaknesses/" rel="noopener noreferrer">https://www.infosecurity-magazine.com/news/openai-anthropic-crypto-weaknesses/</a></p>
+</article>
+<article class="card" data-ts="1796684442000">
+  <header class="card-head">
+    <span class="src">Unit 42</span>
+    
+    <time datetime="2026-12-07T23:00:42+00:00">2026-12-07T23:00:42+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/" rel="noopener noreferrer">Palo Alto Networks AI Security Research Accepted to the NeurIPS 2026 Main Conference</a></h2>
+  <section class="block"><h3>Summary</h3><p>Palo Alto Networks&#x27; Unit 42 has published research accepted to NeurIPS 2026 focusing on AI security, specifically &#x27;Logit-Gap Steering&#x27; for alignment robustness and &#x27;AdvJudge-Zero&#x27; for testing AI-based evaluators. These tools aim to help organizations measure model robustness and secure AI-based decision-making systems.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>As AI models are increasingly used to evaluate other models, they become new attack surfaces. Security teams should adopt adversarial testing methods for their AI evaluators and reward models to prevent &#x27;reward hacking&#x27; and ensure that automated security guardrails cannot be bypassed by adversarial inputs.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Funit42.paloaltonetworks.com%2Fneurips-conference-ai-security-research%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/" rel="noopener noreferrer">https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/</a></p>
+</article>
+<article class="card" data-ts="1796656134000">
+  <header class="card-head">
+    <span class="src">Check Point Research</span>
+    
+    <time datetime="2026-12-07T15:08:54+00:00">2026-12-07T15:08:54+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/" rel="noopener noreferrer">7th December– Threat Intelligence Report</a></h2>
+  <section class="block"><h3>Summary</h3><p>Check Point&#x27;s latest threat report highlights multiple significant incidents, including a data breach at Canada&#x27;s Nexcol, a ransomware attack on Foxconn, and widespread attacks on Ghana&#x27;s financial sector. It also notes the emergence of AI-assisted campaigns using frameworks like Cairn and CyberStrikeAI.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The rise of AI-powered penetration testing frameworks (like CyberStrikeAI) and coding agents (like OpenCode) in ransomware operations signals a new era of automated, high-speed attacks. Defenders must shift from static signature-based detection to behavioral analysis that can identify the rapid, adaptive nature of AI-driven intrusions.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fresearch.checkpoint.com%2F2026%2F7th-december-threat-intelligence-report%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/" rel="noopener noreferrer">https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/</a></p>
+</article>
+<article class="card" data-ts="1796716435000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-08T07:53:55+00:00">2026-12-08T07:53:55+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/08/supermarket-chain-takes-itself-offline-after-seeing-criminal-activity-across-additional-systems/5315202" rel="noopener noreferrer">Supermarket chain takes itself offline after seeing criminal activity ‘across additional systems’</a></h2>
+  <section class="block"><h3>Summary</h3><p>Following a data breach involving 14 million loyalty program members, Woolworths Group has taken its e-commerce sites offline due to further unauthorized activity. The company is currently assessing the extent of the compromise while maintaining physical store operations.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident underscores the difficulty of containing an active adversary within a large, complex network. The decision to take e-commerce offline is a drastic but necessary step to prevent further data exfiltration or ransomware deployment, highlighting the need for robust incident response playbooks that include &#x27;emergency shutdown&#x27; procedures.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F08%2Fsupermarket-chain-takes-itself-offline-after-seeing-criminal-activity-across-additional-systems%2F5315202" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/08/supermarket-chain-takes-itself-offline-after-seeing-criminal-activity-across-additional-systems/5315202" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/08/supermarket-chain-takes-itself-offline-after-seeing-criminal-activity-across-additional-systems/5315202" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/08/supermarket-chain-takes-itself-offline-after-seeing-criminal-activity-across-additional-systems/5315202</a></p>
+</article>
+<article class="card" data-ts="1796694294000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-08T01:44:54+00:00">2026-12-08T01:44:54+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/08/koreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver/5315179" rel="noopener noreferrer">Korea’s national AI datacenter cracked through an insecure Nvidia driver</a></h2>
+  <section class="block"><h3>Summary</h3><p>South Korea&#x27;s national AI datacenter, operated by NHN Cloud, was compromised after attackers exploited an outdated Nvidia driver. The breach allowed unauthorized access to the hypervisor, potentially exposing customer virtual machines and causing them to send traffic to external IP addresses.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This breach highlights the critical importance of patch management for infrastructure components, including GPU drivers and hypervisors. Organizations must treat infrastructure software with the same urgency as application-level vulnerabilities, as a single unpatched driver can lead to a full hypervisor compromise.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F08%2Fkoreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver%2F5315179" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/08/koreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver/5315179" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/08/koreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver/5315179" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/08/koreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver/5315179</a></p>
+</article>
+<article class="card" data-ts="1796683095000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-07T22:38:15+00:00">2026-12-07T22:38:15+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159" rel="noopener noreferrer">Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks</a></h2>
+  <section class="block"><h3>Summary</h3><p>CrowdStrike researchers have identified an attacker using AI-enabled agentic frameworks to compromise Apereo CAS instances at three different organizations. The attacker rapidly adapted to each environment, reverse-engineered proprietary encryption in minutes, and successfully exfiltrated credentials.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The speed and adaptability of this AI-driven attack demonstrate that traditional, manual incident response is insufficient. Defenders need to prioritize the protection of authentication services (like CAS) and implement automated, real-time threat hunting that can detect anomalous, machine-speed activity before the attacker can pivot to Active Directory.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F07%2Fnow-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks%2F5315159" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159</a></p>
+</article>
+<article class="card" data-ts="1796673780000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-07T20:03:00+00:00">2026-12-07T20:03:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" rel="noopener noreferrer">Google pays $75K bounty for executing code in feedback forms</a></h2>
+  <section class="block"><h3>Summary</h3><p>Security researcher Simon Koeck earned a $75,000 bug bounty from Google for discovering a remote code execution (RCE) vulnerability in the company&#x27;s Formbox service. The flaw involved a server-side template injection that allowed user input to be interpreted as Django template code and Python eval() commands, potentially granting access to internal Google services via the Stubby RPC system. Google patched the vulnerability in late November.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident highlights the severe risks of improper input handling in internal web applications, especially those that interface with powerful backend systems like RPC frameworks. Defenders should prioritize auditing applications that process user-supplied templates or dynamic code evaluation, ensuring strict sandboxing and input sanitization. The researcher&#x27;s ability to pivot from a simple form error to internal service access underscores the importance of defense-in-depth and network segmentation even within internal environments.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F07%2Fgoogle-pays-75k-bounty-for-executing-code-in-feedback-forms%2F5315091" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091</a></p>
+</article>
+<article class="card" data-ts="1796671800000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-07T19:30:00+00:00">2026-12-07T19:30:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/07/opentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix/5315073" rel="noopener noreferrer">OpenText offloads Webroot, Carbonite and Zix to private equity-backed Securonix</a></h2>
+  <section class="block"><h3>Summary</h3><p>OpenText has agreed to sell its consumer and small business security portfolio—including Webroot, Carbonite, and Zix—to Securonix for $800 million. The deal consists of $400 million in cash and a $400 million promissory note, with the transaction expected to close by June 2027. OpenText will provide transitional support services for up to 18 months following the acquisition.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This divestiture creates uncertainty for customers regarding future product roadmaps, support quality, and data storage infrastructure. Organizations relying on these tools should monitor for changes in service level agreements (SLAs) or product lifecycle policies during the transition period. Security teams should also be aware that changes in ownership often lead to shifts in product focus or integration capabilities, which may necessitate a review of their current security stack.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F07%2Fopentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix%2F5315073" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/07/opentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix/5315073" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/07/opentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix/5315073" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/07/opentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix/5315073</a></p>
+</article>
+    </div>
+    <div id="pane-summary" class="tab-pane" hidden>
+<div class="summary-wrap"><div class="reader-tools summary-actions">
+        <button type="button" class="apply read" id="readSummary">▶ Read the summary</button>
+        <button type="button" class="reset stop" id="stopSummary" disabled>Stop</button>
+        <p id="summaryStatus"></p>
+      </div><div id="summaryText"><p>Critical vulnerabilities in widely used software are driving urgent security mandates. CISA has issued an emergency directive requiring federal agencies to mitigate a critical Microsoft Exchange Server flaw currently being exploited to hijack Outlook Web Access sessions. Similarly, TeamViewer has urged users to patch a maximum-severity remote code execution chain, while CISA added a critical Azure API vulnerability to its Known Exploited Vulnerabilities catalog. In the supply chain space, HashiCorp is advising users to pause automated upgrades after a CI system compromise potentially exposed release-signing keys for Terraform and Vault, and Fortra has revoked all Cobalt Strike license keys following an AI-driven security event.</p><p>Data breaches and cyberattacks continue to disrupt major organizations globally. Woolworths has taken its online platforms offline following a series of security incidents, including a breach affecting 14 million loyalty members. LG Energy Solution briefly suspended global production after a cyberattack, and South African port operator Transnet is recovering from a malware infection. Additionally, the UN Refugee Agency reported a breach of its health information system affecting 660,000 individuals, while DoorDash is facing scrutiny over an alleged breach involving 274 million email addresses. In the public sector, the U.S. State Department confirmed a breach of its diplomat payment system, and Greek authorities took a national tax portal offline following a cyberattack.</p><p>Artificial intelligence is increasingly central to both offensive and defensive security developments. Threat actors are utilizing AI-assisted frameworks to conduct rapid, adaptive attacks, such as the breach of Apereo CAS servers that resulted in the theft of 9,000 MFA secrets and the use of fake GitHub repositories to distribute infostealers. In response, organizations like AARP are proactively taking systems offline to enhance AI-related safeguards, and WhatsApp is rolling out on-device machine learning to detect scams without compromising end-to-end encryption. Meanwhile, research from OpenAI and Anthropic has identified cryptographic weaknesses that are accelerating the push toward post-quantum security standards.</p><p>Regulatory and legal actions are intensifying regarding data privacy and surveillance. Polish Prime Minister Donald Tusk has alleged that NSO Group maintained access to intelligence gathered via Pegasus spyware, contradicting the firm&#x27;s previous claims. In Australia, Meta has removed 1.5 million accounts belonging to users under 16 to comply with new national social media bans, while Reddit has agreed to pay an $18.9 million fine to the U.K. Information Commissioner&#x27;s Office for failing to protect children on its platform. Finally, in the cybersecurity industry, OpenText has agreed to sell its Webroot, Carbonite, and Zix portfolios to Securonix for $800 million.</p></div></div>
+    </div>
+  </div>
+  <script>
+(function() {
+  function countVisible() {
+    const n = document.querySelectorAll("article.card:not([hidden])").length;
+    const el = document.getElementById("visibleCount");
+    if (el) el.textContent = n;
+  }
+  function applyDayFilter() {
+    const input = document.getElementById("dayWindow");
+    const n = parseInt(input && input.value, 10);
+    if (!input || !Number.isFinite(n) || n < 1) {
+      alert("Enter a positive number of days.");
+      return;
+    }
+    const cutoff = Date.now() - n * 86400000;
+    document.querySelectorAll("article.card").forEach(function(el) {
+      const raw = el.getAttribute("data-ts");
+      if (raw === null || raw === "") {
+        el.hidden = true;
+        return;
+      }
+      const ts = parseInt(raw, 10);
+      if (!Number.isFinite(ts)) {
+        el.hidden = true;
+        return;
+      }
+      el.hidden = ts < cutoff;
+    });
+    countVisible();
+  }
+  function resetFilter() {
+    document.querySelectorAll("article.card").forEach(function(el) { el.hidden = false; });
+    countVisible();
+  }
+  const b1 = document.getElementById("applyDays");
+  const b2 = document.getElementById("resetDays");
+  if (b1) b1.addEventListener("click", applyDayFilter);
+  if (b2) b2.addEventListener("click", resetFilter);
+})();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.51.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js" onerror="var s=document.createElement('script');s.src='https://aka.ms/csspeech/jsbrowserpackageraw';s.onerror=function(){window.__readerSdkBlocked=true;};document.head.appendChild(s);"></script>
+  <script>
+
+(function() {
+  var LANG = "en";
+  var VOICE = "en-US-AriaNeural";
+  var VOICE_FALLBACK = "en-US-JennyNeural";
+  var DEFAULT_REGION = "";
+  try {
+    var sp = new URLSearchParams(window.location.search || "");
+    var rv = sp.get("readerVoice");
+    var rvf = sp.get("readerVoiceFallback");
+    var rr = sp.get("readerRegion");
+    if (rv && String(rv).trim()) VOICE = String(rv).trim();
+    if (rvf && String(rvf).trim()) VOICE_FALLBACK = String(rvf).trim();
+    if (rr && String(rr).trim()) DEFAULT_REGION = String(rr).trim();
+  } catch (e) {}
+  var KEY_AZURE = "reportsDigestReaderAzureKey";
+  var KEY_REGION = "reportsDigestReaderAzureRegion";
+  var readAborted = false;
+  var currentAudio = null;
+  var stopPlayback = null;  // set while audio plays; stopRead() calls it to resolve the play promise
+  var READ_LABEL = LANG === "vi" ? "Đọc tin" : "Read news";
+  var resumeIndex = 0;   // where the next "Read" starts (0 = beginning; set after an error/stop)
+  var currentIndex = 0;  // item currently being read (for resume + status)
+  var currentRun = null; // the in-flight runRead() promise (null when idle)
+  var currentTotal = 0;  // number of items in the in-flight card read (0 when not reading cards)
+  var cardReading = false; // true while runRead() (not the summary) is playing
+  var RATE_STORAGE_KEY = "reportsDigestReaderSpeechRate";
+  var RATE_MIN = 0.5;
+  var RATE_MAX = 2;
+  var RATE_STEP = 0.25;
+  var speechRateCached = 1;
+
+  function clampSpeechRate(r) {
+    if (!isFinite(r)) return 1;
+    return Math.min(RATE_MAX, Math.max(RATE_MIN, Math.round(r / RATE_STEP) * RATE_STEP));
+  }
+  function persistSpeechRate(r) {
+    r = clampSpeechRate(r);
+    try { sessionStorage.setItem(RATE_STORAGE_KEY, String(r)); } catch (e) {}
+    return r;
+  }
+  function loadSpeechRateOnce() {
+    var fromQs = null;
+    try {
+      var sp = new URLSearchParams(window.location.search || "");
+      var qs = sp.get("readerSpeed");
+      if (qs != null && String(qs).trim() !== "") {
+        var q = parseFloat(String(qs).replace(",", "."));
+        if (isFinite(q)) fromQs = clampSpeechRate(q);
+      }
+    } catch (e) {}
+    if (fromQs != null) { speechRateCached = persistSpeechRate(fromQs); return; }
+    try {
+      var raw = sessionStorage.getItem(RATE_STORAGE_KEY);
+      if (raw != null && String(raw).trim() !== "") {
+        var val = parseFloat(String(raw).replace(",", "."));
+        if (isFinite(val)) { speechRateCached = clampSpeechRate(val); return; }
+      }
+    } catch (e) {}
+    speechRateCached = 1;
+  }
+  function getSpeechRate() { return speechRateCached; }
+  function formatSpeechRateDisplay(r) {
+    var x = clampSpeechRate(r);
+    var s = (Math.round(x * 100) / 100).toString();
+    if (s.indexOf(".") === -1) s += ".0";
+    return s + "\u00d7";
+  }
+  function refreshSpeechRateUI() {
+    var el = document.getElementById("readerSpeedValue");
+    var dn = document.getElementById("readerSpeedDown");
+    var up = document.getElementById("readerSpeedUp");
+    var rr = getSpeechRate();
+    if (el) el.textContent = formatSpeechRateDisplay(rr);
+    if (dn) dn.disabled = rr <= RATE_MIN + 1e-9;
+    if (up) up.disabled = rr >= RATE_MAX - 1e-9;
+    applySpeechRateToPlayingAudio();
+  }
+  function applySpeechRateToPlayingAudio() {
+    if (currentAudio && currentAudio.playbackRate != null) {
+      try { currentAudio.playbackRate = getSpeechRate(); } catch (e) {}
+    }
+  }
+  function bumpSpeechRate(delta) {
+    speechRateCached = persistSpeechRate(getSpeechRate() + delta);
+    refreshSpeechRateUI();
+  }
+  loadSpeechRateOnce();
+
+  function status(msg, isErr) {
+    var el = document.getElementById("readStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function readKeyHint(msg) {
+    var el = document.getElementById("readerKeySavedHint");
+    if (el) el.textContent = msg || "";
+  }
+
+  function readStored(k) {
+    // localStorage so the key + region persist across days (until the visitor edits/clears them).
+    try { var v = localStorage.getItem(k); return v ? String(v).trim() : ""; } catch (e) { return ""; }
+  }
+  function getAzureKey() {
+    var s = readStored(KEY_AZURE);
+    if (s) return s;
+    var inp = document.getElementById("readerAzureKeyInput");
+    return inp ? String(inp.value || "").trim() : "";
+  }
+  function getAzureRegion() {
+    var inp = document.getElementById("readerAzureRegionInput");
+    var live = inp ? String(inp.value || "").trim() : "";
+    if (live) return live;
+    var s = readStored(KEY_REGION);
+    return s || DEFAULT_REGION || "";
+  }
+  function persistReaderKeys() {
+    var keyInp = document.getElementById("readerAzureKeyInput");
+    var regInp = document.getElementById("readerAzureRegionInput");
+    var key = keyInp ? String(keyInp.value || "").trim() : "";
+    var reg = regInp ? String(regInp.value || "").trim() : "";
+    if (!key && !reg) {
+      readKeyHint(LANG === "vi" ? "Nhập khóa + vùng rồi Lưu." : "Enter key + region, then Save.");
+      return false;
+    }
+    try {
+      if (key) localStorage.setItem(KEY_AZURE, key);
+      if (reg) localStorage.setItem(KEY_REGION, reg);
+    } catch (e) {
+      readKeyHint(LANG === "vi" ? "Không lưu được (localStorage)." : "Could not save (localStorage).");
+      return false;
+    }
+    var hk = readStored(KEY_AZURE);
+    var hr = readStored(KEY_REGION);
+    if (!hk || !hr) {
+      readKeyHint(
+        LANG === "vi"
+          ? (!hk ? "Thiếu khóa Azure — nhập và Lưu." : "Thiếu vùng — nhập và Lưu.")
+          : (!hk ? "Missing Azure key — enter and Save." : "Missing region — enter and Save.")
+      );
+    } else {
+      readKeyHint(LANG === "vi" ? "Đã lưu trên trình duyệt này." : "Saved on this browser.");
+    }
+    if (keyInp && key) keyInp.value = "";
+    return true;
+  }
+  function syncKeyHintOnLoad() {
+    var regInp = document.getElementById("readerAzureRegionInput");
+    var storedReg = readStored(KEY_REGION) || DEFAULT_REGION;
+    if (regInp && storedReg && !regInp.value) regInp.value = storedReg;
+    var k = readStored(KEY_AZURE);
+    if (k) readKeyHint(LANG === "vi" ? "Đã lưu khóa Azure trên trình duyệt này." : "Azure key saved on this browser.");
+  }
+
+  function visibleCards() {
+    return Array.prototype.slice.call(document.querySelectorAll("article.card")).filter(function(c) { return !c.hidden; });
+  }
+  function cardTitle(card) {
+    var ta = card.querySelector(".topic a");
+    return ta ? ta.textContent.trim() : "";
+  }
+  function cardText(card) {
+    var title = cardTitle(card);
+    var blocks = card.querySelectorAll(".block p");
+    var chunks = [];
+    for (var i = 0; i < blocks.length; i++) chunks.push(blocks[i].textContent.trim());
+    return (title ? title + ". " : "") + chunks.join(" ");
+  }
+
+  // One synthesizer per voice, kept alive across cards so the Azure websocket
+  // stays warm instead of reconnecting per card (per-card reconnects were a
+  // source of wss 1006). Disposed on error (so a retry reconnects) and when the
+  // read finishes/stops or the credentials change.
+  var synthCache = {};   // voiceId -> SpeechSynthesizer
+  var synthCreds = null;   // { key, region } the cached synthesizers were built with
+
+  function disposeSynth(voiceId) {
+    var s = synthCache[voiceId];
+    if (s) { try { s.close(); } catch (e) {} delete synthCache[voiceId]; }
+  }
+  function disposeAllSynths() {
+    for (var k in synthCache) { if (Object.prototype.hasOwnProperty.call(synthCache, k)) disposeSynth(k); }
+    synthCache = {};
+    synthCreds = null;
+  }
+  function getSynth(SDK, key, region, voiceId) {
+    if (!synthCreds || synthCreds.key !== key || synthCreds.region !== region) {
+      disposeAllSynths();
+      synthCreds = { key: key, region: region };
+    }
+    if (!synthCache[voiceId]) {
+      var cfg = SDK.SpeechConfig.fromSubscription(key, region);
+      cfg.speechSynthesisVoiceName = voiceId;
+      cfg.speechSynthesisOutputFormat = SDK.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;
+      synthCache[voiceId] = new SDK.SpeechSynthesizer(cfg, null);
+    }
+    return synthCache[voiceId];
+  }
+
+  function synthOnce(key, region, text, voiceId) {
+    return new Promise(function(resolve, reject) {
+      var SDK = window.SpeechSDK;
+      if (!SDK) {
+        var blocked = !!window.__readerSdkBlocked;
+        reject(new Error(
+          LANG === "vi"
+            ? (blocked
+                ? "Chưa tải được Azure Speech SDK — trình duyệt đang chặn (tắt trình chặn quảng cáo/VPN của Opera hoặc dùng trình duyệt khác)."
+                : "Chưa tải được Azure Speech SDK — thử tải lại trang.")
+            : (blocked
+                ? "Azure Speech SDK failed to load — your browser is blocking it (disable Opera's built-in ad blocker/VPN, or use another browser)."
+                : "Azure Speech SDK failed to load — try reloading the page.")
+        ));
+        return;
+      }
+      var synth;
+      try {
+        synth = getSynth(SDK, key, region, voiceId);
+      } catch (e) { disposeSynth(voiceId); reject(e); return; }
+      synth.speakTextAsync(
+        text,
+        function(result) {
+          if (result.reason === SDK.ResultReason.SynthesizingAudioCompleted) {
+            resolve(result.audioData);  // keep the synthesizer open for the next card
+          } else {
+            var msg = result.errorDetails || ("TTS failed: " + result.reason);
+            disposeSynth(voiceId);      // drop it so a retry rebuilds the connection
+            reject(new Error(msg));
+          }
+        },
+        function(err) { disposeSynth(voiceId); reject(new Error(String(err))); }
+      );
+    });
+  }
+  // Ignore a pending prefetch we no longer await, so closing its synthesizer
+  // does not surface as an unhandled promise rejection.
+  function swallow(p) { if (p && typeof p.then === "function") { try { p.then(null, function() {}); } catch (e) {} } }
+  function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+  function isTransientErr(e) {
+    var m = (e && e.message ? e.message : String(e)) || "";
+    // 1006 = abnormal websocket close; also generic connect/timeout/network drops.
+    return /1006|Unable to contact server|websocket|connection\s|connection\.|timed out|timeout|network/i.test(m);
+  }
+  // Retry the SAME voice on transient connection drops (e.g. wss 1006) before giving up.
+  // Backoff grows (1s, 2s, 4s, 6s) to ride through short Azure outages rather than aborting.
+  var SYNTH_RETRIES = 5;
+  var SYNTH_BACKOFF_MS = [1000, 2000, 4000, 6000];
+  async function synthWithRetry(key, region, text, voiceId) {
+    var lastErr;
+    for (var attempt = 0; attempt < SYNTH_RETRIES; attempt++) {
+      if (readAborted) throw new Error("aborted");
+      try {
+        return await synthOnce(key, region, text, voiceId);
+      } catch (e) {
+        lastErr = e;
+        if (!isTransientErr(e) || attempt === SYNTH_RETRIES - 1) throw e;
+        console.warn("Reader TTS: transient failure, retrying (" + (attempt + 1) + ")", e);
+        await sleep(SYNTH_BACKOFF_MS[Math.min(attempt, SYNTH_BACKOFF_MS.length - 1)]);
+      }
+    }
+    throw lastErr;
+  }
+  async function synth(key, region, text) {
+    try {
+      return await synthWithRetry(key, region, text, VOICE);
+    } catch (e1) {
+      if (!VOICE_FALLBACK || VOICE_FALLBACK === VOICE) throw e1;
+      console.warn("Reader TTS: primary voice failed, trying fallback", e1);
+      return await synthWithRetry(key, region, text, VOICE_FALLBACK);
+    }
+  }
+
+  function playMp3Buffer(buf) {
+    return new Promise(function(resolve, reject) {
+      if (readAborted) { resolve(); return; }
+      var blob = new Blob([buf], { type: "audio/mpeg" });
+      var url = URL.createObjectURL(blob);
+      var audio = new Audio(url);
+      currentAudio = audio;
+      try { audio.playbackRate = getSpeechRate(); } catch (e) {}  // apply speed to EVERY item, not just the first
+      var settled = false;
+      function finish(err) {
+        if (settled) return;
+        settled = true;
+        stopPlayback = null;
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        currentAudio = null;
+        // A stop() tears down the element (fires 'error'/rejects play) — that's expected, resolve.
+        if (err && !readAborted) { reject(err); } else { resolve(); }
+      }
+      // stopRead() calls this so the awaiting loop unblocks immediately on "Dừng đọc"
+      // (removing the src does not reliably fire an event, which would hang the read).
+      stopPlayback = function() { finish(null); };
+      audio.onended = function() { finish(null); };
+      audio.onerror = function() { finish(new Error("Audio playback failed.")); };
+      audio.play().catch(function(e) { finish(e); });
+    });
+  }
+
+  function setReadingUI(reading) {
+    var readBtn = document.getElementById("readNews");
+    var stopBtn = document.getElementById("stopRead");
+    if (readBtn) readBtn.disabled = reading;
+    if (stopBtn) stopBtn.disabled = !reading;
+    cardReading = reading;
+    updateNavButtons();
+  }
+  function updateNavButtons() {
+    var prevBtn = document.getElementById("prevRead");
+    var nextBtn = document.getElementById("nextRead");
+    if (prevBtn) prevBtn.disabled = !cardReading || currentIndex <= 0;
+    if (nextBtn) nextBtn.disabled = !cardReading || currentIndex >= currentTotal - 1;
+  }
+  // Skip to the previous/next article while reading (restarts the read loop at that item).
+  function jumpRelative(delta) {
+    if (!cardReading) return;
+    var idx = currentIndex + delta;
+    if (idx < 0 || idx >= currentTotal) return;
+    cardReading = false;  // block repeat clicks until the restarted loop is running
+    updateNavButtons();
+    startFromIndex(idx).catch(function(e) { status(String(e), true); });
+  }
+  function updateReadButtonLabel() {
+    var readBtn = document.getElementById("readNews");
+    if (!readBtn) return;
+    readBtn.textContent = resumeIndex > 0
+      ? (LANG === "vi" ? "Đọc tiếp (mục " : "Continue (item ") + (resumeIndex + 1) + ")"
+      : READ_LABEL;
+  }
+  function itemLabel(j, total, title) {
+    var t = title ? ": " + (title.length > 80 ? title.slice(0, 79) + "…" : title) : "";
+    return (j + 1) + "/" + total + t;
+  }
+
+  async function runRead(startIndex) {
+    readAborted = false;
+    var cards = visibleCards();
+    if (!cards.length) {
+      status(LANG === "vi" ? "Không có bài đang hiển thị." : "No articles visible.", true);
+      return;
+    }
+    var key = getAzureKey();
+    var region = getAzureRegion();
+    if (!key || !region) {
+      status(
+        LANG === "vi"
+          ? "Nhập và lưu khóa Azure Speech + vùng để đọc."
+          : "Enter and save an Azure Speech key + region to read.",
+        true
+      );
+      var f = document.getElementById(key ? "readerAzureRegionInput" : "readerAzureKeyInput");
+      if (f) f.focus();
+      return;
+    }
+
+    // Index-aligned with visibleCards() so a per-card "read from here" maps 1:1 to texts[].
+    var texts = cards.map(cardText);
+    var titles = cards.map(cardTitle);
+    var total = texts.length;
+    currentTotal = total;
+    if (!total) {
+      status(LANG === "vi" ? "Không có nội dung để đọc." : "No readable content.", true);
+      return;
+    }
+    var start = Math.min(Math.max(parseInt(startIndex, 10) || 0, 0), total - 1);
+
+    setReadingUI(true);
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+
+    var prefetch = null;
+    var j = start;
+    try {
+      prefetch = synth(key, region, texts[start]);
+      for (j = start; j < total; j++) {
+        if (readAborted) break;
+        currentIndex = j;
+        updateNavButtons();
+        status((LANG === "vi" ? "Đang đọc " : "Reading ") + itemLabel(j, total, titles[j]));
+        var buf = await prefetch;
+        if (readAborted) break;
+        prefetch = (j + 1 < total) ? synth(key, region, texts[j + 1]) : null;
+        await playMp3Buffer(buf);
+      }
+    } catch (e) {
+      swallow(prefetch); disposeAllSynths();
+      if (readAborted) {
+        resumeIndex = currentIndex;
+        status((LANG === "vi" ? "Đã dừng ở mục " : "Stopped at item ") + itemLabel(currentIndex, total, titles[currentIndex]) +
+          (LANG === "vi" ? " — bấm Đọc tiếp để tiếp tục." : " — click Continue to resume."), false);
+      } else {
+        resumeIndex = j;  // remember the failed item so the user can retry from here
+        status((LANG === "vi" ? "Lỗi ở mục " : "Error at item ") + itemLabel(j, total, titles[j]) + " — " +
+          String(e && e.message ? e.message : e) + " " +
+          (LANG === "vi" ? "Bấm \u201cĐọc tiếp\u201d để đọc lại từ mục này." : "Click \u201cContinue\u201d to retry from this item."), true);
+      }
+      setReadingUI(false);
+      updateReadButtonLabel();
+      return;
+    }
+
+    swallow(prefetch); disposeAllSynths();
+    if (readAborted) {
+      resumeIndex = currentIndex;  // resume from where the user stopped
+      status((LANG === "vi" ? "Đã dừng ở mục " : "Stopped at item ") + itemLabel(currentIndex, total, titles[currentIndex]) +
+        (LANG === "vi" ? " — bấm Đọc tiếp để tiếp tục." : " — click Continue to resume."), false);
+    } else {
+      resumeIndex = 0;  // finished the whole list — next read starts from the top
+      status(LANG === "vi" ? "Đã đọc xong." : "Finished reading.", false);
+    }
+    setReadingUI(false);
+    updateReadButtonLabel();
+  }
+
+  function stopRead() {
+    // Just signal the abort + tear down audio; runRead's loop reports the stop point,
+    // sets resumeIndex, and restores the buttons (so "Đọc tiếp" resumes from here).
+    readAborted = true;
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.removeAttribute("src"); currentAudio.load(); } catch (e) {}
+      currentAudio = null;
+    }
+    if (stopPlayback) { try { stopPlayback(); } catch (e) {} }  // unblock the awaiting read loop
+    disposeAllSynths();  // free the Azure websocket immediately on stop
+  }
+
+  // Start reading at a chosen item. If a read is already running, stop it and wait for the
+  // loop to unwind before starting the new one (so the two don't overlap on shared state).
+  async function startFromIndex(idx) {
+    if (currentRun) {
+      stopRead();
+      try { await currentRun; } catch (e) {}
+    }
+    resumeIndex = idx > 0 ? idx : 0;
+    currentRun = runRead(idx);
+    currentRun.then(function() { currentRun = null; }, function() { currentRun = null; });
+    return currentRun;
+  }
+
+  var CARD_BTN_LABEL = LANG === "vi" ? "▶ Đọc từ đây" : "▶ Read from here";
+  function injectCardReadButtons() {
+    var cards = document.querySelectorAll("article.card");
+    for (var i = 0; i < cards.length; i++) {
+      (function(card) {
+        if (card.querySelector(".reader-card-btn")) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "reader-card-btn";
+        btn.textContent = CARD_BTN_LABEL;
+        btn.title = LANG === "vi" ? "Đọc từ bài này trở đi" : "Read from this article onward";
+        btn.addEventListener("click", function() {
+          var vis = visibleCards();
+          var idx = vis.indexOf(card);
+          if (idx < 0) return;  // hidden by the day filter
+          startFromIndex(idx).catch(function(e) { status(String(e), true); });
+        });
+        var topic = card.querySelector(".topic");
+        if (topic) topic.appendChild(btn); else card.insertBefore(btn, card.firstChild);
+      })(cards[i]);
+    }
+  }
+
+  // ---- Summary ("Tổng hợp") tab: read the synthesized briefing via the same TTS engine ----
+  function summaryStatus(msg, isErr) {
+    var el = document.getElementById("summaryStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function setSummaryReadingUI(reading) {
+    var rb = document.getElementById("readSummary");
+    var sb = document.getElementById("stopSummary");
+    if (rb) rb.disabled = reading;
+    if (sb) sb.disabled = !reading;
+  }
+  function collectSummaryChunks() {
+    var el = document.getElementById("summaryText");
+    if (!el) return [];
+    var chunks = [];
+    var ps = el.querySelectorAll("p");
+    for (var i = 0; i < ps.length; i++) { var t = ps[i].textContent.trim(); if (t) chunks.push(t); }
+    if (!chunks.length) { var all = el.textContent.trim(); if (all) chunks.push(all); }
+    return chunks;
+  }
+  async function runSummary() {
+    // Reuse the shared engine (synth/playMp3Buffer/stopPlayback/speed); paragraph = chunk.
+    if (currentRun) { stopRead(); try { await currentRun; } catch (e) {} }
+    currentRun = (async function() {
+      readAborted = false;
+      var chunks = collectSummaryChunks();
+      if (!chunks.length) {
+        summaryStatus(LANG === "vi" ? "Chưa có bản tổng hợp." : "No summary available.", true);
+        return;
+      }
+      var key = getAzureKey(), region = getAzureRegion();
+      if (!key || !region) {
+        summaryStatus(LANG === "vi" ? "Nhập và lưu khóa Azure Speech + vùng để đọc." : "Enter and save an Azure Speech key + region to read.", true);
+        return;
+      }
+      setSummaryReadingUI(true);
+      if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+      var prefetch = null;
+      try {
+        prefetch = synth(key, region, chunks[0]);
+        for (var j = 0; j < chunks.length; j++) {
+          if (readAborted) break;
+          summaryStatus((LANG === "vi" ? "Đang đọc bản tổng hợp… " : "Reading the summary… ") + (j + 1) + "/" + chunks.length);
+          var buf = await prefetch;
+          if (readAborted) break;
+          prefetch = (j + 1 < chunks.length) ? synth(key, region, chunks[j + 1]) : null;
+          await playMp3Buffer(buf);
+        }
+      } catch (e) {
+        swallow(prefetch); disposeAllSynths();
+        if (!readAborted) summaryStatus(String(e && e.message ? e.message : e), true);
+        else summaryStatus(LANG === "vi" ? "Đã dừng." : "Stopped.", false);
+        setSummaryReadingUI(false);
+        return;
+      }
+      swallow(prefetch); disposeAllSynths();
+      summaryStatus(readAborted ? (LANG === "vi" ? "Đã dừng." : "Stopped.") : (LANG === "vi" ? "Đã đọc xong." : "Finished."), false);
+      setSummaryReadingUI(false);
+    })();
+    currentRun.then(function() { currentRun = null; }, function() { currentRun = null; });
+    return currentRun;
+  }
+
+  function initTabs() {
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function() {
+        var target = this.getAttribute("data-tab");
+        var allBtns = document.querySelectorAll(".tab-btn");
+        for (var k = 0; k < allBtns.length; k++) {
+          var t = allBtns[k].getAttribute("data-tab");
+          var pane = document.getElementById(t);
+          var on = t === target;
+          allBtns[k].className = on ? "tab-btn active" : "tab-btn";
+          if (pane) pane.hidden = !on;
+        }
+      });
+    }
+  }
+
+  var r = document.getElementById("readNews");
+  var s = document.getElementById("stopRead");
+  var saveBtn = document.getElementById("saveReaderApiKey");
+  var keyInp = document.getElementById("readerAzureKeyInput");
+  var regInp = document.getElementById("readerAzureRegionInput");
+  if (r) r.addEventListener("click", function() { startFromIndex(resumeIndex).catch(function(e) { status(String(e), true); }); });
+  if (s) s.addEventListener("click", stopRead);
+  var pv = document.getElementById("prevRead");
+  var nx = document.getElementById("nextRead");
+  if (pv) pv.addEventListener("click", function() { jumpRelative(-1); });
+  if (nx) nx.addEventListener("click", function() { jumpRelative(1); });
+  var sumR = document.getElementById("readSummary");
+  var sumS = document.getElementById("stopSummary");
+  if (sumR) sumR.addEventListener("click", function() { runSummary().catch(function(e) { summaryStatus(String(e), true); }); });
+  if (sumS) sumS.addEventListener("click", stopRead);
+  if (saveBtn) saveBtn.addEventListener("click", persistReaderKeys);
+  function onEnter(el) {
+    if (!el) return;
+    el.addEventListener("keydown", function(ev) { if (ev.key === "Enter") { ev.preventDefault(); persistReaderKeys(); } });
+  }
+  onEnter(keyInp);
+  onEnter(regInp);
+  var spdDn = document.getElementById("readerSpeedDown");
+  var spdUp = document.getElementById("readerSpeedUp");
+  if (spdDn) spdDn.addEventListener("click", function() { bumpSpeechRate(-RATE_STEP); });
+  if (spdUp) spdUp.addEventListener("click", function() { bumpSpeechRate(RATE_STEP); });
+  refreshSpeechRateUI();
+  syncKeyHintOnLoad();
+  injectCardReadButtons();
+  initTabs();
+})();
+
+  </script>
+  <script>
+
+(function() {
+  var LANG = "en";
+  var REPO = "HiepTon/reports";
+  var REF = "main";
+  var KEY_TOKEN = "reportsDigestRebuildGithubToken";
+
+  function status(msg, isErr) {
+    var el = document.getElementById("rebuildStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function hint(msg) {
+    var el = document.getElementById("rebuildTokenHint");
+    if (el) el.textContent = msg || "";
+  }
+  function readToken() {
+    try { var v = localStorage.getItem(KEY_TOKEN); return v ? String(v).trim() : ""; } catch (e) { return ""; }
+  }
+  function getToken() {
+    var s = readToken();
+    if (s) return s;
+    var inp = document.getElementById("rebuildTokenInput");
+    return inp ? String(inp.value || "").trim() : "";
+  }
+  function saveToken() {
+    var inp = document.getElementById("rebuildTokenInput");
+    var t = inp ? String(inp.value || "").trim() : "";
+    if (!t) { hint(LANG === "vi" ? "Nhập token rồi Lưu." : "Enter a token, then Save."); return; }
+    try { localStorage.setItem(KEY_TOKEN, t); } catch (e) {
+      hint(LANG === "vi" ? "Không lưu được (localStorage)." : "Could not save (localStorage)."); return;
+    }
+    if (inp) inp.value = "";
+    hint(LANG === "vi" ? "Đã lưu token trên trình duyệt này." : "Token saved on this browser.");
+  }
+
+  async function runRebuild() {
+    var token = getToken();
+    if (!token) {
+      status(LANG === "vi" ? "Nhập và lưu GitHub token để chạy." : "Enter and save a GitHub token to run.", true);
+      var f = document.getElementById("rebuildTokenInput");
+      if (f) f.focus();
+      return;
+    }
+    var sel = document.getElementById("rebuildWorkflow");
+    var wf = sel ? sel.value : "";
+    if (!wf) { status(LANG === "vi" ? "Chọn bản tin để tạo lại." : "Choose a digest to rebuild.", true); return; }
+    var btn = document.getElementById("rebuildRun");
+    if (btn) btn.disabled = true;
+    status(LANG === "vi" ? "Đang gửi yêu cầu…" : "Dispatching…");
+    try {
+      var url = "https://api.github.com/repos/" + REPO + "/actions/workflows/" + encodeURIComponent(wf) + "/dispatches";
+      var resp = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + token,
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ref: REF })
+      });
+      if (resp.status === 204) {
+        status(LANG === "vi"
+          ? "Đã kích hoạt build ✓ (chạy vài phút; tải lại trang sau khi xong)."
+          : "Build queued ✓ (takes a few minutes; reload the page when it finishes).", false);
+      } else {
+        var detail = "";
+        try { var j = await resp.json(); detail = j && j.message ? j.message : ""; } catch (e) {}
+        var base = (LANG === "vi" ? "Không kích hoạt được (HTTP " : "Dispatch failed (HTTP ") + resp.status + ")";
+        if (resp.status === 401 || resp.status === 403) base += LANG === "vi" ? " — token thiếu quyền Actions ghi." : " — token lacks Actions write access.";
+        else if (resp.status === 404) base += LANG === "vi" ? " — sai repo/workflow hoặc token không có quyền." : " — wrong repo/workflow, or the token can't see it.";
+        status(detail ? base + ": " + detail : base, true);
+      }
+    } catch (e) {
+      status(String(e && e.message ? e.message : e), true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  var runBtn = document.getElementById("rebuildRun");
+  var saveBtn = document.getElementById("saveRebuildToken");
+  var tokInp = document.getElementById("rebuildTokenInput");
+  if (runBtn) runBtn.addEventListener("click", function() { runRebuild().catch(function(e) { status(String(e), true); }); });
+  if (saveBtn) saveBtn.addEventListener("click", saveToken);
+  if (tokInp) tokInp.addEventListener("keydown", function(ev) { if (ev.key === "Enter") { ev.preventDefault(); saveToken(); } });
+  if (readToken()) hint(LANG === "vi" ? "Đã lưu GitHub token trên trình duyệt này." : "GitHub token saved on this browser.");
+})();
+
+  </script>
+</body>
+</html>
