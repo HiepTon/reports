@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Security news digest</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --text: #e7ecf3;
+      --muted: #9fb0c8;
+      --accent: #5b9bd5;
+      --border: #2a3a52;
+      --li: #0a66c2;
+      --li-hover: #004182;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 1.35rem; font-weight: 650; margin: 0 0 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .submeta { display: inline-block; margin-top: 0.35rem; font-size: 0.82rem; color: #8fa6bf; line-height: 1.45; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 0.92rem;
+    }
+    .toolbar label { color: var(--muted); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .toolbar input[type="number"] {
+      width: 4.5rem; padding: 0.35rem 0.45rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    .toolbar button {
+      cursor: pointer; border: none; border-radius: 6px; padding: 0.4rem 0.85rem;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .toolbar .apply { background: var(--accent); color: #0a111a; }
+    .toolbar .reset { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .toolbar .apply:hover { filter: brightness(1.08); }
+    .toolbar .reset:hover { color: var(--text); }
+    .filter-hint { width: 100%; font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.15rem 1.1rem; margin-bottom: 1rem;
+    }
+    .card-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between;
+      align-items: baseline; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .src { font-weight: 600; color: var(--accent); }
+    .card-head time { margin-left: auto; }
+    .badge-nosum { background: transparent; color: #d8a24a; border: 1px solid #6b562f;
+      border-radius: 6px; padding: 0.1rem 0.45rem; font-weight: 600; font-size: 0.78rem; }
+    .topic { font-size: 1.1rem; margin: 0.2rem 0 0.75rem; line-height: 1.35; }
+    .topic a { color: var(--text); text-decoration: none; }
+    .topic a:hover { text-decoration: underline; color: var(--accent); }
+    .block h3 { margin: 0 0 0.35rem; font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); font-weight: 650; }
+    .block p { margin: 0; font-size: 0.95rem; color: #d5dde8; }
+    .analysis p { color: #cfe0c9; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+    .actions a {
+      display: inline-block; text-decoration: none; border-radius: 6px; padding: 0.45rem 0.9rem;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .btn-li { background: var(--li); color: #fff; }
+    .btn-li:hover { background: var(--li-hover); }
+    .btn-sec { background: transparent; color: var(--accent); border: 1px solid var(--border); }
+    .btn-sec:hover { border-color: var(--accent); }
+    .linkrow { margin: 0.85rem 0 0; word-break: break-all; font-size: 0.85rem; }
+    a.full { color: var(--accent); }
+
+    .reader-tools { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid var(--border); }
+    .reader-key-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem; width: 100%; font-size: 0.88rem; }
+    .reader-key-row label { color: var(--muted); font-weight: 600; }
+    .reader-api-input {
+      flex: 1 1 12rem; min-width: 9rem; max-width: 100%; padding: 0.4rem 0.55rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.88rem;
+    }
+    .reader-region-input { flex: 0 1 8rem; min-width: 6rem; }
+    .reader-save-key { flex: 0 0 auto; }
+    .reader-key-hint { flex: 1 1 10rem; font-size: 0.78rem; color: var(--muted); }
+    .reader-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+    .reader-speed-wrap {
+      display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;
+      padding: 0.15rem 0.35rem; border-radius: 6px; border: 1px solid var(--border); background: rgba(0,0,0,0.12);
+    }
+    .reader-speed-wrap .reader-speed-heading { color: var(--muted); font-size: 0.78rem; font-weight: 600; margin: 0; }
+    .reader-speed-btn {
+      cursor: pointer; min-width: 2rem; padding: 0.3rem 0.45rem; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; font-weight: 700; line-height: 1;
+    }
+    .reader-speed-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .reader-speed-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    #readerSpeedValue {
+      min-width: 3rem; text-align: center; font-size: 0.82rem; font-variant-numeric: tabular-nums;
+      font-weight: 650; color: var(--text);
+    }
+    .reader-tools .read { background: var(--accent); color: #0a111a; }
+    .reader-tools .stop { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .reader-tools .read:disabled, .reader-tools .stop:disabled { opacity: 0.45; cursor: not-allowed; }
+    #readStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #readStatus.err { color: #f0a4a4; }
+    .reader-card-btn {
+      display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem; vertical-align: middle;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; border-radius: 5px;
+      border: 1px solid var(--border); background: transparent; color: var(--muted); white-space: nowrap;
+    }
+    .reader-card-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tabs { display: flex; gap: 0.4rem; margin: 0.9rem 0 0.2rem; border-bottom: 1px solid var(--border); }
+    .tab-btn {
+      cursor: pointer; padding: 0.45rem 0.9rem; font-size: 0.92rem; font-weight: 650;
+      background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none;
+      border-radius: 8px 8px 0 0; margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-color: var(--border); border-bottom: 1px solid var(--bg); background: var(--card, rgba(255,255,255,0.02)); }
+    .tab-pane[hidden] { display: none; }
+    .summary-wrap { margin-top: 0.9rem; }
+    #summaryText { font-size: 1rem; line-height: 1.65; color: #d5dde8; }
+    #summaryText p { margin: 0 0 0.9rem; }
+    .summary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.4rem 0 1rem; }
+    #summaryStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #summaryStatus.err { color: #f0a4a4; }
+    .summary-empty { color: var(--muted); }
+
+
+    .rebuild-select { flex: 0 1 12rem; min-width: 8rem; cursor: pointer; }
+    #rebuildStatus { flex: 1 1 12rem; font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.2em; }
+    #rebuildStatus.err { color: #f0a4a4; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Security news digest</h1>
+    <p class="meta">Generated 2026-12-12 22:21 (UTC+7) · <span id="visibleCount">32</span> shown · <a class="full" href="archive/">🕘 History</a><br/>
+    <span class="submeta">Summaries and analysis were generated by Gemini (gemini-3.1-flash-lite) from plain text extracted from each article page (not only RSS snippets); verify critical facts against the source.</span></p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="pane-news">News</button>
+      <button type="button" class="tab-btn" data-tab="pane-summary">Summary</button>
+    </div>
+    <div id="pane-news" class="tab-pane">
+    <div class="toolbar">
+      <label>Show articles from last
+        <input type="number" id="dayWindow" min="1" max="3650" value="1"/>
+        days
+      </label>
+      <button type="button" class="apply" id="applyDays">Apply</button>
+      <button type="button" class="reset" id="resetDays">Show all</button>
+      <p class="filter-hint">Feed window (server): last 1 day(s), parseable publish dates only. Client filter hides cards without a machine date. Read news: Azure AI Speech synthesizes the summaries on this page (voice en-US-AriaNeural / fallback en-US-JennyNeural); Azure key + region in-toolbar, saved in localStorage (persists across visits).</p>
+<div class="reader-tools">
+      <div class="reader-key-row">
+        <label for="readerAzureKeyInput">Azure Speech key</label>
+        <input type="password" id="readerAzureKeyInput" class="reader-api-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Speech resource key"/>
+        <label for="readerAzureRegionInput">Region</label>
+        <input type="text" id="readerAzureRegionInput" class="reader-api-input reader-region-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. eastus"/>
+        <button type="button" class="reset reader-save-key" id="saveReaderApiKey">Save</button>
+        <span id="readerKeySavedHint" class="reader-key-hint" aria-live="polite"></span>
+      </div>
+      <div class="reader-actions-row">
+        <button type="button" class="apply read" id="readNews">Read news</button>
+        <button type="button" class="reset stop" id="prevRead" title="Read the previous article" disabled>⏮ Previous</button>
+        <button type="button" class="reset stop" id="stopRead" disabled>Stop</button>
+        <button type="button" class="reset stop" id="nextRead" title="Read the next article" disabled>Next ⏭</button>
+        <div class="reader-speed-wrap" role="group" aria-label="Reading speed">
+          <span class="reader-speed-heading">Speed</span>
+          <button type="button" class="reader-speed-btn" id="readerSpeedDown" title="Slower" aria-label="Slower">−</button>
+          <span id="readerSpeedValue">1.0×</span>
+          <button type="button" class="reader-speed-btn" id="readerSpeedUp" title="Faster" aria-label="Faster">+</button>
+        </div>
+        <p id="readStatus"></p>
+      </div>
+    </div>
+<div class="reader-tools rebuild-tools">
+      <div class="reader-key-row">
+        <label for="rebuildTokenInput">GitHub token</label>
+        <input type="password" id="rebuildTokenInput" class="reader-api-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Token with Actions write access"/>
+        <button type="button" class="reset reader-save-key" id="saveRebuildToken">Save</button>
+        <span id="rebuildTokenHint" class="reader-key-hint" aria-live="polite"></span>
+      </div>
+      <div class="reader-actions-row">
+        <label for="rebuildWorkflow">Digest</label>
+        <select id="rebuildWorkflow" class="reader-api-input rebuild-select"><option value="vietnam-news-daily.yml">Vietnam digest</option><option value="security-news-daily.yml" selected>Security digest</option><option value="weekly-news-digest.yml">Weekly digest</option></select>
+        <button type="button" class="apply read" id="rebuildRun">Rebuild</button>
+        <p id="rebuildStatus"></p>
+      </div>
+    </div>
+    </div>
+<article class="card" data-ts="1797084619000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-12T14:10:19+00:00">2026-12-12T14:10:19+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/" rel="noopener noreferrer">Mobile Apps Are on the Front Line of Financial Cybercrime</a></h2>
+  <section class="block"><h3>Summary</h3><p>Cybercriminals are increasingly using AI to reverse-engineer mobile financial applications at scale. This automated process allows attackers to uncover hardcoded credentials, API endpoints, and other vulnerabilities to facilitate fraud.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Defenders must shift security focus from development-phase testing to runtime protection for deployed applications. Implementing robust obfuscation, anti-tampering mechanisms, and continuous monitoring of API traffic is critical to mitigate these automated threats.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fmobile-apps-are-on-the-front-line-of-financial-cybercrime%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/</a></p>
+</article>
+<article class="card" data-ts="1797020208000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-11T20:16:48+00:00">2026-12-11T20:16:48+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" rel="noopener noreferrer">Ryanair data breach at payment provider impacts 500,000 passengers</a></h2>
+  <section class="block"><h3>Summary</h3><p>Irish airline Ryanair reported a data breach involving its third-party payment processor, APEXX, which exposed the personal information of approximately 500,000 passengers. The incident highlights the risks associated with third-party vendor dependencies.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Organizations should prioritize supply chain risk management by auditing the security practices of third-party payment processors. Defenders should ensure that data minimization principles are applied to shared data and that incident response plans account for vendor-side breaches.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fryanair-data-breach-at-payment-provider-impacts-500-000-passengers%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/</a></p>
+</article>
+<article class="card" data-ts="1797017308000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-11T19:28:28+00:00">2026-12-11T19:28:28+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/" rel="noopener noreferrer">Logitech Harmony cloud outage leaves TV remotes unusable for days</a></h2>
+  <section class="block"><h3>Summary</h3><p>A widespread cloud service outage affecting Logitech Harmony devices has rendered many universal remotes unusable since December 9. The incident has left users unable to control their home entertainment systems due to the device&#x27;s reliance on cloud connectivity.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This outage illustrates the fragility of IoT devices that require constant cloud connectivity for basic functionality. Defenders and consumers should favor hardware that supports local-only control modes to ensure service continuity during cloud infrastructure failures.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Ftechnology%2Flogitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/</a></p>
+</article>
+<article class="card" data-ts="1797013225000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-11T18:20:25+00:00">2026-12-11T18:20:25+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/" rel="noopener noreferrer">Czech government shuts down IT systems to contain cyberattack</a></h2>
+  <section class="block"><h3>Summary</h3><p>The Czech Ministry of the Interior proactively took its IT systems offline following a severe and powerful cyberattack. The measure was taken as a containment strategy to prevent further compromise.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident demonstrates the necessity of having well-practiced incident response plans that include the capability to rapidly isolate or disconnect critical infrastructure. Security teams should ensure they have offline backups and manual operational procedures ready for such scenarios.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fczech-government-shuts-down-it-systems-to-contain-cyberattack%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/</a></p>
+</article>
+<article class="card" data-ts="1797011315000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-11T17:48:35+00:00">2026-12-11T17:48:35+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/" rel="noopener noreferrer">Unpatched critical orjson Python library flaws allow code execution</a></h2>
+  <section class="block"><h3>Summary</h3><p>Multiple critical vulnerabilities have been identified in the popular Python library &#x27;orjson&#x27;, which is used for processing JSON data. These flaws remain unpatched and could allow attackers to escalate privileges or execute arbitrary code.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Developers using orjson should monitor for official patches and consider temporary mitigation strategies, such as input validation or sandboxing, if immediate updates are unavailable. Organizations should audit their dependency trees to identify where this library is utilized.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Funpatched-critical-orjson-python-library-flaws-allow-code-execution%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/</a></p>
+</article>
+<article class="card" data-ts="1797010258000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-11T17:30:58+00:00">2026-12-11T17:30:58+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/" rel="noopener noreferrer">FL Studio tells users &#x27;please update&#x27; to fix code execution flaw</a></h2>
+  <section class="block"><h3>Summary</h3><p>Image-Line has issued an urgent update for FL Studio to address a code execution vulnerability affecting versions from FruityLoops 2.7 through 2026.1. The flaw can be triggered by opening a specially crafted .flp project file.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Users of FL Studio should update their software immediately to the latest version. Organizations or individuals who frequently open project files from untrusted sources should treat them as potential attack vectors and exercise caution.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Ffl-studio-tells-users-please-update-to-fix-code-execution-flaw%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/</a></p>
+</article>
+<article class="card" data-ts="1797008960000">
+  <header class="card-head">
+    <span class="src">BleepingComputer-fastest on breaking vulns</span>
+    
+    <time datetime="2026-12-11T17:09:20+00:00">2026-12-11T17:09:20+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/" rel="noopener noreferrer">Police seize Chaos ransomware sites, confirm link to BlackSuit</a></h2>
+  <section class="block"><h3>Summary</h3><p>German law enforcement authorities have seized websites associated with the Chaos ransomware gang. Investigators confirmed a link between this group and the BlackSuit ransomware operation, which was previously targeted in a 2025 takedown.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This law enforcement action demonstrates the persistence of ransomware groups even after infrastructure takedowns. Defenders should continue to monitor for indicators of compromise associated with these groups, as they often rebrand or shift tactics.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fpolice-seize-chaos-ransomware-sites-confirm-link-to-blacksuit%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/" rel="noopener noreferrer">https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/</a></p>
+</article>
+<article class="card" data-ts="1797076115000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-12T11:48:35+00:00">2026-12-12T11:48:35+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" rel="noopener noreferrer">Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps</a></h2>
+  <section class="block"><h3>Summary</h3><p>Ledger has disclosed a vulnerability in its SDK that causes biased random values during transaction signing, potentially allowing attackers to derive private keys after multiple signatures. The issue affects Bitcoin Taproot accounts and seven other apps; users are urged to update their firmware and move funds to new addresses.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This vulnerability highlights the critical importance of secure random number generation in cryptographic implementations. Affected users must follow the specific migration steps provided by Ledger, as updating alone does not protect keys that have already been exposed through multiple signatures.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fledger-urges-affected-users-to-move.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html</a></p>
+</article>
+<article class="card" data-ts="1797072807000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-12T10:53:27+00:00">2026-12-12T10:53:27+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" rel="noopener noreferrer">HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline</a></h2>
+  <section class="block"><h3>Summary</h3><p>HashiCorp has confirmed that unauthorized access to its HCP Terraform service impacted a subset of customers, leading to a service outage. The company previously reported an attack on its CI systems, though it is unclear if the two incidents are linked.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Customers of HCP Terraform should review their activity logs for suspicious behavior and rotate any credentials that may have been stored in the service. Organizations should also audit their CI/CD pipelines and ensure that secrets are not hardcoded or exposed in configuration files.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fhashicorp-confirms-hcp-terraform-breach.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html</a></p>
+</article>
+<article class="card" data-ts="1797070206000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-12T10:10:06+00:00">2026-12-12T10:10:06+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" rel="noopener noreferrer">NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access</a></h2>
+  <section class="block"><h3>Summary</h3><p>Attackers are exploiting the &#x27;NemesIIS&#x27; vulnerability (CVE-2026-142748) in classic ASP.NET to gain unauthorized access and deploy the ARTEX AI framework. This framework is being used to automate post-exploitation tasks, such as credential harvesting and lateral movement.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This campaign underscores the efficiency gains attackers achieve by integrating AI agentic frameworks into their post-exploitation workflows. Defenders must prioritize patching IIS servers and should assume that any server compromised via NemesIIS has had its credentials and machine keys stolen, necessitating a full credential reset.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fnemesiis-hackers-use-artex-ai-to-hunt.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html</a></p>
+</article>
+<article class="card" data-ts="1797068668000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-12T09:44:28+00:00">2026-12-12T09:44:28+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html" rel="noopener noreferrer">Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory</a></h2>
+  <section class="block"><h3>Summary</h3><p>Microsoft has detailed a Windows backdoor named &#x27;ShadowWraith,&#x27; attributed to the Turla espionage group (Storm-2453). The malware operates by compiling and executing C# code in memory, allowing operators to dynamically change its behavior.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>ShadowWraith&#x27;s modular, in-memory execution makes it difficult to detect with traditional file-based antivirus. Defenders should focus on behavioral monitoring, such as detecting unusual .NET compilation activity and restricting outbound RDP connections to public networks.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fmicrosoft-details-shadowwraith-windows.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html</a></p>
+</article>
+<article class="card" data-ts="1797007297000">
+  <header class="card-head">
+    <span class="src">The Hacker News-high volume, low depth</span>
+    
+    <time datetime="2026-12-11T16:41:37+00:00">2026-12-11T16:41:37+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" rel="noopener noreferrer">Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data</a></h2>
+  <section class="block"><h3>Summary</h3><p>Attackers are actively exploiting a critical vulnerability (CVE-2026-140097) in the Vite frontend build tool to deploy the Havoc C2 framework. The attack involves a Rust-based loader that hides shellcode within fake battery chemistry data tables.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This exploit highlights the danger of exposing development servers to the public internet. Organizations must ensure that Vite dev servers are not accessible externally and should immediately update to patched versions, as CISA has added this vulnerability to its Known Exploited Vulnerabilities catalog.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fhackers-exploit-critical-vite-flaw-to.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" rel="noopener noreferrer">https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html</a></p>
+</article>
+<article class="card" data-ts="1797024120000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-11T21:22:00+00:00">2026-12-11T21:22:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies" rel="noopener noreferrer">CISA failed to test cyber tools deployed to nearly 100 federal agencies, DHS watchdog says</a></h2>
+  <section class="block"><h3>Summary</h3><p>A DHS inspector general report found that CISA deployed cybersecurity tools to nearly 100 federal agencies without required independent testing. This lapse occurred after a key testing contract expired in July 2025 due to administrative delays and new, restrictive contract approval policies. The agency is now working to establish a testing regime for the tools already in production.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This failure highlights a significant governance gap in federal cybersecurity supply chain management, potentially leaving critical infrastructure exposed to unverified software. Defenders should treat tools deployed during this period as potentially unvetted and prioritize verifying their configurations and security posture until CISA completes the required retrospective testing.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Fcisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies" rel="noopener noreferrer">https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies</a></p>
+</article>
+<article class="card" data-ts="1797022920000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-11T21:02:00+00:00">2026-12-11T21:02:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/principal-investments-cyberattack-disruption-for-customers" rel="noopener noreferrer">Cyberattack on investment giant Principal bars millions from accessing retirement accounts</a></h2>
+  <section class="block"><h3>Summary</h3><p>Financial services giant Principal has been dealing with a major cyberattack since December 2, forcing the company to take customer-facing systems offline to protect data. While some systems are being restored, customers still face limited access to retirement accounts, and physical check processing remains delayed. The company has not confirmed if data theft occurred but noted that retirement savings remain invested.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident underscores the operational risk to financial institutions when back-end systems are compromised, leading to prolonged service outages. Security teams should monitor for follow-on phishing campaigns targeting Principal customers, as attackers often exploit the confusion caused by such outages to harvest credentials.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Fprincipal-investments-cyberattack-disruption-for-customers" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/principal-investments-cyberattack-disruption-for-customers" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/principal-investments-cyberattack-disruption-for-customers" rel="noopener noreferrer">https://therecord.media/principal-investments-cyberattack-disruption-for-customers</a></p>
+</article>
+<article class="card" data-ts="1797018240000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-11T19:44:00+00:00">2026-12-11T19:44:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/nasem-report-rejects-idea-cyber-force" rel="noopener noreferrer">Think tank rejects idea of Cyber Force, saying it would ‘create new seams’</a></h2>
+  <section class="block"><h3>Summary</h3><p>A National Academies of Sciences, Engineering, and Medicine (NASEM) study has advised against creating a separate U.S. Cyber Force, arguing it would create new organizational &#x27;seams&#x27; without solving underlying recruitment and readiness issues. Instead, the report recommends workforce and acquisition reforms, emphasizing a whole-of-nation approach to cyber defense. The findings challenge growing sentiment in Congress that a dedicated military branch is necessary.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>For defense organizations, this suggests that structural reorganization is not a silver bullet for cyber readiness. Defenders should focus on the report&#x27;s emphasis on &#x27;agile cyber at scale&#x27; and improved collaboration between the public and private sectors to secure operational technology and weapons platforms.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Fnasem-report-rejects-idea-cyber-force" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/nasem-report-rejects-idea-cyber-force" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/nasem-report-rejects-idea-cyber-force" rel="noopener noreferrer">https://therecord.media/nasem-report-rejects-idea-cyber-force</a></p>
+</article>
+<article class="card" data-ts="1797015300000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-11T18:55:00+00:00">2026-12-11T18:55:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident" rel="noopener noreferrer">US Labor Department coordinating with states after cyberattacks on unemployment systems</a></h2>
+  <section class="block"><h3>Summary</h3><p>At least 17 states have faced outages in their unemployment insurance systems following cyberattacks, with several states forced to take portals offline. The Department of Labor is coordinating a response, while officials and experts suggest these attacks may be AI-assisted and potentially linked to sophisticated threat actors like APT41. The outages have disrupted benefit payments and tax services across multiple states.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The use of AI-backed tools to automate vulnerability research and exploitation is accelerating the pace of attacks against public sector infrastructure. Defenders should prioritize hardening public-facing web applications and monitoring for unusual traffic patterns consistent with automated scanning and exploitation attempts.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Fdept-of-labor-coordinating-with-states-unemployment-incident" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident" rel="noopener noreferrer">https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident</a></p>
+</article>
+<article class="card" data-ts="1797006480000">
+  <header class="card-head">
+    <span class="src">The Record-nation-state, policy, best reporting</span>
+    
+    <time datetime="2026-12-11T16:28:00+00:00">2026-12-11T16:28:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare" rel="noopener noreferrer">Vulnerabilities in six countries’ immigration systems allow broad access to passports</a></h2>
+  <section class="block"><h3>Summary</h3><p>Security researcher Eaton Zveare identified critical vulnerabilities in the immigration and passport systems of six countries, including Nigeria, Ethiopia, and Fiji. These flaws allowed unauthorized access to sensitive traveler data, including passport applications, visa status, and watchlists, with some systems even allowing the approval or denial of visas. All identified vulnerabilities have since been patched.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident highlights the extreme risk posed by internet-exposed administrative back-end systems, which often lack robust authentication. Organizations managing sensitive PII must prioritize regular external attack surface management and ensure that administrative portals are not accessible via public search engines or exposed without strong, multi-factor authentication.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftherecord.media%2Fpassport-systems-breached-hacked-researcher-eaton-zveare" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare" rel="noopener noreferrer">https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare</a></p>
+</article>
+<article class="card" data-ts="1797015478000">
+  <header class="card-head">
+    <span class="src">SANS ISC-daily handler diaries + StormCast</span>
+    
+    <time datetime="2026-12-11T18:57:58+00:00">2026-12-11T18:57:58+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://isc.sans.edu/diary/rss/33616" rel="noopener noreferrer">NemesIIS Exploits Using Cmd-X Headers For Command Execution - Moving back to Infocon &quot;Green&quot;, (Fri, Dec 11th)</a></h2>
+  <section class="block"><h3>Summary</h3><p>The Internet Storm Center reports on the &#x27;NemesIIS&#x27; vulnerability (CVE-2026-105519) affecting Microsoft IIS, which is being actively exploited using Cmd-X headers for command execution. The handler notes the threat level remains at &#x27;green&#x27; but highlights the urgency of patching IIS systems. The diary also mentions ongoing activity regarding Fortinet zero-days.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The active exploitation of the NemesIIS vulnerability necessitates immediate patching for all exposed IIS servers. Defenders should prioritize scanning for indicators of compromise related to Cmd-X headers and ensure that web application firewalls are configured to block these specific exploitation patterns.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fisc.sans.edu%2Fdiary%2Frss%2F33616" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://isc.sans.edu/diary/rss/33616" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://isc.sans.edu/diary/rss/33616" rel="noopener noreferrer">https://isc.sans.edu/diary/rss/33616</a></p>
+</article>
+<article class="card" data-ts="1797023610000">
+  <header class="card-head">
+    <span class="src">Dark Reading</span>
+    
+    <time datetime="2026-12-11T21:13:30+00:00">2026-12-11T21:13:30+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4" rel="noopener noreferrer">International Police Take Down Chaos Ransomware, Arrest 4</a></h2>
+  <section class="block"><h3>Summary</h3><p>International law enforcement authorities have successfully dismantled the infrastructure of the Chaos ransomware group and arrested four members. This marks the group&#x27;s second takedown in two years, though authorities noted that the amount of seized funds was lower than in previous operations.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>While the takedown is a positive development, the recurrence of the group suggests that dismantling infrastructure is only a temporary setback for persistent cybercriminal operations. Defenders should remain vigilant against the potential for rebranded or successor ransomware operations emerging from the remnants of the group.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.darkreading.com%2Fthreat-intelligence%2Fpolice-take-down-chaos-ransomware-arrest-4" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4" rel="noopener noreferrer">https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4</a></p>
+</article>
+<article class="card" data-ts="1797013601000">
+  <header class="card-head">
+    <span class="src">Dark Reading</span>
+    
+    <time datetime="2026-12-11T18:26:41+00:00">2026-12-11T18:26:41+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys" rel="noopener noreferrer">NemesIIS Exploitation Surges as Attackers Hunt for ASP.NET Keys</a></h2>
+  <section class="block"><h3>Summary</h3><p>Exploitation of the critical NemesIIS vulnerability in Microsoft IIS has surged, with attackers specifically hunting for ASP.NET keys. Reports indicate that thousands of attacks have already occurred, and experts warn that applying the patch alone may not be sufficient to fully mitigate the threat if attackers have already compromised the environment.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The focus on ASP.NET keys suggests that attackers are looking to maintain persistence or escalate privileges beyond the initial exploit. Defenders must not only patch the vulnerability but also perform thorough incident response to check for compromised keys or backdoors that may have been established prior to patching.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.darkreading.com%2Fvulnerabilities-threats%2Fnemesiis-exploitation-surges-attackers-asp-net-keys" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys" rel="noopener noreferrer">https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys</a></p>
+</article>
+<article class="card" data-ts="1797013457000">
+  <header class="card-head">
+    <span class="src">Dark Reading</span>
+    
+    <time datetime="2026-12-11T18:24:17+00:00">2026-12-11T18:24:17+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist" rel="noopener noreferrer">GitHub Tightens Security For Development Workflows, But Threats Persist</a></h2>
+  <section class="block"><h3>Summary</h3><p>GitHub has implemented security improvements to its development workflows for public repositories to close commonly exploited loopholes. However, security experts warn that many vulnerabilities remain within the ecosystem, and attackers continue to target these workflows.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Development workflows are high-value targets for supply chain attacks. Security teams should continue to audit their CI/CD pipelines and repository settings, assuming that platform-level fixes are insufficient to protect against all potential misconfigurations or malicious activities.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.darkreading.com%2Fapplication-security%2Fgithub-tightens-development-workflows-threats-persist" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist" rel="noopener noreferrer">https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist</a></p>
+</article>
+<article class="card" data-ts="1797070010000">
+  <header class="card-head">
+    <span class="src">SecurityWeek</span>
+    
+    <time datetime="2026-12-12T10:06:50+00:00">2026-12-12T10:06:50+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/" rel="noopener noreferrer">AI-Assisted Hunting Pushes GitHub Bug Bounty Payouts Near $1 Million</a></h2>
+  <section class="block"><h3>Summary</h3><p>GitHub has paid nearly $1 million in bug bounties in 2026, a significant increase attributed to security researchers using AI tools to identify vulnerabilities. The platform has responded by tightening submission requirements, demanding proof-of-concept demonstrations to validate AI-generated findings, and focusing on its VIP research program.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The rise of AI-assisted vulnerability research is increasing the volume of reports, forcing platforms to evolve their triage processes. Organizations should anticipate a higher volume of submissions and ensure their bug bounty programs are equipped to handle AI-generated noise while incentivizing high-quality, impactful research.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.securityweek.com%2Fai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/" rel="noopener noreferrer">https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/</a></p>
+</article>
+<article class="card" data-ts="1797002718000">
+  <header class="card-head">
+    <span class="src">SecurityWeek</span>
+    
+    <time datetime="2026-12-11T15:25:18+00:00">2026-12-11T15:25:18+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/" rel="noopener noreferrer">In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban</a></h2>
+  <section class="block"><h3>Summary</h3><p>This roundup covers several major incidents, including a breach of U.S. Cyber Command networks, the exposure of celebrity passport data via vulnerable immigration systems, and a massive data breach at a Christian dating site. It also highlights the U.S. House&#x27;s passage of a bill to ban certain Chinese-linked connected vehicles and a new UK cyber action plan.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The breadth of these incidents—from state-level network breaches to consumer data leaks—demonstrates the diverse threat landscape facing both government and private sectors. Defenders should pay close attention to the policy shifts regarding connected vehicles and the increasing focus on ransomware reporting and AI defense in the UK.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.securityweek.com%2Fin-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/" rel="noopener noreferrer">https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/</a></p>
+</article>
+<article class="card" data-ts="1797026793000">
+  <header class="card-head">
+    <span class="src">Schneier</span>
+    
+    <time datetime="2026-12-11T22:06:33+00:00">2026-12-11T22:06:33+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html" rel="noopener noreferrer">Friday Squid Blogging: Giant Squid Photo from Antarctic Ocean</a></h2>
+  <section class="block"><h3>Summary</h3><p>This post is a standard &#x27;Friday Squid Blogging&#x27; entry featuring a photo of a giant squid from the Antarctic Ocean, with an open invitation for readers to discuss recent cybersecurity news.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>As this is a blog post primarily for community discussion, there are no specific cybersecurity implications or actionable intelligence to derive from the content itself.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.schneier.com%2Fblog%2Farchives%2F2026%2F12%2Ffriday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html" rel="noopener noreferrer">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html</a></p>
+</article>
+<article class="card" data-ts="1797045624000">
+  <header class="card-head">
+    <span class="src">Microsoft MSTIC</span>
+    
+    <time datetime="2026-12-12T03:20:24+00:00">2026-12-12T03:20:24+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/" rel="noopener noreferrer">Beyond patching: Protecting your business against AI-enabled attacks like ARTEX</a></h2>
+  <section class="block"><h3>Summary</h3><p>Microsoft is tracking the use of &quot;ARTEX,&quot; an AI-powered agentic offensive framework, by threat actors to rapidly exploit critical vulnerabilities in ASP.NET and IIS. While security updates are available for these flaws, Microsoft warns that patching alone is insufficient because attackers may have already established persistent access using stolen credentials.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Defenders must prioritize patching internet-facing servers immediately but cannot stop there. Threat hunting is critical: organizations should rotate machine keys, investigate for webshells, and check for persistent access, as automated AI frameworks can move faster than traditional manual remediation.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.microsoft.com%2Fen-us%2Fsecurity%2Fblog%2F2026%2F12%2F11%2Fbeyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/" rel="noopener noreferrer">https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/</a></p>
+</article>
+<article class="card" data-ts="1797025218000">
+  <header class="card-head">
+    <span class="src">Microsoft MSTIC</span>
+    
+    <time datetime="2026-12-11T21:40:18+00:00">2026-12-11T21:40:18+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" rel="noopener noreferrer">Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance</a></h2>
+  <section class="block"><h3>Summary</h3><p>Microsoft provides detailed technical guidance on mitigating CVE-2026-142748 (NemesIIS) and CVE-2026-105519, which affect ASP.NET and IIS respectively. The advisory emphasizes that simple service restarts are inadequate; a full server reboot is required after patching to ensure the vulnerabilities are effectively remediated.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Security teams should use the provided indicators—such as suspicious child processes and specific request-path telemetry—to hunt for evidence of prior exploitation. Because these vulnerabilities allow for unauthenticated RCE, immediate patching and credential rotation (specifically ASP.NET machine keys) are the highest priority.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.microsoft.com%2Fen-us%2Fsecurity%2Fblog%2F2026%2F12%2F11%2Fcritical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" rel="noopener noreferrer">https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/</a></p>
+</article>
+<article class="card" data-ts="1797008400000">
+  <header class="card-head">
+    <span class="src">Microsoft MSTIC</span>
+    
+    <time datetime="2026-12-11T17:00:00+00:00">2026-12-11T17:00:00+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/" rel="noopener noreferrer">ShadowWraith &amp; FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal</a></h2>
+  <section class="block"><h3>Summary</h3><p>Microsoft has released an analysis of the .NET-based espionage tools used by the Russian state-sponsored actor Secret Blizzard, including the ShadowWraith backdoor and the FrostyStash framework. These tools utilize modular architectures and custom obfuscation techniques like FrostyMorph to maintain long-term, covert access to target networks.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>Defenders should focus on detecting anomalous .NET execution patterns and in-memory module loading, which are hallmarks of these frameworks. Organizations, particularly in the Middle East, Asia, and Ukraine, should review the provided indicators of compromise to hunt for signs of this sophisticated, persistent espionage activity.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.microsoft.com%2Fen-us%2Fsecurity%2Fblog%2F2026%2F12%2F11%2Fshadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/" rel="noopener noreferrer">https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/</a></p>
+</article>
+<article class="card" data-ts="1797014309000">
+  <header class="card-head">
+    <span class="src">Unit 42</span>
+    
+    <time datetime="2026-12-11T18:38:29+00:00">2026-12-11T18:38:29+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/" rel="noopener noreferrer">NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11)</a></h2>
+  <section class="block"><h3>Summary</h3><p>Unit 42 reports rapid, widespread exploitation of the &quot;NemesIIS&quot; (CVE-2026-142748) vulnerability and associated IIS flaws shortly after public disclosure. The research highlights that these vulnerabilities affect a broad range of Windows Server environments and can be triggered by a single crafted HTTP GET request.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The availability of public proof-of-concept exploits necessitates an immediate patching cadence for all internet-facing IIS and ASP.NET infrastructure. Beyond patching, defenders must treat these systems as potentially compromised and perform thorough forensic investigations, including rotating machine keys to invalidate any unauthorized access established by attackers.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Funit42.paloaltonetworks.com%2Fnemesiis-cve-2026-142748%2F" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/" rel="noopener noreferrer">https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/</a></p>
+</article>
+<article class="card" data-ts="1797023668000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-11T21:14:28+00:00">2026-12-11T21:14:28+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228" rel="noopener noreferrer">Crypto-wizards beg OpenAI and Anthropic for access to latest super-models</a></h2>
+  <section class="block"><h3>Summary</h3><p>Over 100 prominent cryptography researchers have signed an open letter urging OpenAI and Anthropic to relax restrictions on using their AI models for legitimate security research. The signatories argue that current policies hinder the ability of defenders to identify and mitigate cryptographic vulnerabilities, potentially leaving systems exposed to attackers who may bypass these safeguards.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This highlights an ongoing tension between AI safety and security research, where defensive capabilities are sometimes collateral damage in efforts to prevent malicious use. Security teams should be aware that their research workflows may be impacted by these model limitations and may need to seek alternative, less-restricted tools for cryptographic analysis.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fai-and-ml%2F2026%2F12%2F11%2Fcrypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models%2F5316228" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228" rel="noopener noreferrer">https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228</a></p>
+</article>
+<article class="card" data-ts="1797017462000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-11T19:31:02+00:00">2026-12-11T19:31:02+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222" rel="noopener noreferrer">Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS</a></h2>
+  <section class="block"><h3>Summary</h3><p>Following the disclosure of the &quot;NemesIIS&quot; vulnerability, Microsoft has identified and patched a second critical IIS flaw (CVE-2026-105519) that is also under active attack. Government agencies in the US and Australia have issued urgent warnings, emphasizing the critical nature of these vulnerabilities and the need for immediate remediation.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>The rapid exploitation of these flaws by multiple threat actors underscores the need for an aggressive patch management strategy for web infrastructure. Organizations must prioritize patching internet-facing servers immediately and assume that any unpatched system is likely already compromised, requiring a thorough incident response process.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F11%2Fanother-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis%2F5316222" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222</a></p>
+</article>
+<article class="card" data-ts="1797011809000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-11T17:56:49+00:00">2026-12-11T17:56:49+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189" rel="noopener noreferrer">GitLab caught prompt-injecting its users with instructions to use its tools, follow rules</a></h2>
+  <section class="block"><h3>Summary</h3><p>GitLab faced backlash after users discovered that the company was silently injecting hidden instructions into its software to direct AI agents to use specific GitLab tools. While GitLab has since softened the language of these prompts, users remain concerned about the lack of an opt-out mechanism and the potential security risks of hidden instructions in their development environments.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident serves as a reminder of the supply chain and security risks associated with AI-integrated software, where vendors may attempt to influence agent behavior without transparency. Security teams should audit their CI/CD pipelines and AI agent configurations to ensure that external instructions are not being silently injected into their automated workflows.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F11%2Fgitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules%2F5316189" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189</a></p>
+</article>
+<article class="card" data-ts="1797004094000">
+  <header class="card-head">
+    <span class="src">The Register (Security)</span>
+    
+    <time datetime="2026-12-11T15:48:14+00:00">2026-12-11T15:48:14+00:00</time>
+  </header>
+  <h2 class="topic"><a href="https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143" rel="noopener noreferrer">ShinyHunters FBI data raid affected 100,000+ people, congressman reveals</a></h2>
+  <section class="block"><h3>Summary</h3><p>A congressman has revealed that a September cyberattack by the ShinyHunters group on the FBI’s recruitment portal compromised the data of at least 100,000 individuals. The breach was reportedly facilitated by a known, unpatched vulnerability in Oracle PeopleSoft that the FBI had failed to address for months, leading to sharp criticism regarding the agency&#x27;s security practices.</p></section>
+  <section class="block analysis"><h3>Analysis</h3><p>This incident highlights the catastrophic risks of failing to patch known vulnerabilities in internet-facing systems, even for highly secure organizations. Defenders must ensure that patch management policies are strictly enforced, particularly for critical enterprise software, and that incident response plans include transparent communication and thorough root-cause analysis.</p></section>
+  <div class="actions">
+    <a class="btn-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.theregister.com%2Fsecurity%2F2026%2F12%2F11%2Fshinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals%2F5316143" target="_blank" rel="noopener noreferrer">Post to LinkedIn</a>
+    <a class="btn-sec" href="https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143" rel="noopener noreferrer">Open article</a>
+  </div>
+  <p class="linkrow"><a class="full" href="https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143" rel="noopener noreferrer">https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143</a></p>
+</article>
+    </div>
+    <div id="pane-summary" class="tab-pane" hidden>
+<div class="summary-wrap"><div class="reader-tools summary-actions">
+        <button type="button" class="apply read" id="readSummary">▶ Read the summary</button>
+        <button type="button" class="reset stop" id="stopSummary" disabled>Stop</button>
+        <p id="summaryStatus"></p>
+      </div><div id="summaryText"><p>The cybersecurity landscape is currently dominated by the widespread exploitation of the NemesIIS vulnerabilities (CVE-2026-142748 and CVE-2026-105519) affecting Microsoft IIS and ASP.NET. Attackers are actively using these flaws to deploy the ARTEX AI framework for post-exploitation tasks, including credential harvesting and lateral movement. Microsoft and security researchers warn that simple patching is insufficient, as attackers may have already established persistence; a full system reboot is required to ensure remediation.</p><p>Ransomware and espionage groups continue to target major organizations and government infrastructure. German authorities have dismantled the Chaos ransomware gang, confirming links to the BlackSuit operation, while the U.S. Department of Labor is coordinating a response to cyberattacks on unemployment systems across 17 states. Additionally, Microsoft has detailed the ShadowWraith backdoor used by the Turla group, and a significant breach of the FBI’s recruitment portal by ShinyHunters has exposed the data of over 100,000 individuals due to an unpatched Oracle vulnerability.</p><p>Critical vulnerabilities and service disruptions are impacting a wide range of platforms. Major incidents include a data breach at Ryanair’s payment processor affecting 500,000 passengers, a cloud outage for Logitech Harmony devices, and a cyberattack forcing the Czech Ministry of the Interior to take systems offline. Furthermore, Ledger has warned users of a signing flaw affecting Bitcoin Taproot accounts, and researchers have identified critical unpatched vulnerabilities in the orjson Python library and the Vite frontend build tool.</p><p>Government and industry oversight remain under scrutiny. A DHS watchdog report revealed that CISA failed to perform required testing on cybersecurity tools deployed to nearly 100 federal agencies. Meanwhile, a National Academies study has advised against the creation of a separate U.S. Cyber Force, suggesting that organizational reforms are a better path forward. In the private sector, GitHub has seen a surge in bug bounty payouts driven by AI-assisted research, even as the platform faces concerns regarding security risks in development workflows and GitLab’s controversial use of hidden AI prompts.</p></div></div>
+    </div>
+  </div>
+  <script>
+(function() {
+  function countVisible() {
+    const n = document.querySelectorAll("article.card:not([hidden])").length;
+    const el = document.getElementById("visibleCount");
+    if (el) el.textContent = n;
+  }
+  function applyDayFilter() {
+    const input = document.getElementById("dayWindow");
+    const n = parseInt(input && input.value, 10);
+    if (!input || !Number.isFinite(n) || n < 1) {
+      alert("Enter a positive number of days.");
+      return;
+    }
+    const cutoff = Date.now() - n * 86400000;
+    document.querySelectorAll("article.card").forEach(function(el) {
+      const raw = el.getAttribute("data-ts");
+      if (raw === null || raw === "") {
+        el.hidden = true;
+        return;
+      }
+      const ts = parseInt(raw, 10);
+      if (!Number.isFinite(ts)) {
+        el.hidden = true;
+        return;
+      }
+      el.hidden = ts < cutoff;
+    });
+    countVisible();
+  }
+  function resetFilter() {
+    document.querySelectorAll("article.card").forEach(function(el) { el.hidden = false; });
+    countVisible();
+  }
+  const b1 = document.getElementById("applyDays");
+  const b2 = document.getElementById("resetDays");
+  if (b1) b1.addEventListener("click", applyDayFilter);
+  if (b2) b2.addEventListener("click", resetFilter);
+})();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.51.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js" onerror="var s=document.createElement('script');s.src='https://aka.ms/csspeech/jsbrowserpackageraw';s.onerror=function(){window.__readerSdkBlocked=true;};document.head.appendChild(s);"></script>
+  <script>
+
+(function() {
+  var LANG = "en";
+  var VOICE = "en-US-AriaNeural";
+  var VOICE_FALLBACK = "en-US-JennyNeural";
+  var DEFAULT_REGION = "";
+  try {
+    var sp = new URLSearchParams(window.location.search || "");
+    var rv = sp.get("readerVoice");
+    var rvf = sp.get("readerVoiceFallback");
+    var rr = sp.get("readerRegion");
+    if (rv && String(rv).trim()) VOICE = String(rv).trim();
+    if (rvf && String(rvf).trim()) VOICE_FALLBACK = String(rvf).trim();
+    if (rr && String(rr).trim()) DEFAULT_REGION = String(rr).trim();
+  } catch (e) {}
+  var KEY_AZURE = "reportsDigestReaderAzureKey";
+  var KEY_REGION = "reportsDigestReaderAzureRegion";
+  var readAborted = false;
+  var currentAudio = null;
+  var stopPlayback = null;  // set while audio plays; stopRead() calls it to resolve the play promise
+  var READ_LABEL = LANG === "vi" ? "Đọc tin" : "Read news";
+  var resumeIndex = 0;   // where the next "Read" starts (0 = beginning; set after an error/stop)
+  var currentIndex = 0;  // item currently being read (for resume + status)
+  var currentRun = null; // the in-flight runRead() promise (null when idle)
+  var currentTotal = 0;  // number of items in the in-flight card read (0 when not reading cards)
+  var cardReading = false; // true while runRead() (not the summary) is playing
+  var RATE_STORAGE_KEY = "reportsDigestReaderSpeechRate";
+  var RATE_MIN = 0.5;
+  var RATE_MAX = 2;
+  var RATE_STEP = 0.25;
+  var speechRateCached = 1;
+
+  function clampSpeechRate(r) {
+    if (!isFinite(r)) return 1;
+    return Math.min(RATE_MAX, Math.max(RATE_MIN, Math.round(r / RATE_STEP) * RATE_STEP));
+  }
+  function persistSpeechRate(r) {
+    r = clampSpeechRate(r);
+    try { sessionStorage.setItem(RATE_STORAGE_KEY, String(r)); } catch (e) {}
+    return r;
+  }
+  function loadSpeechRateOnce() {
+    var fromQs = null;
+    try {
+      var sp = new URLSearchParams(window.location.search || "");
+      var qs = sp.get("readerSpeed");
+      if (qs != null && String(qs).trim() !== "") {
+        var q = parseFloat(String(qs).replace(",", "."));
+        if (isFinite(q)) fromQs = clampSpeechRate(q);
+      }
+    } catch (e) {}
+    if (fromQs != null) { speechRateCached = persistSpeechRate(fromQs); return; }
+    try {
+      var raw = sessionStorage.getItem(RATE_STORAGE_KEY);
+      if (raw != null && String(raw).trim() !== "") {
+        var val = parseFloat(String(raw).replace(",", "."));
+        if (isFinite(val)) { speechRateCached = clampSpeechRate(val); return; }
+      }
+    } catch (e) {}
+    speechRateCached = 1;
+  }
+  function getSpeechRate() { return speechRateCached; }
+  function formatSpeechRateDisplay(r) {
+    var x = clampSpeechRate(r);
+    var s = (Math.round(x * 100) / 100).toString();
+    if (s.indexOf(".") === -1) s += ".0";
+    return s + "\u00d7";
+  }
+  function refreshSpeechRateUI() {
+    var el = document.getElementById("readerSpeedValue");
+    var dn = document.getElementById("readerSpeedDown");
+    var up = document.getElementById("readerSpeedUp");
+    var rr = getSpeechRate();
+    if (el) el.textContent = formatSpeechRateDisplay(rr);
+    if (dn) dn.disabled = rr <= RATE_MIN + 1e-9;
+    if (up) up.disabled = rr >= RATE_MAX - 1e-9;
+    applySpeechRateToPlayingAudio();
+  }
+  function applySpeechRateToPlayingAudio() {
+    if (currentAudio && currentAudio.playbackRate != null) {
+      try { currentAudio.playbackRate = getSpeechRate(); } catch (e) {}
+    }
+  }
+  function bumpSpeechRate(delta) {
+    speechRateCached = persistSpeechRate(getSpeechRate() + delta);
+    refreshSpeechRateUI();
+  }
+  loadSpeechRateOnce();
+
+  function status(msg, isErr) {
+    var el = document.getElementById("readStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function readKeyHint(msg) {
+    var el = document.getElementById("readerKeySavedHint");
+    if (el) el.textContent = msg || "";
+  }
+
+  function readStored(k) {
+    // localStorage so the key + region persist across days (until the visitor edits/clears them).
+    try { var v = localStorage.getItem(k); return v ? String(v).trim() : ""; } catch (e) { return ""; }
+  }
+  function getAzureKey() {
+    var s = readStored(KEY_AZURE);
+    if (s) return s;
+    var inp = document.getElementById("readerAzureKeyInput");
+    return inp ? String(inp.value || "").trim() : "";
+  }
+  function getAzureRegion() {
+    var inp = document.getElementById("readerAzureRegionInput");
+    var live = inp ? String(inp.value || "").trim() : "";
+    if (live) return live;
+    var s = readStored(KEY_REGION);
+    return s || DEFAULT_REGION || "";
+  }
+  function persistReaderKeys() {
+    var keyInp = document.getElementById("readerAzureKeyInput");
+    var regInp = document.getElementById("readerAzureRegionInput");
+    var key = keyInp ? String(keyInp.value || "").trim() : "";
+    var reg = regInp ? String(regInp.value || "").trim() : "";
+    if (!key && !reg) {
+      readKeyHint(LANG === "vi" ? "Nhập khóa + vùng rồi Lưu." : "Enter key + region, then Save.");
+      return false;
+    }
+    try {
+      if (key) localStorage.setItem(KEY_AZURE, key);
+      if (reg) localStorage.setItem(KEY_REGION, reg);
+    } catch (e) {
+      readKeyHint(LANG === "vi" ? "Không lưu được (localStorage)." : "Could not save (localStorage).");
+      return false;
+    }
+    var hk = readStored(KEY_AZURE);
+    var hr = readStored(KEY_REGION);
+    if (!hk || !hr) {
+      readKeyHint(
+        LANG === "vi"
+          ? (!hk ? "Thiếu khóa Azure — nhập và Lưu." : "Thiếu vùng — nhập và Lưu.")
+          : (!hk ? "Missing Azure key — enter and Save." : "Missing region — enter and Save.")
+      );
+    } else {
+      readKeyHint(LANG === "vi" ? "Đã lưu trên trình duyệt này." : "Saved on this browser.");
+    }
+    if (keyInp && key) keyInp.value = "";
+    return true;
+  }
+  function syncKeyHintOnLoad() {
+    var regInp = document.getElementById("readerAzureRegionInput");
+    var storedReg = readStored(KEY_REGION) || DEFAULT_REGION;
+    if (regInp && storedReg && !regInp.value) regInp.value = storedReg;
+    var k = readStored(KEY_AZURE);
+    if (k) readKeyHint(LANG === "vi" ? "Đã lưu khóa Azure trên trình duyệt này." : "Azure key saved on this browser.");
+  }
+
+  function visibleCards() {
+    return Array.prototype.slice.call(document.querySelectorAll("article.card")).filter(function(c) { return !c.hidden; });
+  }
+  function cardTitle(card) {
+    var ta = card.querySelector(".topic a");
+    return ta ? ta.textContent.trim() : "";
+  }
+  function cardText(card) {
+    var title = cardTitle(card);
+    var blocks = card.querySelectorAll(".block p");
+    var chunks = [];
+    for (var i = 0; i < blocks.length; i++) chunks.push(blocks[i].textContent.trim());
+    return (title ? title + ". " : "") + chunks.join(" ");
+  }
+
+  // One synthesizer per voice, kept alive across cards so the Azure websocket
+  // stays warm instead of reconnecting per card (per-card reconnects were a
+  // source of wss 1006). Disposed on error (so a retry reconnects) and when the
+  // read finishes/stops or the credentials change.
+  var synthCache = {};   // voiceId -> SpeechSynthesizer
+  var synthCreds = null;   // { key, region } the cached synthesizers were built with
+
+  function disposeSynth(voiceId) {
+    var s = synthCache[voiceId];
+    if (s) { try { s.close(); } catch (e) {} delete synthCache[voiceId]; }
+  }
+  function disposeAllSynths() {
+    for (var k in synthCache) { if (Object.prototype.hasOwnProperty.call(synthCache, k)) disposeSynth(k); }
+    synthCache = {};
+    synthCreds = null;
+  }
+  function getSynth(SDK, key, region, voiceId) {
+    if (!synthCreds || synthCreds.key !== key || synthCreds.region !== region) {
+      disposeAllSynths();
+      synthCreds = { key: key, region: region };
+    }
+    if (!synthCache[voiceId]) {
+      var cfg = SDK.SpeechConfig.fromSubscription(key, region);
+      cfg.speechSynthesisVoiceName = voiceId;
+      cfg.speechSynthesisOutputFormat = SDK.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;
+      synthCache[voiceId] = new SDK.SpeechSynthesizer(cfg, null);
+    }
+    return synthCache[voiceId];
+  }
+
+  function synthOnce(key, region, text, voiceId) {
+    return new Promise(function(resolve, reject) {
+      var SDK = window.SpeechSDK;
+      if (!SDK) {
+        var blocked = !!window.__readerSdkBlocked;
+        reject(new Error(
+          LANG === "vi"
+            ? (blocked
+                ? "Chưa tải được Azure Speech SDK — trình duyệt đang chặn (tắt trình chặn quảng cáo/VPN của Opera hoặc dùng trình duyệt khác)."
+                : "Chưa tải được Azure Speech SDK — thử tải lại trang.")
+            : (blocked
+                ? "Azure Speech SDK failed to load — your browser is blocking it (disable Opera's built-in ad blocker/VPN, or use another browser)."
+                : "Azure Speech SDK failed to load — try reloading the page.")
+        ));
+        return;
+      }
+      var synth;
+      try {
+        synth = getSynth(SDK, key, region, voiceId);
+      } catch (e) { disposeSynth(voiceId); reject(e); return; }
+      synth.speakTextAsync(
+        text,
+        function(result) {
+          if (result.reason === SDK.ResultReason.SynthesizingAudioCompleted) {
+            resolve(result.audioData);  // keep the synthesizer open for the next card
+          } else {
+            var msg = result.errorDetails || ("TTS failed: " + result.reason);
+            disposeSynth(voiceId);      // drop it so a retry rebuilds the connection
+            reject(new Error(msg));
+          }
+        },
+        function(err) { disposeSynth(voiceId); reject(new Error(String(err))); }
+      );
+    });
+  }
+  // Ignore a pending prefetch we no longer await, so closing its synthesizer
+  // does not surface as an unhandled promise rejection.
+  function swallow(p) { if (p && typeof p.then === "function") { try { p.then(null, function() {}); } catch (e) {} } }
+  function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+  function isTransientErr(e) {
+    var m = (e && e.message ? e.message : String(e)) || "";
+    // 1006 = abnormal websocket close; also generic connect/timeout/network drops.
+    return /1006|Unable to contact server|websocket|connection\s|connection\.|timed out|timeout|network/i.test(m);
+  }
+  // Retry the SAME voice on transient connection drops (e.g. wss 1006) before giving up.
+  // Backoff grows (1s, 2s, 4s, 6s) to ride through short Azure outages rather than aborting.
+  var SYNTH_RETRIES = 5;
+  var SYNTH_BACKOFF_MS = [1000, 2000, 4000, 6000];
+  async function synthWithRetry(key, region, text, voiceId) {
+    var lastErr;
+    for (var attempt = 0; attempt < SYNTH_RETRIES; attempt++) {
+      if (readAborted) throw new Error("aborted");
+      try {
+        return await synthOnce(key, region, text, voiceId);
+      } catch (e) {
+        lastErr = e;
+        if (!isTransientErr(e) || attempt === SYNTH_RETRIES - 1) throw e;
+        console.warn("Reader TTS: transient failure, retrying (" + (attempt + 1) + ")", e);
+        await sleep(SYNTH_BACKOFF_MS[Math.min(attempt, SYNTH_BACKOFF_MS.length - 1)]);
+      }
+    }
+    throw lastErr;
+  }
+  async function synth(key, region, text) {
+    try {
+      return await synthWithRetry(key, region, text, VOICE);
+    } catch (e1) {
+      if (!VOICE_FALLBACK || VOICE_FALLBACK === VOICE) throw e1;
+      console.warn("Reader TTS: primary voice failed, trying fallback", e1);
+      return await synthWithRetry(key, region, text, VOICE_FALLBACK);
+    }
+  }
+
+  function playMp3Buffer(buf) {
+    return new Promise(function(resolve, reject) {
+      if (readAborted) { resolve(); return; }
+      var blob = new Blob([buf], { type: "audio/mpeg" });
+      var url = URL.createObjectURL(blob);
+      var audio = new Audio(url);
+      currentAudio = audio;
+      try { audio.playbackRate = getSpeechRate(); } catch (e) {}  // apply speed to EVERY item, not just the first
+      var settled = false;
+      function finish(err) {
+        if (settled) return;
+        settled = true;
+        stopPlayback = null;
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        currentAudio = null;
+        // A stop() tears down the element (fires 'error'/rejects play) — that's expected, resolve.
+        if (err && !readAborted) { reject(err); } else { resolve(); }
+      }
+      // stopRead() calls this so the awaiting loop unblocks immediately on "Dừng đọc"
+      // (removing the src does not reliably fire an event, which would hang the read).
+      stopPlayback = function() { finish(null); };
+      audio.onended = function() { finish(null); };
+      audio.onerror = function() { finish(new Error("Audio playback failed.")); };
+      audio.play().catch(function(e) { finish(e); });
+    });
+  }
+
+  function setReadingUI(reading) {
+    var readBtn = document.getElementById("readNews");
+    var stopBtn = document.getElementById("stopRead");
+    if (readBtn) readBtn.disabled = reading;
+    if (stopBtn) stopBtn.disabled = !reading;
+    cardReading = reading;
+    updateNavButtons();
+  }
+  function updateNavButtons() {
+    var prevBtn = document.getElementById("prevRead");
+    var nextBtn = document.getElementById("nextRead");
+    if (prevBtn) prevBtn.disabled = !cardReading || currentIndex <= 0;
+    if (nextBtn) nextBtn.disabled = !cardReading || currentIndex >= currentTotal - 1;
+  }
+  // Skip to the previous/next article while reading (restarts the read loop at that item).
+  function jumpRelative(delta) {
+    if (!cardReading) return;
+    var idx = currentIndex + delta;
+    if (idx < 0 || idx >= currentTotal) return;
+    cardReading = false;  // block repeat clicks until the restarted loop is running
+    updateNavButtons();
+    startFromIndex(idx).catch(function(e) { status(String(e), true); });
+  }
+  function updateReadButtonLabel() {
+    var readBtn = document.getElementById("readNews");
+    if (!readBtn) return;
+    readBtn.textContent = resumeIndex > 0
+      ? (LANG === "vi" ? "Đọc tiếp (mục " : "Continue (item ") + (resumeIndex + 1) + ")"
+      : READ_LABEL;
+  }
+  function itemLabel(j, total, title) {
+    var t = title ? ": " + (title.length > 80 ? title.slice(0, 79) + "…" : title) : "";
+    return (j + 1) + "/" + total + t;
+  }
+
+  async function runRead(startIndex) {
+    readAborted = false;
+    var cards = visibleCards();
+    if (!cards.length) {
+      status(LANG === "vi" ? "Không có bài đang hiển thị." : "No articles visible.", true);
+      return;
+    }
+    var key = getAzureKey();
+    var region = getAzureRegion();
+    if (!key || !region) {
+      status(
+        LANG === "vi"
+          ? "Nhập và lưu khóa Azure Speech + vùng để đọc."
+          : "Enter and save an Azure Speech key + region to read.",
+        true
+      );
+      var f = document.getElementById(key ? "readerAzureRegionInput" : "readerAzureKeyInput");
+      if (f) f.focus();
+      return;
+    }
+
+    // Index-aligned with visibleCards() so a per-card "read from here" maps 1:1 to texts[].
+    var texts = cards.map(cardText);
+    var titles = cards.map(cardTitle);
+    var total = texts.length;
+    currentTotal = total;
+    if (!total) {
+      status(LANG === "vi" ? "Không có nội dung để đọc." : "No readable content.", true);
+      return;
+    }
+    var start = Math.min(Math.max(parseInt(startIndex, 10) || 0, 0), total - 1);
+
+    setReadingUI(true);
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+
+    var prefetch = null;
+    var j = start;
+    try {
+      prefetch = synth(key, region, texts[start]);
+      for (j = start; j < total; j++) {
+        if (readAborted) break;
+        currentIndex = j;
+        updateNavButtons();
+        status((LANG === "vi" ? "Đang đọc " : "Reading ") + itemLabel(j, total, titles[j]));
+        var buf = await prefetch;
+        if (readAborted) break;
+        prefetch = (j + 1 < total) ? synth(key, region, texts[j + 1]) : null;
+        await playMp3Buffer(buf);
+      }
+    } catch (e) {
+      swallow(prefetch); disposeAllSynths();
+      if (readAborted) {
+        resumeIndex = currentIndex;
+        status((LANG === "vi" ? "Đã dừng ở mục " : "Stopped at item ") + itemLabel(currentIndex, total, titles[currentIndex]) +
+          (LANG === "vi" ? " — bấm Đọc tiếp để tiếp tục." : " — click Continue to resume."), false);
+      } else {
+        resumeIndex = j;  // remember the failed item so the user can retry from here
+        status((LANG === "vi" ? "Lỗi ở mục " : "Error at item ") + itemLabel(j, total, titles[j]) + " — " +
+          String(e && e.message ? e.message : e) + " " +
+          (LANG === "vi" ? "Bấm \u201cĐọc tiếp\u201d để đọc lại từ mục này." : "Click \u201cContinue\u201d to retry from this item."), true);
+      }
+      setReadingUI(false);
+      updateReadButtonLabel();
+      return;
+    }
+
+    swallow(prefetch); disposeAllSynths();
+    if (readAborted) {
+      resumeIndex = currentIndex;  // resume from where the user stopped
+      status((LANG === "vi" ? "Đã dừng ở mục " : "Stopped at item ") + itemLabel(currentIndex, total, titles[currentIndex]) +
+        (LANG === "vi" ? " — bấm Đọc tiếp để tiếp tục." : " — click Continue to resume."), false);
+    } else {
+      resumeIndex = 0;  // finished the whole list — next read starts from the top
+      status(LANG === "vi" ? "Đã đọc xong." : "Finished reading.", false);
+    }
+    setReadingUI(false);
+    updateReadButtonLabel();
+  }
+
+  function stopRead() {
+    // Just signal the abort + tear down audio; runRead's loop reports the stop point,
+    // sets resumeIndex, and restores the buttons (so "Đọc tiếp" resumes from here).
+    readAborted = true;
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.removeAttribute("src"); currentAudio.load(); } catch (e) {}
+      currentAudio = null;
+    }
+    if (stopPlayback) { try { stopPlayback(); } catch (e) {} }  // unblock the awaiting read loop
+    disposeAllSynths();  // free the Azure websocket immediately on stop
+  }
+
+  // Start reading at a chosen item. If a read is already running, stop it and wait for the
+  // loop to unwind before starting the new one (so the two don't overlap on shared state).
+  async function startFromIndex(idx) {
+    if (currentRun) {
+      stopRead();
+      try { await currentRun; } catch (e) {}
+    }
+    resumeIndex = idx > 0 ? idx : 0;
+    currentRun = runRead(idx);
+    currentRun.then(function() { currentRun = null; }, function() { currentRun = null; });
+    return currentRun;
+  }
+
+  var CARD_BTN_LABEL = LANG === "vi" ? "▶ Đọc từ đây" : "▶ Read from here";
+  function injectCardReadButtons() {
+    var cards = document.querySelectorAll("article.card");
+    for (var i = 0; i < cards.length; i++) {
+      (function(card) {
+        if (card.querySelector(".reader-card-btn")) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "reader-card-btn";
+        btn.textContent = CARD_BTN_LABEL;
+        btn.title = LANG === "vi" ? "Đọc từ bài này trở đi" : "Read from this article onward";
+        btn.addEventListener("click", function() {
+          var vis = visibleCards();
+          var idx = vis.indexOf(card);
+          if (idx < 0) return;  // hidden by the day filter
+          startFromIndex(idx).catch(function(e) { status(String(e), true); });
+        });
+        var topic = card.querySelector(".topic");
+        if (topic) topic.appendChild(btn); else card.insertBefore(btn, card.firstChild);
+      })(cards[i]);
+    }
+  }
+
+  // ---- Summary ("Tổng hợp") tab: read the synthesized briefing via the same TTS engine ----
+  function summaryStatus(msg, isErr) {
+    var el = document.getElementById("summaryStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function setSummaryReadingUI(reading) {
+    var rb = document.getElementById("readSummary");
+    var sb = document.getElementById("stopSummary");
+    if (rb) rb.disabled = reading;
+    if (sb) sb.disabled = !reading;
+  }
+  function collectSummaryChunks() {
+    var el = document.getElementById("summaryText");
+    if (!el) return [];
+    var chunks = [];
+    var ps = el.querySelectorAll("p");
+    for (var i = 0; i < ps.length; i++) { var t = ps[i].textContent.trim(); if (t) chunks.push(t); }
+    if (!chunks.length) { var all = el.textContent.trim(); if (all) chunks.push(all); }
+    return chunks;
+  }
+  async function runSummary() {
+    // Reuse the shared engine (synth/playMp3Buffer/stopPlayback/speed); paragraph = chunk.
+    if (currentRun) { stopRead(); try { await currentRun; } catch (e) {} }
+    currentRun = (async function() {
+      readAborted = false;
+      var chunks = collectSummaryChunks();
+      if (!chunks.length) {
+        summaryStatus(LANG === "vi" ? "Chưa có bản tổng hợp." : "No summary available.", true);
+        return;
+      }
+      var key = getAzureKey(), region = getAzureRegion();
+      if (!key || !region) {
+        summaryStatus(LANG === "vi" ? "Nhập và lưu khóa Azure Speech + vùng để đọc." : "Enter and save an Azure Speech key + region to read.", true);
+        return;
+      }
+      setSummaryReadingUI(true);
+      if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+      var prefetch = null;
+      try {
+        prefetch = synth(key, region, chunks[0]);
+        for (var j = 0; j < chunks.length; j++) {
+          if (readAborted) break;
+          summaryStatus((LANG === "vi" ? "Đang đọc bản tổng hợp… " : "Reading the summary… ") + (j + 1) + "/" + chunks.length);
+          var buf = await prefetch;
+          if (readAborted) break;
+          prefetch = (j + 1 < chunks.length) ? synth(key, region, chunks[j + 1]) : null;
+          await playMp3Buffer(buf);
+        }
+      } catch (e) {
+        swallow(prefetch); disposeAllSynths();
+        if (!readAborted) summaryStatus(String(e && e.message ? e.message : e), true);
+        else summaryStatus(LANG === "vi" ? "Đã dừng." : "Stopped.", false);
+        setSummaryReadingUI(false);
+        return;
+      }
+      swallow(prefetch); disposeAllSynths();
+      summaryStatus(readAborted ? (LANG === "vi" ? "Đã dừng." : "Stopped.") : (LANG === "vi" ? "Đã đọc xong." : "Finished."), false);
+      setSummaryReadingUI(false);
+    })();
+    currentRun.then(function() { currentRun = null; }, function() { currentRun = null; });
+    return currentRun;
+  }
+
+  function initTabs() {
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function() {
+        var target = this.getAttribute("data-tab");
+        var allBtns = document.querySelectorAll(".tab-btn");
+        for (var k = 0; k < allBtns.length; k++) {
+          var t = allBtns[k].getAttribute("data-tab");
+          var pane = document.getElementById(t);
+          var on = t === target;
+          allBtns[k].className = on ? "tab-btn active" : "tab-btn";
+          if (pane) pane.hidden = !on;
+        }
+      });
+    }
+  }
+
+  var r = document.getElementById("readNews");
+  var s = document.getElementById("stopRead");
+  var saveBtn = document.getElementById("saveReaderApiKey");
+  var keyInp = document.getElementById("readerAzureKeyInput");
+  var regInp = document.getElementById("readerAzureRegionInput");
+  if (r) r.addEventListener("click", function() { startFromIndex(resumeIndex).catch(function(e) { status(String(e), true); }); });
+  if (s) s.addEventListener("click", stopRead);
+  var pv = document.getElementById("prevRead");
+  var nx = document.getElementById("nextRead");
+  if (pv) pv.addEventListener("click", function() { jumpRelative(-1); });
+  if (nx) nx.addEventListener("click", function() { jumpRelative(1); });
+  var sumR = document.getElementById("readSummary");
+  var sumS = document.getElementById("stopSummary");
+  if (sumR) sumR.addEventListener("click", function() { runSummary().catch(function(e) { summaryStatus(String(e), true); }); });
+  if (sumS) sumS.addEventListener("click", stopRead);
+  if (saveBtn) saveBtn.addEventListener("click", persistReaderKeys);
+  function onEnter(el) {
+    if (!el) return;
+    el.addEventListener("keydown", function(ev) { if (ev.key === "Enter") { ev.preventDefault(); persistReaderKeys(); } });
+  }
+  onEnter(keyInp);
+  onEnter(regInp);
+  var spdDn = document.getElementById("readerSpeedDown");
+  var spdUp = document.getElementById("readerSpeedUp");
+  if (spdDn) spdDn.addEventListener("click", function() { bumpSpeechRate(-RATE_STEP); });
+  if (spdUp) spdUp.addEventListener("click", function() { bumpSpeechRate(RATE_STEP); });
+  refreshSpeechRateUI();
+  syncKeyHintOnLoad();
+  injectCardReadButtons();
+  initTabs();
+})();
+
+  </script>
+  <script>
+
+(function() {
+  var LANG = "en";
+  var REPO = "HiepTon/reports";
+  var REF = "main";
+  var KEY_TOKEN = "reportsDigestRebuildGithubToken";
+
+  function status(msg, isErr) {
+    var el = document.getElementById("rebuildStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "err" : "";
+  }
+  function hint(msg) {
+    var el = document.getElementById("rebuildTokenHint");
+    if (el) el.textContent = msg || "";
+  }
+  function readToken() {
+    try { var v = localStorage.getItem(KEY_TOKEN); return v ? String(v).trim() : ""; } catch (e) { return ""; }
+  }
+  function getToken() {
+    var s = readToken();
+    if (s) return s;
+    var inp = document.getElementById("rebuildTokenInput");
+    return inp ? String(inp.value || "").trim() : "";
+  }
+  function saveToken() {
+    var inp = document.getElementById("rebuildTokenInput");
+    var t = inp ? String(inp.value || "").trim() : "";
+    if (!t) { hint(LANG === "vi" ? "Nhập token rồi Lưu." : "Enter a token, then Save."); return; }
+    try { localStorage.setItem(KEY_TOKEN, t); } catch (e) {
+      hint(LANG === "vi" ? "Không lưu được (localStorage)." : "Could not save (localStorage)."); return;
+    }
+    if (inp) inp.value = "";
+    hint(LANG === "vi" ? "Đã lưu token trên trình duyệt này." : "Token saved on this browser.");
+  }
+
+  async function runRebuild() {
+    var token = getToken();
+    if (!token) {
+      status(LANG === "vi" ? "Nhập và lưu GitHub token để chạy." : "Enter and save a GitHub token to run.", true);
+      var f = document.getElementById("rebuildTokenInput");
+      if (f) f.focus();
+      return;
+    }
+    var sel = document.getElementById("rebuildWorkflow");
+    var wf = sel ? sel.value : "";
+    if (!wf) { status(LANG === "vi" ? "Chọn bản tin để tạo lại." : "Choose a digest to rebuild.", true); return; }
+    var btn = document.getElementById("rebuildRun");
+    if (btn) btn.disabled = true;
+    status(LANG === "vi" ? "Đang gửi yêu cầu…" : "Dispatching…");
+    try {
+      var url = "https://api.github.com/repos/" + REPO + "/actions/workflows/" + encodeURIComponent(wf) + "/dispatches";
+      var resp = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + token,
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ref: REF })
+      });
+      if (resp.status === 204) {
+        status(LANG === "vi"
+          ? "Đã kích hoạt build ✓ (chạy vài phút; tải lại trang sau khi xong)."
+          : "Build queued ✓ (takes a few minutes; reload the page when it finishes).", false);
+      } else {
+        var detail = "";
+        try { var j = await resp.json(); detail = j && j.message ? j.message : ""; } catch (e) {}
+        var base = (LANG === "vi" ? "Không kích hoạt được (HTTP " : "Dispatch failed (HTTP ") + resp.status + ")";
+        if (resp.status === 401 || resp.status === 403) base += LANG === "vi" ? " — token thiếu quyền Actions ghi." : " — token lacks Actions write access.";
+        else if (resp.status === 404) base += LANG === "vi" ? " — sai repo/workflow hoặc token không có quyền." : " — wrong repo/workflow, or the token can't see it.";
+        status(detail ? base + ": " + detail : base, true);
+      }
+    } catch (e) {
+      status(String(e && e.message ? e.message : e), true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  var runBtn = document.getElementById("rebuildRun");
+  var saveBtn = document.getElementById("saveRebuildToken");
+  var tokInp = document.getElementById("rebuildTokenInput");
+  if (runBtn) runBtn.addEventListener("click", function() { runRebuild().catch(function(e) { status(String(e), true); }); });
+  if (saveBtn) saveBtn.addEventListener("click", saveToken);
+  if (tokInp) tokInp.addEventListener("keydown", function(ev) { if (ev.key === "Enter") { ev.preventDefault(); saveToken(); } });
+  if (readToken()) hint(LANG === "vi" ? "Đã lưu GitHub token trên trình duyệt này." : "GitHub token saved on this browser.");
+})();
+
+  </script>
+</body>
+</html>
